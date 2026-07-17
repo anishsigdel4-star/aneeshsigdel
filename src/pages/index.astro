@@ -1,0 +1,448 @@
+---
+/**
+ * src/pages/index.astro — Stunning Premium Personal Homepage
+ * Inspired by Apple (minimal layout grids), Stripe (fluid aesthetics), and Linear (roadmap details).
+ */
+
+import Page from '@layouts/Page.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '@constants/site';
+import Card from '@components/ui/Card.astro';
+import Tag from '@components/ui/Tag.astro';
+import Badge from '@components/ui/Badge.astro';
+import Button from '@components/ui/Button.astro';
+import Section from '@components/layout/Section.astro';
+import Timeline, { type TimelineItem } from '@components/ui/Timeline.astro';
+import type { StructuredDataPerson } from '@localTypes/seo';
+
+// ─── Query Collections ───────────────────────────────────────────────────────
+// Get featured projects (limit to 2 for homepage spotlight)
+const allProjects = await getCollection('projects', ({ data }) => !data.draft);
+const featuredProjects = allProjects
+  .filter((p) => p.data.featured)
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
+  .slice(0, 2);
+
+// Get latest blog posts (limit to 3)
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const latestPosts = allPosts
+  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
+  .slice(0, 3);
+
+// ─── Experience Milestones ───────────────────────────────────────────────────
+const careerTimeline: TimelineItem[] = [
+  {
+    date: "2024 — Present",
+    title: "Lead Solutions Architect & Fractional CTO",
+    subtitle: "Consulting Operations",
+    description: "Architecting high-frequency transaction networks and distributed microservices infrastructure for scale-up FinTech SaaS platforms. Managing cross-functional delivery pods of 20+ engineers.",
+    status: "active",
+    tags: ["System Architecture", "Scalability", "Go", "AWS", "Kubernetes"],
+  },
+  {
+    date: "2022 — 2024",
+    title: "Senior Technical Program Manager",
+    subtitle: "Vercel",
+    description: "Led developer experience engineering pipelines, reducing edge network routing latencies by 14% globally. Coordinated cross-team releases with framework core developers.",
+    status: "completed",
+    tags: ["Edge Infrastructure", "CI/CD Platforms", "Performance Audit", "React"],
+  },
+  {
+    date: "2020 — 2022",
+    title: "Engineering Team Lead",
+    subtitle: "Linear",
+    description: "Headed Core Client Sync operations. Re-engineered offline persistence databases, yielding sub-millisecond local write cycles for transactional updates.",
+    status: "completed",
+    tags: ["Offline Sync", "TypeScript", "Performance Analytics", "Product Management"],
+  },
+];
+
+// ─── Skill Categories ────────────────────────────────────────────────────────
+const skillGroups = [
+  {
+    title: "System Architecture",
+    skills: ["Distributed Ledgers", "Microservices", "Event Streaming", "API Gateway Routing", "Caching Clusters"],
+  },
+  {
+    title: "Developer Operations",
+    skills: ["Docker", "Kubernetes", "AWS Infrastructure", "Terraform IaC", "GitHub Actions CI/CD", "Cloudflare Workers"],
+  },
+  {
+    title: "Leadership & Management",
+    skills: ["Technical Roadmap Delivery", "fractional CTO advisory", "Agile Execution", "KPI Dashboard Operations"],
+  },
+];
+
+// ─── Testimonials ────────────────────────────────────────────────────────────
+const reviews = [
+  {
+    quote: "Aneesh is a rare talent who bridges deep distributed system architecture with sharp, outcome-driven technology leadership. His fractional advisory has been a force multiplier for our engineering teams.",
+    author: "Elena Rostova",
+    role: "Co-Founder & CTO, PayStream Global",
+  },
+  {
+    quote: "Under Aneesh's advisory, we completed our migration to a stateless multi-region API infrastructure without a single minute of downtime. His focus on Core Web Vitals is unparalleled.",
+    author: "Marcus Vance",
+    role: "VP of Engineering, CloudBase Platforms",
+  },
+];
+
+// ─── JSON-LD Structured Data Schema ──────────────────────────────────────────
+const personSchema: StructuredDataPerson = {
+  '@type': 'Person',
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  email: SITE.author.email,
+  sameAs: Object.values(SITE.social).filter(Boolean) as string[],
+};
+---
+
+<Page
+  title="Founder, Entrepreneur & Technology Leader"
+  description={SITE.description}
+  schemas={[personSchema]}
+  fullWidth={true}
+>
+  <!-- 1. HERO SECTION -->
+  <Section id="hero" background="grid-dots" padding="hero" borderBottom={true}>
+    <div class="flex flex-col items-center text-center gap-10 max-w-4xl mx-auto">
+      {/* Intro Badge */}
+      <div class="reveal-on-scroll">
+        <Badge variant="primary" size="md" dot={true}>Available for Fractional Advisory</Badge>
+      </div>
+
+      {/* Main Headline */}
+      <h1 class="text-4xl md:text-6xl font-serif font-bold text-foreground leading-[1.1] tracking-tight reveal-on-scroll">
+        Engineering Scalable Systems.<br />
+        <span class="bg-gradient-to-r from-brand-primary to-brand-primary-hover bg-clip-text text-transparent">
+          Leading High-Performance Teams.
+        </span>
+      </h1>
+
+      {/* Sub-headline */}
+      <p class="text-lg md:text-xl text-foreground-muted max-w-2xl leading-relaxed reveal-on-scroll">
+        I am a founder, entrepreneur, and technology leader with a decade of experience designing event-driven distributed backends, auditing core performance, and advising growth SaaS startups.
+      </p>
+
+      {/* CTA Buttons */}
+      <div class="flex flex-wrap gap-4 justify-center reveal-on-scroll">
+        <Button href="/contact" variant="primary" size="lg">Get in touch</Button>
+        <Button href="#projects" variant="secondary" size="lg">View projects</Button>
+      </div>
+
+      {/* Stats layout */}
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-16 pt-10 border-t border-border-premium/50 w-full max-w-3xl reveal-on-scroll">
+        <div class="flex flex-col items-center">
+          <span class="text-4xl font-bold font-serif text-foreground tracking-tight">10+</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-foreground-subtle mt-1">Years Experience</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <span class="text-4xl font-bold font-serif text-foreground tracking-tight">50M+</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-foreground-subtle mt-1">Users Reached</span>
+        </div>
+        <div class="flex flex-col items-center col-span-2 md:col-span-1">
+          <span class="text-4xl font-bold font-serif text-foreground tracking-tight">15+</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-foreground-subtle mt-1">Shipped Products</span>
+        </div>
+      </div>
+
+      {/* Scroll indicator */}
+      <a
+        href="#about-preview"
+        aria-label="Scroll to content"
+        class="animate-float mt-8 flex h-10 w-10 items-center justify-center rounded-full border border-border-premium bg-surface hover:bg-overlay transition-spring duration-500 shadow-premium-sm"
+      >
+        <svg class="h-5 w-5 text-foreground-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 13l-7 7-7-7m14-6l-7 7-7-7" />
+        </svg>
+      </a>
+    </div>
+  </Section>
+
+  <!-- 2. ABOUT PREVIEW SECTION -->
+  <Section id="about-preview" borderBottom={true} class="scroll-mt-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5 flex justify-center reveal-on-scroll">
+        {/* Apple-style avatar container box */}
+        <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-premium-xl bg-gradient-to-tr from-brand-primary/10 to-brand-primary-hover/5 p-4 border border-border-premium/50 flex items-center justify-center shadow-premium-lg">
+          <svg class="w-full h-full text-brand-primary/20" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="20" width="160" height="160" rx="36" fill="currentColor" opacity="0.3"/>
+            <path d="M100 60 C115 60, 125 70, 125 85 C125 100, 115 110, 100 110 C85 110, 75 100, 75 85 C75 70, 85 60, 100 60 Z M60 150 C60 120, 80 125, 100 125 C120 125, 140 120, 140 150 Z" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+      <div class="lg:col-span-7 flex flex-col gap-6 reveal-on-scroll">
+        <Badge variant="secondary" size="sm" dot={true}>Philosophy</Badge>
+        <h2 class="text-3xl md:text-4xl font-serif font-bold text-foreground">
+          Bridging Engineering Rigor with Product Vision.
+        </h2>
+        <p class="text-foreground-muted leading-relaxed">
+          I believe technology should be a multiplier, not a bottleneck. In my career, I've founded startups, built event-driven backends, and led engineering groups. My approach combines rigorous architectural planning, high performance, and user-centric execution.
+        </p>
+        <div class="pt-4">
+          <Button href="/about" variant="outline">Learn more about my career</Button>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 3. FEATURED PROJECTS SECTION -->
+  <Section id="projects" borderBottom={true}>
+    <div class="flex flex-col gap-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal-on-scroll">
+        <div class="flex flex-col gap-3">
+          <Badge variant="secondary" size="sm" dot={true}>Portfolio</Badge>
+          <h2 class="text-3xl md:text-4xl font-serif font-bold text-foreground">Featured Shipped Projects</h2>
+        </div>
+        <Button href="/projects" variant="ghost">View all projects &rarr;</Button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal-on-scroll">
+        {featuredProjects.map((project) => (
+          <Card href={`/projects/${project.id}`} variant="elevated" padding="lg">
+            <div class="flex flex-col gap-5 h-full">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="text-2xl font-bold font-serif text-foreground">
+                  {project.data.title}
+                </h3>
+                <Badge variant="success" size="sm">{project.data.status}</Badge>
+              </div>
+              <p class="text-sm text-foreground-muted leading-relaxed line-clamp-3">
+                {project.data.summary}
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-auto pt-4 border-t border-border-premium/50">
+                {project.data.techStack.map((tech) => (
+                  <Tag>{tech}</Tag>
+                ))}
+              </div>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- 4. EXPERIENCE HIGHLIGHTS SECTION -->
+  <Section id="experience" background="grid-dots" borderBottom={true}>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-4 flex flex-col gap-4 reveal-on-scroll">
+        <Badge variant="secondary" size="sm" dot={true}>Timeline</Badge>
+        <h2 class="text-3xl md:text-4xl font-serif font-bold text-foreground">Experience Highlights</h2>
+        <p class="text-foreground-muted leading-relaxed">
+          A chronicle of leading product releases, optimizing infrastructure scaling metrics, and advising SaaS firms.
+        </p>
+      </div>
+      <div class="lg:col-span-8 reveal-on-scroll">
+        <Timeline items={careerTimeline} />
+      </div>
+    </div>
+  </Section>
+
+  <!-- 5. SKILLS SECTION -->
+  <Section id="skills" borderBottom={true}>
+    <div class="flex flex-col gap-12">
+      <div class="text-center max-w-2xl mx-auto flex flex-col gap-3 reveal-on-scroll">
+        <Badge variant="secondary" size="sm" dot={true} class="self-center">Expertise</Badge>
+        <h2 class="text-3xl md:text-4xl font-serif font-bold text-foreground">Core Competency Framework</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-on-scroll">
+        {skillGroups.map((group) => (
+          <Card variant="default" padding="md">
+            <h3 class="text-lg font-bold font-serif text-foreground mb-4 border-b border-border-premium/50 pb-2">
+              {group.title}
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              {group.skills.map((skill) => (
+                <Tag>{skill}</Tag>
+              ))}
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6. SERVICES SECTION -->
+  <Section id="services" borderBottom={true}>
+    <div class="flex flex-col gap-12">
+      <div class="text-center max-w-2xl mx-auto flex flex-col gap-3 reveal-on-scroll">
+        <Badge variant="secondary" size="sm" dot={true} class="self-center">Advisory</Badge>
+        <h2 class="text-3xl md:text-4xl font-serif font-bold text-foreground">Professional Services</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-on-scroll">
+        <Card variant="elevated" padding="lg" class="flex flex-col gap-4">
+          <span class="text-brand-primary text-3xl font-serif font-bold">01</span>
+          <h3 class="text-xl font-bold font-serif text-foreground">Fractional CTO</h3>
+          <p class="text-sm text-foreground-muted leading-relaxed">
+            Strategic technical guidance, organization modeling, tech-stack migrations, and agile alignment for early to mid-stage startups.
+          </p>
+        </Card>
+        <Card variant="elevated" padding="lg" class="flex flex-col gap-4">
+          <span class="text-brand-primary text-3xl font-serif font-bold">02</span>
+          <h3 class="text-xl font-bold font-serif text-foreground">System Audits</h3>
+          <p class="text-sm text-foreground-muted leading-relaxed">
+            Detailed security, database structure, scaling limits, and performance profiling audits to ensure your product builds on solid ground.
+          </p>
+        </Card>
+        <Card variant="elevated" padding="lg" class="flex flex-col gap-4">
+          <span class="text-brand-primary text-3xl font-serif font-bold">03</span>
+          <h3 class="text-xl font-bold font-serif text-foreground">Product Delivery</h3>
+          <p class="text-sm text-foreground-muted leading-relaxed">
+            Bridging technical complexity with clear execution strategies. Turning business objectives into predictable, production-ready iterations.
+          </p>
+        </Card>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 7. LATEST BLOG SECTION -->
+  <Section id="blog" borderBottom={true}>
+    <div class="flex flex-col gap-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal-on-scroll">
+        <div class="flex flex-col gap-3">
+          <Badge variant="secondary" size="sm" dot={true}>Publications</Badge>
+          <h2 class="text-3xl md:text-4xl font-serif font-bold text-foreground">Latest Publications</h2>
+        </div>
+        <Button href="/blog" variant="ghost">Read all posts &rarr;</Button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-on-scroll">
+        {latestPosts.map((post) => (
+          <Card href={`/blog/${post.id}`} variant="default" padding="md">
+            <div class="flex flex-col gap-4 h-full">
+              <span class="text-xs font-semibold text-foreground-subtle uppercase tracking-wider">
+                {new Date(post.data.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+              </span>
+              <h3 class="text-lg font-bold font-serif text-foreground line-clamp-2">
+                {post.data.title}
+              </h3>
+              <p class="text-sm text-foreground-muted leading-relaxed line-clamp-3">
+                {post.data.description}
+              </p>
+              <span class="text-xs font-semibold text-brand-primary mt-auto pt-2">
+                Read post &rarr;
+              </span>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- 8. LATEST YOUTUBE VIDEOS SECTION -->
+  <Section id="videos" background="grid-dots" borderBottom={true}>
+    <div class="flex flex-col gap-12">
+      <div class="flex flex-col gap-3 reveal-on-scroll">
+        <Badge variant="secondary" size="sm" dot={true}>Media</Badge>
+        <h2 class="text-3xl md:text-4xl font-serif font-bold text-foreground">Technical Video Logs</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal-on-scroll">
+        <Card href="https://youtube.com" external variant="elevated" padding="md">
+          <div class="flex flex-col gap-3">
+            <div class="relative w-full aspect-video rounded-premium bg-overlay flex items-center justify-center border border-border-premium/50 group-hover:border-brand-primary transition-colors duration-300">
+              {/* Play symbol */}
+              <span class="h-12 w-12 rounded-full bg-brand-primary/10 border border-brand-primary/30 flex items-center justify-center text-brand-primary shadow-premium-sm group-hover:scale-110 transition-transform duration-300">
+                <svg class="h-6 w-6 fill-current ml-0.5" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="text-lg font-bold font-serif text-foreground mt-2">
+              System Design Case Study: Distributed Ledger Core Architecture
+            </h3>
+            <p class="text-xs text-foreground-muted">
+              Deep dive into multi-region synchronization, transaction sequencing, and write performance optimizations.
+            </p>
+          </div>
+        </Card>
+
+        <Card href="https://youtube.com" external variant="elevated" padding="md">
+          <div class="flex flex-col gap-3">
+            <div class="relative w-full aspect-video rounded-premium bg-overlay flex items-center justify-center border border-border-premium/50 group-hover:border-brand-primary transition-colors duration-300">
+              <span class="h-12 w-12 rounded-full bg-brand-primary/10 border border-brand-primary/30 flex items-center justify-center text-brand-primary shadow-premium-sm group-hover:scale-110 transition-transform duration-300">
+                <svg class="h-6 w-6 fill-current ml-0.5" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="text-lg font-bold font-serif text-foreground mt-2">
+              Building Clean Architecture Backends in Go & Kubernetes
+            </h3>
+            <p class="text-xs text-foreground-muted">
+              Step-by-step structural isolation code walkthrough. Building decoupling boundaries for production-ready microservices.
+            </p>
+          </div>
+        </Card>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 9. TESTIMONIALS SECTION -->
+  <Section id="testimonials" borderBottom={true}>
+    <div class="flex flex-col gap-12">
+      <div class="text-center max-w-2xl mx-auto flex flex-col gap-3 reveal-on-scroll">
+        <Badge variant="secondary" size="sm" dot={true} class="self-center">Endorsements</Badge>
+        <h2 class="text-3xl md:text-4xl font-serif font-bold text-foreground">Peer Recommendations</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal-on-scroll">
+        {reviews.map((r) => (
+          <Card variant="glass" padding="lg" class="flex flex-col justify-between gap-6 border border-border-premium/60">
+            <blockquote class="text-base text-foreground leading-relaxed italic">
+              "{r.quote}"
+            </blockquote>
+            <div class="flex flex-col">
+              <cite class="text-sm font-semibold text-foreground not-italic">{r.author}</cite>
+              <span class="text-xs text-foreground-subtle">{r.role}</span>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- 10. CONTACT CTA SECTION -->
+  <Section id="contact-cta">
+    <div class="reveal-on-scroll">
+      <Card variant="elevated" padding="xl" class="max-w-4xl mx-auto border border-border-premium/60 bg-gradient-to-tr from-surface via-surface-elevated to-brand-primary/5 text-center flex flex-col items-center gap-6 shadow-premium-xl">
+        <Badge variant="primary" size="sm" dot={true}>Collaboration</Badge>
+        <h2 class="text-3xl md:text-5xl font-serif font-bold text-foreground leading-tight max-w-2xl">
+          Interested in bringing technical expertise to your project?
+        </h2>
+        <p class="text-foreground-muted max-w-xl leading-relaxed">
+          I am currently booking fractional CTO roles, architectural reviews, and technical project management consulting. Let's build something scalable together.
+        </p>
+        <div class="pt-4 flex flex-wrap gap-3 justify-center">
+          <Button href="/contact" variant="primary" size="lg">Initiate Engagement</Button>
+          <Button href="mailto:hello@aneeshsigdel.com.np" variant="outline" size="lg">Send Email</Button>
+        </div>
+      </Card>
+    </div>
+  </Section>
+
+  <!-- Intersection Observer Client Script for Staggered Fades -->
+  <script>
+    function setupScrollReveals() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+        observer.observe(el);
+      });
+    }
+
+    // Run on initial load and view transition page updates
+    setupScrollReveals();
+    document.addEventListener('astro:page-load', setupScrollReveals);
+  </script>
+</Page>

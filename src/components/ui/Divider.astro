@@ -1,0 +1,33 @@
+---
+/**
+ * Divider.astro — Section divider / separator.
+ */
+
+interface Props {
+  /** Show a decorative gradient dot in the center */
+  decorative?: boolean;
+  /** Orientation */
+  orientation?: 'horizontal' | 'vertical';
+  class?: string;
+}
+
+const {
+  decorative = false,
+  orientation = 'horizontal',
+  class: className = '',
+} = Astro.props;
+---
+
+{orientation === 'horizontal' ? (
+  <div class={`relative flex items-center py-4 ${className}`}>
+    <div class="flex-1 border-t border-[hsl(var(--color-border))]" />
+    {decorative && (
+      <div class="mx-4 flex h-1.5 w-1.5 items-center justify-center rounded-full bg-[hsl(var(--color-primary))] opacity-60" />
+    )}
+    {decorative && (
+      <div class="flex-1 border-t border-[hsl(var(--color-border))]" />
+    )}
+  </div>
+) : (
+  <div class={`inline-block h-full w-px bg-[hsl(var(--color-border))] ${className}`} />
+)}

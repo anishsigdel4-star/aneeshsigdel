@@ -1,0 +1,51 @@
+---
+/**
+ * Skeleton.astro — Premium shimmer loading placeholder component.
+ * Inspired by Vercel's clean load states and Linear's app loading structures.
+ *
+ * Types: text | circle | rect | button
+ */
+
+interface Props {
+  variant?: 'text' | 'circle' | 'rect' | 'button';
+  /** Width override (e.g., 'w-12', 'w-full', 'w-3/4') */
+  width?: string;
+  /** Height override (e.g., 'h-4', 'h-32', 'h-10') */
+  height?: string;
+  class?: string;
+}
+
+const {
+  variant = 'rect',
+  width = 'w-full',
+  height,
+  class: className = '',
+} = Astro.props;
+
+// Determine appropriate default sizes based on variant
+const defaultHeight = {
+  text: 'h-3.5',
+  circle: 'h-12 w-12', // Circle usually needs equal w & h
+  rect: 'h-24',
+  button: 'h-10 w-28',
+}[variant];
+
+const variantClasses = {
+  text: 'rounded-md',
+  circle: 'rounded-full',
+  rect: 'rounded-premium',
+  button: 'rounded-premium',
+}[variant];
+
+const classes = [
+  'animate-shimmer-load bg-surface',
+  variant === 'circle' ? '' : width,
+  height || defaultHeight,
+  variantClasses,
+  className,
+].join(' ');
+---
+
+<div class={classes} aria-hidden="true">
+  <span class="sr-only">Loading...</span>
+</div>

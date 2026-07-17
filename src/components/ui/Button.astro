@@ -1,0 +1,98 @@
+---
+/**
+ * Button.astro — Reusable premium button / link component.
+ * Inspired by Apple (sleek sizing/tactility), Stripe (fluid colors), and Linear (gradient-borders).
+ *
+ * Variants: primary | secondary | ghost | outline | premium | danger
+ * Sizes: sm | md | lg
+ */
+
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost' | 'outline' | 'premium' | 'danger';
+  size?: 'sm' | 'md' | 'lg';
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  external?: boolean;
+  class?: string;
+  id?: string;
+  'aria-label'?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  type = 'button',
+  disabled = false,
+  external = false,
+  class: className = '',
+  id,
+  'aria-label': ariaLabel,
+  ...rest
+} = Astro.props;
+
+const isLink = !!href;
+
+const variantClasses = {
+  /* Apple/Stripe-inspired primary style (rich dark/light tactility, soft shadows) */
+  primary: 'bg-brand-primary text-brand-primary-fg hover:bg-brand-primary-hover shadow-premium-sm hover:shadow-premium-md active:scale-[0.98]',
+  
+  /* Modern clean outline border style */
+  secondary: 'bg-surface border border-border-premium text-foreground hover:bg-overlay shadow-premium-sm active:scale-[0.98]',
+  
+  /* Minimalist ghost style */
+  ghost: 'bg-transparent text-foreground hover:bg-surface hover:text-brand-primary active:scale-[0.98]',
+  
+  /* Classic accent border style */
+  outline: 'bg-transparent border border-border-premium-strong text-foreground hover:border-brand-primary hover:text-brand-primary hover:bg-brand-primary/5 active:scale-[0.98]',
+  
+  /* Linear-inspired premium border gradient card overlay style */
+  premium: 'bg-surface-elevated text-foreground border border-border-premium/50 hover:border-border-premium-strong premium-gradient-border shadow-premium-md hover:shadow-premium-lg active:scale-[0.98]',
+  
+  /* Clean status danger style */
+  danger: 'bg-error text-white hover:bg-error/90 shadow-premium-sm active:scale-[0.98]',
+};
+
+const sizeClasses = {
+  sm: 'px-3.5 py-1.5 text-xs rounded-premium gap-1.5',
+  md: 'px-5 py-2.5 text-sm rounded-premium gap-2',
+  lg: 'px-7 py-3.5 text-base rounded-premium-lg gap-2.5',
+};
+
+const baseClasses = [
+  'inline-flex items-center justify-center font-medium font-sans',
+  'transition-spring duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2',
+  'select-none whitespace-nowrap',
+  disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : 'cursor-pointer',
+  variantClasses[variant],
+  sizeClasses[size],
+  className,
+].join(' ');
+---
+
+{isLink ? (
+  <a
+    href={href}
+    id={id}
+    class={baseClasses}
+    aria-label={ariaLabel}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener noreferrer' : undefined}
+    {...rest}
+  >
+    <slot />
+  </a>
+) : (
+  <button
+    type={type}
+    id={id}
+    class={baseClasses}
+    disabled={disabled}
+    aria-label={ariaLabel}
+    {...rest}
+  >
+    <slot />
+  </button>
+)}

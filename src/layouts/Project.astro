@@ -1,0 +1,172 @@
+---
+/**
+ * Project.astro — Layout for MDX project pages.
+ *
+ * Features:
+ *  - Project metadata sidebar / header
+ *  - Tech stack badges
+ *  - Status badge
+ *  - External/GitHub links
+ *  - BreadcrumbList JSON-LD
+ */
+
+import Base from './Base.astro';
+import type { ProjectFrontmatter } from '@localTypes/project';
+import type { StructuredDataBreadcrumb } from '@localTypes/seo';
+import { SITE } from '@constants/site';
+import { formatDate } from '@lib/utils';
+import Badge from '@components/ui/Badge.astro';
+import Tag from '@components/ui/Tag.astro';
+import Button from '@components/ui/Button.astro';
+
+interface Props {
+  frontmatter: ProjectFrontmatter;
+  slug: string;
+}
+
+const { frontmatter, slug } = Astro.props;
+
+const {
+  title,
+  description,
+  summary,
+  status,
+  startDate,
+  endDate,
+  tags = [],
+  techStack = [],
+  coverImage,
+  coverImageAlt = title,
+  externalUrl,
+  githubUrl,
+} = frontmatter;
+
+const projectUrl = `${SITE.url}/projects/${slug}`;
+
+const breadcrumbSchema: StructuredDataBreadcrumb = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE.url}/projects` },
+    { '@type': 'ListItem', position: 3, name: title, item: projectUrl },
+  ],
+};
+
+const statusVariantMap = {
+  'active': 'success',
+  'completed': 'primary',
+  'archived': 'default',
+  'coming-soon': 'warning',
+} as const;
+---
+
+<Base
+  title={title}
+  description={description}
+  ogImage={coverImage ?? SITE.ogImage}
+  ogImageAlt={coverImageAlt}
+  schemas={[breadcrumbSchema]}
+>
+  <article class="container-page section-padding">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="mb-8">
+      <ol class="flex items-center gap-2 text-sm text-[hsl(var(--color-foreground-muted))]" role="list">
+        <li><a href="/" class="hover:text-[hsl(var(--color-primary))] transition-colors">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/projects" class="hover:text-[hsl(var(--color-primary))] transition-colors">Projects</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="text-[hsl(var(--color-foreground))] truncate max-w-[200px]" aria-current="page">{title}</li>
+      </ol>
+    </nav>
+
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_300px]">
+
+      <!-- Main Content -->
+      <div>
+        <!-- Header -->
+        <header class="mb-8">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <Badge variant={statusVariantMap[status]}>
+              {status.replace('-', ' ')}
+            </Badge>
+            {tags.map((tag) => <Tag>{tag}</Tag>)}
+          </div>
+          <h1 class="mb-3 text-[hsl(var(--color-foreground))]">{title}</h1>
+          <p class="text-lg text-[hsl(var(--color-foreground-muted))] leading-relaxed">{summary}</p>
+        </header>
+
+        <!-- Cover Image -->
+        {coverImage && (
+          <figure class="mb-8 rounded-2xl overflow-hidden border border-[hsl(var(--color-border))]">
+            <img
+              src={coverImage}
+              alt={coverImageAlt}
+              class="w-full object-cover aspect-video"
+              loading="eager"
+            />
+          </figure>
+        )}
+
+        <!-- MDX Content -->
+        <div class="prose">
+          <slot />
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="flex flex-col gap-6 lg:sticky lg:top-24 h-fit">
+
+        <!-- Actions -->
+        <div class="flex flex-col gap-3">
+          {externalUrl && (
+            <Button href={externalUrl} variant="primary" external class="w-full justify-center">
+              View Live Project
+            </Button>
+          )}
+          {githubUrl && (
+            <Button href={githubUrl} variant="outline" external class="w-full justify-center">
+              View on GitHub
+            </Button>
+          )}
+        </div>
+
+        <!-- Project Details -->
+        <div class="rounded-2xl border border-[hsl(var(--color-border))] bg-[hsl(var(--color-surface))] p-5 flex flex-col gap-4">
+          <h2 class="text-sm font-semibold text-[hsl(var(--color-foreground))] uppercase tracking-wider">
+            Project Details
+          </h2>
+
+          <dl class="flex flex-col gap-3 text-sm">
+            <div>
+              <dt class="text-[hsl(var(--color-foreground-muted))] mb-1">Status</dt>
+              <dd><Badge variant={statusVariantMap[status]}>{status.replace('-', ' ')}</Badge></dd>
+            </div>
+            <div>
+              <dt class="text-[hsl(var(--color-foreground-muted))] mb-1">Start Date</dt>
+              <dd class="text-[hsl(var(--color-foreground))]">{formatDate(startDate)}</dd>
+            </div>
+            {endDate && (
+              <div>
+                <dt class="text-[hsl(var(--color-foreground-muted))] mb-1">End Date</dt>
+                <dd class="text-[hsl(var(--color-foreground))]">{formatDate(endDate)}</dd>
+              </div>
+            )}
+          </dl>
+        </div>
+
+        <!-- Tech Stack -->
+        {techStack.length > 0 && (
+          <div class="rounded-2xl border border-[hsl(var(--color-border))] bg-[hsl(var(--color-surface))] p-5">
+            <h2 class="text-sm font-semibold text-[hsl(var(--color-foreground))] uppercase tracking-wider mb-3">
+              Tech Stack
+            </h2>
+            <div class="flex flex-wrap gap-2">
+              {techStack.map((tech) => <Tag>{tech}</Tag>)}
+            </div>
+          </div>
+        )}
+      </aside>
+    </div>
+  </article>
+</Base>

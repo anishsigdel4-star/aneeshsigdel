@@ -1,0 +1,47 @@
+---
+/**
+ * PostMeta.astro — Post metadata row (author, date, reading time).
+ */
+
+import { formatDate } from '@lib/utils';
+
+interface Props {
+  author: string;
+  publishedAt: Date;
+  updatedAt?: Date;
+  readingTime?: number;
+  size?: 'sm' | 'md';
+}
+
+const {
+  author,
+  publishedAt,
+  updatedAt,
+  readingTime,
+  size = 'md',
+} = Astro.props;
+
+const textSize = size === 'sm' ? 'text-xs' : 'text-sm';
+---
+
+<div class={`flex flex-wrap items-center gap-3 ${textSize} text-[hsl(var(--color-foreground-muted))]`}>
+  <span>
+    By <strong class="text-[hsl(var(--color-foreground))] font-medium">{author}</strong>
+  </span>
+  <span aria-hidden="true">·</span>
+  <time datetime={publishedAt.toISOString()}>
+    {formatDate(publishedAt)}
+  </time>
+  {updatedAt && updatedAt > publishedAt && (
+    <>
+      <span aria-hidden="true">·</span>
+      <span>Updated <time datetime={updatedAt.toISOString()}>{formatDate(updatedAt)}</time></span>
+    </>
+  )}
+  {readingTime && (
+    <>
+      <span aria-hidden="true">·</span>
+      <span>{readingTime} min read</span>
+    </>
+  )}
+</div>

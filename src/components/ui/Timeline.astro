@@ -1,0 +1,82 @@
+---
+/**
+ * Timeline.astro — Premium timeline component for work history, milestones, or roadmaps.
+ * Inspired by Linear's changelog, Stripe's history trails, and Vercel's product roadmaps.
+ *
+ * Supports an array of items with date, title, subtitle, status indicator, and tags.
+ */
+
+export interface TimelineItem {
+  date: string;
+  title: string;
+  subtitle?: string;
+  description: string;
+  status?: 'completed' | 'active' | 'future';
+  tags?: string[];
+}
+
+interface Props {
+  items: TimelineItem[];
+  class?: string;
+}
+
+const { items, class: className = '' } = Astro.props;
+
+const statusColorClasses = {
+  completed: 'bg-success border-success/30 ring-success/10',
+  active: 'bg-brand-primary border-brand-primary/30 ring-brand-primary/10',
+  future: 'bg-surface border-border-premium ring-transparent',
+};
+---
+
+<div class={`relative border-l border-border-premium ml-3 pl-8 flex flex-col gap-10 py-2 ${className}`}>
+  {items.map((item) => (
+    <div class="relative group">
+      {/* Node indicator */}
+      <span class="absolute -left-[41px] top-1.5 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-page">
+        <span
+          class={[
+            'h-2.5 w-2.5 rounded-full border ring-4 transition-spring duration-500',
+            statusColorClasses[item.status || 'future'],
+            'group-hover:scale-110',
+          ].join(' ')}
+          aria-hidden="true"
+        />
+      </span>
+
+      {/* Date */}
+      <time class="block text-xs font-semibold uppercase tracking-wider text-foreground-subtle mb-1.5 select-none">
+        {item.date}
+      </time>
+
+      {/* Content */}
+      <div class="flex flex-col gap-2">
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h3 class="text-lg font-bold font-serif text-foreground leading-tight">
+            {item.title}
+          </h3>
+          {item.subtitle && (
+            <span class="text-sm font-medium text-foreground-muted">
+              {item.subtitle}
+            </span>
+          )}
+        </div>
+
+        <p class="text-sm text-foreground-muted leading-relaxed max-w-2xl">
+          {item.description}
+        </p>
+
+        {/* Tags / Technologies */}
+        {item.tags && item.tags.length > 0 && (
+          <div class="flex flex-wrap gap-1.5 mt-2">
+            {item.tags.map((tag) => (
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-overlay text-foreground-muted border border-border-premium">
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  ))}
+</div>

@@ -1,0 +1,41 @@
+---
+/**
+ * Tag.astro — Taxonomy tag pill.
+ * Used for blog post and project tags/tech-stack labels.
+ */
+
+interface Props {
+  href?: string;
+  class?: string;
+  id?: string;
+}
+
+const {
+  href,
+  class: className = '',
+  id,
+} = Astro.props;
+
+const isLink = !!href;
+
+const baseClasses = [
+  'inline-flex items-center px-2.5 py-1',
+  'text-xs font-medium rounded-full',
+  'bg-[hsl(var(--color-surface))] text-[hsl(var(--color-foreground-muted))]',
+  'border border-[hsl(var(--color-border))]',
+  isLink
+    ? 'hover:bg-[hsl(var(--color-primary)/0.1)] hover:text-[hsl(var(--color-primary))] hover:border-[hsl(var(--color-primary)/0.3)] transition-colors duration-200 cursor-pointer'
+    : '',
+  className,
+].join(' ');
+---
+
+{isLink ? (
+  <a href={href} id={id} class={baseClasses}>
+    <slot />
+  </a>
+) : (
+  <span id={id} class={baseClasses}>
+    <slot />
+  </span>
+)}

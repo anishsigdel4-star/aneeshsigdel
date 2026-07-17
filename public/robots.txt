@@ -1,0 +1,41 @@
+# robots.txt — aneeshsigdel.com.np
+# Generated as part of the static build
+
+User-agent: *
+Allow: /
+
+# Allow all major search engine bots
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+# Block AI training scrapers (optional, update as needed)
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+# Disallow admin/private paths (add as needed)
+Disallow: /api/
+Disallow: /_astro/
+
+# Sitemap location
+Sitemap: https://aneeshsigdel.com.np/sitemap-index.xml

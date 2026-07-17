@@ -1,0 +1,79 @@
+---
+/**
+ * src/pages/projects/index.astro — Projects listing page
+ */
+
+import Page from '@layouts/Page.astro';
+import { getCollection } from 'astro:content';
+import Card from '@components/ui/Card.astro';
+import Badge from '@components/ui/Badge.astro';
+import Tag from '@components/ui/Tag.astro';
+
+const allProjects = await getCollection('projects', ({ data }) => !data.draft);
+const projects = allProjects.sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
+);
+
+const statusVariantMap = {
+  'active': 'success',
+  'completed': 'primary',
+  'archived': 'default',
+  'coming-soon': 'warning',
+} as const;
+---
+
+<Page
+  title="Projects"
+  description="A curated showcase of projects I've built, led, and shipped."
+>
+  <div class="mb-12">
+    <h1 class="text-[hsl(var(--color-foreground))] mb-4">Projects</h1>
+    <p class="text-lg text-[hsl(var(--color-foreground-muted))]">
+      A curated showcase of projects I've built, led, and shipped.
+    </p>
+  </div>
+
+  {projects.length > 0 ? (
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      {projects.map((project) => (
+        <Card href={`/projects/${project.id}`} variant="default" padding="md">
+          {project.data.coverImage && (
+            <figure class="-mx-6 -mt-6 mb-5 rounded-t-2xl overflow-hidden">
+              <img
+                src={project.data.coverImage}
+                alt={project.data.coverImageAlt ?? project.data.title}
+                class="w-full object-cover aspect-video"
+                loading="lazy"
+              />
+            </figure>
+          )}
+
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <h2 class="text-xl font-bold text-[hsl(var(--color-foreground))]">
+              {project.data.title}
+            </h2>
+            <Badge variant={statusVariantMap[project.data.status]}>
+              {project.data.status.replace('-', ' ')}
+            </Badge>
+          </div>
+
+          <p class="text-sm text-[hsl(var(--color-foreground-muted))] mb-4 line-clamp-2">
+            {project.data.description}
+          </p>
+
+          {project.data.techStack.length > 0 && (
+            <div class="flex flex-wrap gap-1.5">
+              {project.data.techStack.slice(0, 5).map((tech) => (
+                <Tag>{tech}</Tag>
+              ))}
+            </div>
+          )}
+        </Card>
+      ))}
+    </div>
+  ) : (
+    <div class="text-center py-20 text-[hsl(var(--color-foreground-muted))]">
+      <p class="text-xl mb-2">Projects coming soon</p>
+    </div>
+  )}
+</Page>

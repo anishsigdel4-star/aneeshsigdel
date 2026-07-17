@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Background circle -->
+  <circle cx="32" cy="32" r="30" fill="#6047f5"/>
+
+  <!-- Letter A — stylized -->
+  <path
+    d="M32 14 L46 50 H38 L35 42 H29 L26 50 H18 L32 14Z M30 36 H34 L32 28 Z"
+    fill="white"
+    fill-rule="evenodd"
+  />
+</svg>

@@ -1,0 +1,87 @@
+---
+/**
+ * Card.astro — Reusable premium content card container.
+ * Inspired by Linear (border highlights), Vercel (subtle gradients), and Framer (smooth bounce).
+ *
+ * Variants: default | elevated | glass | bordered | ghost
+ * Can render as a link card (href) or standard wrapper.
+ */
+
+interface Props {
+  href?: string;
+  variant?: 'default' | 'elevated' | 'glass' | 'bordered' | 'ghost';
+  padding?: 'none' | 'sm' | 'md' | 'lg' | 'xl';
+  external?: boolean;
+  class?: string;
+  id?: string;
+}
+
+const {
+  href,
+  variant = 'default',
+  padding = 'md',
+  external = false,
+  class: className = '',
+  id,
+} = Astro.props;
+
+const isLink = !!href;
+
+const variantClasses = {
+  /* Apple/Vercel slate theme card, thin premium border, ambient dropshadow */
+  default: 'bg-surface border border-border-premium rounded-premium-lg shadow-premium-sm',
+  
+  /* Stripe/Linear raised style, darker inset surface in dark mode */
+  elevated: 'bg-surface-elevated border border-border-premium/60 rounded-premium-lg shadow-premium-md',
+  
+  /* Luxury blur glass layout */
+  glass: 'glassmorphism rounded-premium-lg shadow-premium-md',
+  
+  /* Outlined minimalist border style */
+  bordered: 'bg-transparent border border-border-premium-strong rounded-premium-lg',
+  
+  /* Invisible structure helper */
+  ghost: 'bg-transparent rounded-premium-lg',
+};
+
+const paddingClasses = {
+  none: '',
+  sm: 'p-4',
+  md: 'p-6',
+  lg: 'p-8',
+  xl: 'p-10 md:p-12',
+};
+
+/* Linear-style spring hover transformation details for link cards */
+const hoverClasses = isLink
+  ? [
+      'transition-spring duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer',
+      'hover:shadow-premium-lg hover:border-brand-primary/40 hover:-translate-y-0.5',
+      'hover:bg-overlay/50',
+      'active:scale-[0.99]',
+    ].join(' ')
+  : '';
+
+const classes = [
+  variantClasses[variant],
+  paddingClasses[padding],
+  hoverClasses,
+  className,
+].join(' ');
+---
+
+{isLink ? (
+  <a
+    href={href}
+    id={id}
+    class={classes}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener noreferrer' : undefined}
+  >
+    <slot />
+  </a>
+) : (
+  <div id={id} class={classes}>
+    <slot />
+  </div>
+)}

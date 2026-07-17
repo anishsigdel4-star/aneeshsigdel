@@ -1,0 +1,54 @@
+---
+/**
+ * PostCard.astro — Blog post card for use in listing pages and featured sections.
+ */
+
+import type { BlogPost } from '@localTypes/blog';
+import { formatDate } from '@lib/utils';
+import Card from '@components/ui/Card.astro';
+import Tag from '@components/ui/Tag.astro';
+
+interface Props {
+  post: BlogPost;
+  variant?: 'default' | 'featured';
+}
+
+const { post, variant = 'default' } = Astro.props;
+const { title, description, publishedAt, tags = [], coverImage, coverImageAlt, readingTime } = post.data;
+---
+
+<Card
+  href={`/blog/${post.id}`}
+  variant={variant === 'featured' ? 'elevated' : 'default'}
+  padding="md"
+>
+  {coverImage && (
+    <figure class="-mx-6 -mt-6 mb-5 rounded-t-2xl overflow-hidden">
+      <img
+        src={coverImage}
+        alt={coverImageAlt ?? title}
+        class={`w-full object-cover ${variant === 'featured' ? 'aspect-[16/7]' : 'aspect-video'}`}
+        loading="lazy"
+      />
+    </figure>
+  )}
+
+  {tags.length > 0 && (
+    <div class="flex flex-wrap gap-1.5 mb-3">
+      {tags.slice(0, 3).map((tag) => <Tag>{tag}</Tag>)}
+    </div>
+  )}
+
+  <h2 class={`font-bold text-[hsl(var(--color-foreground))] mb-2 line-clamp-2 ${variant === 'featured' ? 'text-2xl' : 'text-xl'}`}>
+    {title}
+  </h2>
+
+  <p class="text-sm text-[hsl(var(--color-foreground-muted))] mb-4 line-clamp-3">
+    {description}
+  </p>
+
+  <div class="flex items-center justify-between text-xs text-[hsl(var(--color-foreground-subtle))] mt-auto pt-3 border-t border-[hsl(var(--color-border))]">
+    <time datetime={publishedAt.toISOString()}>{formatDate(publishedAt)}</time>
+    {readingTime && <span>{readingTime} min read</span>}
+  </div>
+</Card>

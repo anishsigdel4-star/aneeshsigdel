@@ -1,0 +1,61 @@
+---
+/**
+ * StructuredData.astro
+ * Renders JSON-LD structured data for rich search results.
+ *
+ * Schemas included:
+ *  - Person (homepage, about)
+ *  - WebSite (with SearchAction)
+ *  - Article / BlogPosting (blog posts)
+ *  - BreadcrumbList (all pages)
+ */
+
+import type { StructuredData } from '@localTypes/seo';
+import { SITE } from '@constants';
+
+interface Props {
+  schemas: StructuredData[];
+}
+
+const { schemas } = Astro.props;
+
+// ── Pre-built schemas ────────────────────────────────────────────────────────
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  email: SITE.author.email,
+  sameAs: Object.values(SITE.social).filter(Boolean),
+};
+
+const webSiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  author: personSchema,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${SITE.url}/blog?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+// Combine defaults with page-specific schemas
+const allSchemas = [webSiteSchema, ...schemas];
+---
+
+{allSchemas.map((schema) => (
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(schema, null, 0)}
+  />
+))}

@@ -1,0 +1,14 @@
+---
+/**
+ * src/pages/contact.astro — Contact page
+ */
+
+import Page from '@layouts/Page.astro';
+import { SITE } from '@constants/site';
+
+const description = `Get in touch with ${SITE.name}. Available for consulting, speaking, and collaboration opportunities.`;
+---
+
+<Page title="Contact" description={description}>
+  <!-- Contact form and info will be built here -->
+</Page>

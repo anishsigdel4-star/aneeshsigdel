@@ -1,0 +1,62 @@
+---
+/**
+ * Page.astro — Standard page layout.
+ * Wraps Base.astro with consistent page-level padding and max-width.
+ */
+
+import Base from './Base.astro';
+import type { SEOProps, StructuredData } from '@localTypes/seo';
+
+interface Props extends Partial<SEOProps> {
+  schemas?: StructuredData[];
+  /** Optional hero slot override */
+  fullWidth?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage,
+  ogImageAlt,
+  ogType,
+  twitterCard,
+  publishedTime,
+  modifiedTime,
+  author,
+  tags,
+  noindex,
+  nofollow,
+  schemas,
+  fullWidth = false,
+} = Astro.props;
+---
+
+<Base
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
+  ogType={ogType}
+  twitterCard={twitterCard}
+  publishedTime={publishedTime}
+  modifiedTime={modifiedTime}
+  author={author}
+  tags={tags}
+  noindex={noindex}
+  nofollow={nofollow}
+  schemas={schemas}
+>
+  <!-- Optional hero region (full-width, outside container) -->
+  {Astro.slots.has('hero') && (
+    <div class="w-full">
+      <slot name="hero" />
+    </div>
+  )}
+
+  <!-- Main content (container width) -->
+  <div class={fullWidth ? 'w-full' : 'container-page section-padding'}>
+    <slot />
+  </div>
+</Base>

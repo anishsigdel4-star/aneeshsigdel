@@ -1,0 +1,23 @@
+---
+/**
+ * PageWrapper.astro — Page content area with consistent spacing.
+ * Wraps the <main> element with proper semantic markup.
+ */
+
+interface Props {
+  class?: string;
+  id?: string;
+}
+
+const {
+  class: className = '',
+  id = 'main-content',
+} = Astro.props;
+---
+
+<main
+  id={id}
+  class={`flex-1 bg-[hsl(var(--color-background))] text-[hsl(var(--color-foreground))] ${className}`}
+>
+  <slot />
+</main>

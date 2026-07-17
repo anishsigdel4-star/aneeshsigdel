@@ -1,0 +1,100 @@
+---
+/**
+ * src/pages/blog/index.astro — Blog listing page
+ *
+ * Lists all published blog posts, sorted by date.
+ * Supports filtering by tag via ?tag= query parameter.
+ */
+
+import Page from '@layouts/Page.astro';
+import { getCollection } from 'astro:content';
+import { formatDate } from '@lib/utils';
+import Card from '@components/ui/Card.astro';
+import Tag from '@components/ui/Tag.astro';
+
+// Get all non-draft posts, sorted newest first
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const posts = allPosts.sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()
+);
+
+// Collect all unique tags
+const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+---
+
+<Page
+  title="Blog"
+  description="Thoughts on technology, entrepreneurship, product management, and leadership."
+>
+  <!-- Page header -->
+  <div class="mb-12">
+    <h1 class="text-[hsl(var(--color-foreground))] mb-4">Blog</h1>
+    <p class="text-lg text-[hsl(var(--color-foreground-muted))]">
+      Thoughts on technology, entrepreneurship, product management, and leadership.
+    </p>
+  </div>
+
+  <!-- Tag filters -->
+  {allTags.length > 0 && (
+    <div class="flex flex-wrap gap-2 mb-10">
+      <span class="text-sm text-[hsl(var(--color-foreground-muted))] self-center mr-1">Filter:</span>
+      {allTags.map((tag) => (
+        <Tag href={`/blog?tag=${tag}`}>{tag}</Tag>
+      ))}
+    </div>
+  )}
+
+  <!-- Post grid -->
+  {posts.length > 0 ? (
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post) => (
+        <Card href={`/blog/${post.id}`} variant="default" padding="md">
+          {post.data.coverImage && (
+            <figure class="-mx-6 -mt-6 mb-5 rounded-t-2xl overflow-hidden">
+              <img
+                src={post.data.coverImage}
+                alt={post.data.coverImageAlt ?? post.data.title}
+                class="w-full object-cover aspect-video"
+                loading="lazy"
+              />
+            </figure>
+          )}
+
+          {/* Tags */}
+          {post.data.tags.length > 0 && (
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              {post.data.tags.slice(0, 3).map((tag) => (
+                <Tag>{tag}</Tag>
+              ))}
+            </div>
+          )}
+
+          {/* Title */}
+          <h2 class="text-xl font-bold text-[hsl(var(--color-foreground))] mb-2 line-clamp-2">
+            {post.data.title}
+          </h2>
+
+          {/* Description */}
+          <p class="text-sm text-[hsl(var(--color-foreground-muted))] mb-4 line-clamp-3">
+            {post.data.description}
+          </p>
+
+          {/* Meta */}
+          <div class="flex items-center justify-between text-xs text-[hsl(var(--color-foreground-subtle))] mt-auto pt-3 border-t border-[hsl(var(--color-border))]">
+            <time datetime={post.data.publishedAt.toISOString()}>
+              {formatDate(post.data.publishedAt)}
+            </time>
+            {post.data.readingTime && (
+              <span>{post.data.readingTime} min read</span>
+            )}
+          </div>
+        </Card>
+      ))}
+    </div>
+  ) : (
+    <div class="text-center py-20 text-[hsl(var(--color-foreground-muted))]">
+      <p class="text-xl mb-2">No posts yet</p>
+      <p class="text-sm">Check back soon!</p>
+    </div>
+  )}
+</Page>

@@ -1,0 +1,14 @@
+---
+/**
+ * src/pages/about.astro — About page
+ */
+
+import Page from '@layouts/Page.astro';
+import { SITE } from '@constants/site';
+
+const description = `Learn more about ${SITE.name} — founder, entrepreneur, project manager, and technology leader.`;
+---
+
+<Page title="About" description={description}>
+  <!-- About content will be built here -->
+</Page>

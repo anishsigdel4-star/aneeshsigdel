@@ -1,0 +1,26 @@
+# Cloudflare Pages / Workers configuration
+# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+
+name = "aneeshsigdel-com-np"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "./dist"
+
+# Uncomment when using Cloudflare Workers SSR (via @astrojs/cloudflare)
+# [build]
+# command = "npm run build"
+
+# KV Namespaces (add as needed for Appwrite session storage, etc.)
+# [[kv_namespaces]]
+# binding = "SESSIONS"
+# id = "your-kv-id-here"
+
+# Environment variables (non-secret)
+[vars]
+SITE_URL = "https://aneeshsigdel.com.np"
+ENVIRONMENT = "production"
+
+# [env.preview]
+# [vars]
+# SITE_URL = "https://preview.aneeshsigdel.com.np"
+# ENVIRONMENT = "preview"

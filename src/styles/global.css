@@ -1,0 +1,163 @@
+/* ==========================================================================
+   global.css
+   Tailwind v4 Core Configuration and SaaS Premium Utilities
+   ========================================================================== */
+
+/* ─── Google Fonts ─────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..400&family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ─── Tailwind v4 Core Import ─────────────────────────────────────────────── */
+@import 'tailwindcss';
+
+/* ─── Tailwind v4 Theme Configuration ─────────────────────────────────────── */
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Fluid typography matching requirements */
+  --text-xs: clamp(0.7rem, 0.65rem + 0.05vw, 0.75rem);
+  --text-sm: clamp(0.82rem, 0.8rem + 0.1vw, 0.875rem);
+  --text-base: clamp(0.96rem, 0.95rem + 0.15vw, 1.05rem);
+  --text-lg: clamp(1.1rem, 1.05rem + 0.2vw, 1.22rem);
+  --text-xl: clamp(1.25rem, 1.2rem + 0.3vw, 1.45rem);
+  --text-2xl: clamp(1.45rem, 1.35rem + 0.5vw, 1.85rem);
+  --text-3xl: clamp(1.8rem, 1.65rem + 0.8vw, 2.4rem);
+  --text-4xl: clamp(2.2rem, 2rem + 1.2vw, 3.2rem);
+  --text-5xl: clamp(2.8rem, 2.5rem + 2vw, 4.4rem);
+  --text-6xl: clamp(3.4rem, 3rem + 3vw, 5.8rem);
+
+  /* Spacing Scale (Generous Stripe/Vercel spacing) */
+  --spacing-section: clamp(5rem, 10vw, 10rem);
+  --spacing-hero: clamp(6rem, 12vw, 12rem);
+
+  /* Premium border radiuses matching Linear/Apple styles */
+  --radius-premium: 12px;
+  --radius-premium-lg: 16px;
+  --radius-premium-xl: 24px;
+
+  /* Modern Spring animations for ultra-smooth hover states */
+  --transition-spring: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-apple: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* Color system bindings from theme.css variable stores */
+  --color-page: hsl(var(--bg-page));
+  --color-surface: hsl(var(--bg-surface));
+  --color-surface-elevated: hsl(var(--bg-surface-elevated));
+  --color-overlay: hsl(var(--bg-overlay));
+
+  --color-foreground: hsl(var(--fg-default));
+  --color-foreground-muted: hsl(var(--fg-muted));
+  --color-foreground-subtle: hsl(var(--fg-subtle));
+
+  --color-brand-primary: hsl(var(--color-primary));
+  --color-brand-primary-hover: hsl(var(--color-primary-hover));
+  --color-brand-primary-fg: hsl(var(--color-primary-foreground));
+
+  --color-brand-secondary: hsl(var(--color-secondary));
+  --color-brand-secondary-hover: hsl(var(--color-secondary-hover));
+  --color-brand-secondary-fg: hsl(var(--color-secondary-foreground));
+
+  --color-border-premium: hsl(var(--border-default));
+  --color-border-premium-strong: hsl(var(--border-strong));
+  --color-border-glow: hsl(var(--border-glow));
+
+  --color-muted-box: hsl(var(--color-muted));
+  --color-muted-box-fg: hsl(var(--color-muted-foreground));
+
+  --color-success: hsl(var(--color-success));
+  --color-warning: hsl(var(--color-warning));
+  --color-error: hsl(var(--color-error));
+  --color-info: hsl(var(--color-info));
+
+  /* Shadows mapped to theme.css multi-layered variables */
+  --shadow-premium-sm: var(--shadow-sm);
+  --shadow-premium-md: var(--shadow-md);
+  --shadow-premium-lg: var(--shadow-lg);
+  --shadow-premium-xl: var(--shadow-xl);
+}
+
+/* ─── Base Styles Resets ─────────────────────────────────────────────────── */
+@layer base {
+  body {
+    background-color: var(--color-page);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Elegant selections */
+  ::selection {
+    background-color: hsl(var(--color-primary) / 0.15);
+    color: var(--color-foreground);
+  }
+}
+
+/* ─── Premium SaaS Utility Classes ────────────────────────────────────────── */
+@utility container-page {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+}
+
+@utility container-narrow {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+}
+
+/* Grid Dots pattern (Stripe/Linear inspired) */
+@utility bg-grid-dots {
+  background-image: radial-gradient(var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Glassmorphism utility with variable configurations */
+@utility glassmorphism {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+}
+
+/* Linear-style gradient borders (SaaS hero card hover style) */
+@utility premium-gradient-border {
+  position: relative;
+  background-clip: padding-box;
+  border: 1px solid transparent;
+}
+@utility premium-gradient-border::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: -1;
+  margin: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, hsl(var(--color-primary)/0.4), transparent, hsl(var(--color-primary)/0.2));
+  pointer-events: none;
+}
+
+/* Shimmer load states */
+@utility animate-shimmer-load {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface) 25%,
+    var(--color-overlay) 37%,
+    var(--color-surface) 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer-load 1.4s ease infinite;
+}
+
+@keyframes shimmer-load {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}

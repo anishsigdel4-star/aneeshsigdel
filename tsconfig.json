@@ -1,0 +1,44 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist", "node_modules"],
+  "compilerOptions": {
+    /* ── Strictness ──────────────────────────────────────────────────────── */
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "exactOptionalPropertyTypes": false,
+
+    /* ── Module Resolution ───────────────────────────────────────────────── */
+    "moduleResolution": "bundler",
+    "module": "ESNext",
+    "target": "ESNext",
+    "jsx": "react-jsx",
+
+    /* ── Path Aliases ────────────────────────────────────────────────────── */
+    "baseUrl": ".",
+    "paths": {
+      "@components/*": ["src/components/*"],
+      "@layouts/*": ["src/layouts/*"],
+      "@pages/*": ["src/pages/*"],
+      "@animations/*": ["src/animations/*"],
+      "@hooks/*": ["src/hooks/*"],
+      "@constants": ["src/constants/index.ts"],
+      "@constants/*": ["src/constants/*"],
+      "@localTypes": ["src/types/index.ts"],
+      "@localTypes/*": ["src/types/*"],
+      "@utils": ["src/lib/utils.ts"],
+      "@lib/*": ["src/lib/*"],
+      "@styles/*": ["src/styles/*"],
+      "@content/*": ["src/content/*"],
+      "@icons/*": ["src/icons/*"]
+    },
+
+    /* ── Output ──────────────────────────────────────────────────────────── */
+    "allowJs": true,
+    "skipLibCheck": true,
+
+    /* ── Developer Experience ────────────────────────────────────────────── */
+    "verbatimModuleSyntax": true
+  }
+}

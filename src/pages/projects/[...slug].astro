@@ -1,0 +1,23 @@
+---
+/**
+ * src/pages/projects/[...slug].astro — Dynamic project page
+ */
+
+import { getCollection, render } from 'astro:content';
+import Project from '@layouts/Project.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<Project frontmatter={project.data} slug={project.id}>
+  <Content />
+</Project>

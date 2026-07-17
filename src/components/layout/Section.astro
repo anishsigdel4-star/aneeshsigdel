@@ -1,0 +1,74 @@
+---
+/**
+ * Section.astro — Premium page section layout component.
+ * Inspired by Vercel and Stripe's structured layout flows with subtle grid backdrops and line separators.
+ *
+ * Configures: container sizes, margins, background styles (dots, grids), borders.
+ */
+
+interface Props {
+  id?: string;
+  /** Container constraint: 'page' (1200px) | 'narrow' (760px) | 'full' (none) */
+  container?: 'page' | 'narrow' | 'full';
+  /** Background decoration: 'default' | 'grid-dots' | 'overlay' */
+  background?: 'default' | 'grid-dots' | 'overlay';
+  /** Show top/bottom border lines */
+  borderTop?: boolean;
+  borderBottom?: boolean;
+  /** Vertical padding size: 'default' | 'hero' | 'none' */
+  padding?: 'default' | 'hero' | 'none';
+  class?: string;
+}
+
+const {
+  id,
+  container = 'page',
+  background = 'default',
+  borderTop = false,
+  borderBottom = false,
+  padding = 'default',
+  class: className = '',
+} = Astro.props;
+
+const containerClasses = {
+  page: 'container-page',
+  narrow: 'container-narrow',
+  full: 'w-full',
+}[container];
+
+const bgClasses = {
+  default: 'bg-page',
+  'grid-dots': 'bg-page bg-grid-dots',
+  overlay: 'bg-overlay',
+}[background];
+
+const paddingClasses = {
+  default: 'py-section',
+  hero: 'py-hero',
+  none: '',
+}[padding];
+
+const borderClasses = [
+  borderTop ? 'border-t border-border-premium' : '',
+  borderBottom ? 'border-b border-border-premium' : '',
+].join(' ');
+---
+
+<section
+  id={id}
+  class={`relative overflow-hidden ${bgClasses} ${borderClasses} ${className}`}
+>
+  <!-- Background spotlight / gradient accents helper if grid-dots is active -->
+  {background === 'grid-dots' && (
+    <div
+      class="absolute left-1/2 top-0 -z-10 h-[600px] w-[1000px] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(ellipse_at_top,hsl(var(--color-primary)/0.06),transparent_70%)] pointer-events-none"
+      aria-hidden="true"
+    />
+  )}
+
+  <div class={containerClasses}>
+    <div class={paddingClasses}>
+      <slot />
+    </div>
+  </div>
+</section>

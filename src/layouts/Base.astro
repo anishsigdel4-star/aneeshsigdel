@@ -1,0 +1,146 @@
+---
+/**
+ * Base.astro — The HTML shell layout.
+ *
+ * Every page renders through this layout.
+ * Handles:
+ *   - <html> with dark mode class
+ *   - <head>: fonts, styles, SEO, favicon, RSS link, view transitions
+ *   - Theme initialization script (blocking, prevents FOUC)
+ *   - Skip-to-content link (accessibility)
+ *   - Header + Footer + slot
+ */
+
+import type { SEOProps, StructuredData } from '@localTypes/seo';
+import SEO from '@components/seo/SEO.astro';
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+import PageWrapper from '@components/layout/PageWrapper.astro';
+import { ClientRouter } from 'astro:transitions';
+import { SITE } from '@constants/site';
+
+// ─── Props ─────────────────────────────────────────────────────────────────
+
+interface Props extends Partial<SEOProps> {
+  schemas?: StructuredData[];
+  /** Wrap content in the default PageWrapper. Set false for custom layouts. */
+  wrapContent?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage,
+  ogImageAlt,
+  ogType,
+  twitterCard,
+  publishedTime,
+  modifiedTime,
+  author,
+  tags,
+  noindex,
+  nofollow,
+  schemas = [],
+  wrapContent = true,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={SITE.language} dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- SEO (title, description, canonical, OG, Twitter, JSON-LD) -->
+    <SEO
+      title={title}
+      description={description}
+      canonical={canonical}
+      ogImage={ogImage}
+      ogImageAlt={ogImageAlt}
+      ogType={ogType}
+      twitterCard={twitterCard}
+      publishedTime={publishedTime}
+      modifiedTime={modifiedTime}
+      author={author}
+      tags={tags}
+      noindex={noindex}
+      nofollow={nofollow}
+      schemas={schemas}
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- RSS Feed -->
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${SITE.name} Blog RSS Feed`}
+      href={`${SITE.url}/rss.xml`}
+    />
+
+    <!-- Preconnect to Google Fonts CDN -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Global styles (Tailwind v4 + typography + theme tokens) -->
+    <link rel="stylesheet" href="/src/styles/global.css" />
+    <link rel="stylesheet" href="/src/styles/theme.css" />
+    <link rel="stylesheet" href="/src/styles/animations.css" />
+
+    <!-- Astro Client Router (page transitions) -->
+    <ClientRouter />
+
+    <!-- ⚡ CRITICAL: Theme init script — MUST be before first paint to prevent FOUC -->
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = stored === 'dark' || stored === 'light' ? stored : (prefersDark ? 'dark' : 'dark');
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          // Default to dark if localStorage is unavailable
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+
+  <body class="flex min-h-dvh flex-col bg-[hsl(var(--color-background))] text-[hsl(var(--color-foreground))] antialiased">
+
+    <!-- Skip to main content (accessibility) -->
+    <a
+      href="#main-content"
+      class="
+        sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[var(--z-toast)]
+        focus:px-4 focus:py-2 focus:rounded-lg
+        focus:bg-[hsl(var(--color-primary))] focus:text-[hsl(var(--color-primary-foreground))]
+        focus:text-sm focus:font-medium focus:shadow-lg
+      "
+    >
+      Skip to main content
+    </a>
+
+    <!-- Header -->
+    <Header />
+
+    <!-- Page Content -->
+    {wrapContent ? (
+      <PageWrapper>
+        <slot />
+      </PageWrapper>
+    ) : (
+      <slot />
+    )}
+
+    <!-- Footer -->
+    <Footer />
+  </body>
+</html>

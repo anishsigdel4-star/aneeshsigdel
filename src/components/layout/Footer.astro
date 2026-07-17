@@ -1,0 +1,114 @@
+---
+/**
+ * Footer.astro — Site-wide footer.
+ */
+
+import { SITE } from '@constants/site';
+import { FOOTER_LINKS } from '@constants/nav';
+import Divider from '@components/ui/Divider.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-[hsl(var(--color-surface))] border-t border-[hsl(var(--color-border))]">
+  <div class="container-page py-12">
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+
+      <!-- Brand Column -->
+      <div class="flex flex-col gap-3">
+        <a
+          href="/"
+          class="font-serif text-xl font-bold text-[hsl(var(--color-foreground))] hover:text-[hsl(var(--color-primary))] transition-colors duration-200 w-fit"
+        >
+          {SITE.name}
+        </a>
+        <p class="text-sm text-[hsl(var(--color-foreground-muted))] leading-relaxed max-w-xs">
+          {SITE.description.slice(0, 100)}...
+        </p>
+      </div>
+
+      <!-- Navigation Column -->
+      <div class="flex flex-col gap-3">
+        <h2 class="text-sm font-semibold text-[hsl(var(--color-foreground))] uppercase tracking-widest">
+          Navigation
+        </h2>
+        <ul class="flex flex-col gap-2" role="list">
+          {FOOTER_LINKS.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+                class="text-sm text-[hsl(var(--color-foreground-muted))] hover:text-[hsl(var(--color-primary))] transition-colors duration-200"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Social Column -->
+      <div class="flex flex-col gap-3">
+        <h2 class="text-sm font-semibold text-[hsl(var(--color-foreground))] uppercase tracking-widest">
+          Connect
+        </h2>
+        <ul class="flex flex-col gap-2" role="list">
+          <li>
+            <a
+              href={SITE.social.twitter}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm text-[hsl(var(--color-foreground-muted))] hover:text-[hsl(var(--color-primary))] transition-colors duration-200"
+              aria-label="Twitter/X profile"
+            >
+              Twitter / X
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm text-[hsl(var(--color-foreground-muted))] hover:text-[hsl(var(--color-primary))] transition-colors duration-200"
+              aria-label="LinkedIn profile"
+            >
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.social.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm text-[hsl(var(--color-foreground-muted))] hover:text-[hsl(var(--color-primary))] transition-colors duration-200"
+              aria-label="GitHub profile"
+            >
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a
+              href={`mailto:${SITE.author.email}`}
+              class="text-sm text-[hsl(var(--color-foreground-muted))] hover:text-[hsl(var(--color-primary))] transition-colors duration-200"
+              aria-label="Send an email"
+            >
+              Email
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <Divider class="my-8" />
+
+    <!-- Bottom Bar -->
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-xs text-[hsl(var(--color-foreground-subtle))]">
+      <p>© {year} {SITE.name}. All rights reserved.</p>
+      <p>
+        Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="hover:text-[hsl(var(--color-primary))] transition-colors">Astro</a>
+        & deployed on <a href="https://pages.cloudflare.com" target="_blank" rel="noopener noreferrer" class="hover:text-[hsl(var(--color-primary))] transition-colors">Cloudflare Pages</a>
+      </p>
+    </div>
+  </div>
+</footer>

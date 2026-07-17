@@ -1,0 +1,105 @@
+---
+/**
+ * SEO.astro — Central SEO orchestrator.
+ *
+ * The ONLY component that needs to be added to layouts.
+ * Composes: title, description, canonical, OpenGraph, TwitterCard, StructuredData.
+ *
+ * Usage in Base.astro:
+ *   <SEO
+ *     title="Page Title"
+ *     description="Page description"
+ *     ogType="article"
+ *     publishedTime="2024-01-15T00:00:00Z"
+ *     tags={['typescript', 'astro']}
+ *   />
+ */
+
+import type { SEOProps, StructuredData as StructuredDataType } from '@localTypes/seo';
+import { SITE, SEO_DEFAULTS } from '@constants';
+import OpenGraph from './OpenGraph.astro';
+import TwitterCard from './TwitterCard.astro';
+import StructuredData from './StructuredData.astro';
+
+interface Props extends Partial<SEOProps> {
+  /** Additional JSON-LD schemas beyond the default WebSite schema */
+  schemas?: StructuredDataType[];
+}
+
+const {
+  title: rawTitle,
+  description = SEO_DEFAULTS.description,
+  canonical,
+  ogImage = SEO_DEFAULTS.ogImage,
+  ogImageAlt = SEO_DEFAULTS.ogImageAlt,
+  ogType = SEO_DEFAULTS.ogType,
+  twitterCard = SEO_DEFAULTS.twitterCard,
+  publishedTime,
+  modifiedTime,
+  author = SITE.author.name,
+  tags = [],
+  noindex = false,
+  nofollow = false,
+  schemas = [],
+} = Astro.props;
+
+// Build full title: "Page Title — Aneesh Sigdel" or fallback to default
+const title = rawTitle
+  ? SEO_DEFAULTS.titleTemplate.replace('%s', rawTitle)
+  : SEO_DEFAULTS.titleFallback;
+
+// Canonical URL
+const canonicalUrl = canonical ?? Astro.url.href;
+
+// Robots directive
+const robotsContent = [
+  noindex ? 'noindex' : 'index',
+  nofollow ? 'nofollow' : 'follow',
+  'max-snippet:-1',
+  'max-image-preview:large',
+  'max-video-preview:-1',
+].join(', ');
+
+// Truncate description to 160 chars for safety
+const safeDescription = description.length > 160
+  ? description.slice(0, 157) + '...'
+  : description;
+---
+
+<!-- ─── Primary Meta ─────────────────────────────────────────────────────── -->
+<title>{title}</title>
+<meta name="description" content={safeDescription} />
+<meta name="author" content={author} />
+<link rel="canonical" href={canonicalUrl} />
+<meta name="robots" content={robotsContent} />
+<meta name="googlebot" content={robotsContent} />
+
+<!-- ─── Theming ─────────────────────────────────────────────────────────── -->
+<meta name="theme-color" content="#6047f5" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#7e6ef8" media="(prefers-color-scheme: dark)" />
+
+<!-- ─── Open Graph ───────────────────────────────────────────────────────── -->
+<OpenGraph
+  title={title}
+  description={safeDescription}
+  canonical={canonicalUrl}
+  ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
+  ogType={ogType}
+  publishedTime={publishedTime}
+  modifiedTime={modifiedTime}
+  author={author}
+  tags={tags}
+/>
+
+<!-- ─── Twitter Card ─────────────────────────────────────────────────────── -->
+<TwitterCard
+  title={title}
+  description={safeDescription}
+  ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
+  twitterCard={twitterCard}
+/>
+
+<!-- ─── Structured Data (JSON-LD) ───────────────────────────────────────── -->
+<StructuredData schemas={schemas} />

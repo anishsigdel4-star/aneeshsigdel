@@ -1,0 +1,38 @@
+---
+/**
+ * TwitterCard.astro
+ * Renders Twitter/X Card meta tags.
+ * Used internally by SEO.astro.
+ */
+
+import type { SEOProps } from '@localTypes/seo';
+import { SITE, SEO_DEFAULTS } from '@constants';
+
+interface Props extends Pick<SEOProps,
+  | 'title'
+  | 'description'
+  | 'ogImage'
+  | 'ogImageAlt'
+  | 'twitterCard'
+> {}
+
+const {
+  title,
+  description,
+  ogImage = SEO_DEFAULTS.ogImage,
+  ogImageAlt = SEO_DEFAULTS.ogImageAlt,
+  twitterCard = SEO_DEFAULTS.twitterCard,
+} = Astro.props;
+
+const ogImageUrl = ogImage.startsWith('http')
+  ? ogImage
+  : new URL(ogImage, SITE.url).toString();
+---
+
+<meta name="twitter:card" content={twitterCard} />
+<meta name="twitter:site" content={SEO_DEFAULTS.twitterSite} />
+<meta name="twitter:creator" content={SEO_DEFAULTS.twitterCreator} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+<meta name="twitter:image:alt" content={ogImageAlt} />

@@ -1,0 +1,120 @@
+---
+/**
+ * MobileMenu.astro — Off-canvas mobile navigation menu.
+ * Slides in from the right. Managed via JS toggle.
+ */
+
+import { NAV_LINKS } from '@constants/nav';
+
+const currentPath = Astro.url.pathname;
+---
+
+<!-- Backdrop -->
+<div
+  id="mobile-menu-backdrop"
+  class="
+    fixed inset-0 z-[var(--z-overlay)] bg-black/60 backdrop-blur-sm
+    opacity-0 pointer-events-none transition-opacity duration-300
+  "
+  aria-hidden="true"
+/>
+
+<!-- Drawer -->
+<nav
+  id="mobile-menu"
+  role="navigation"
+  aria-label="Mobile navigation"
+  class="
+    fixed right-0 top-0 z-[var(--z-modal)] h-full w-72
+    bg-[hsl(var(--color-surface-elevated))] border-l border-[hsl(var(--color-border))]
+    shadow-[var(--shadow-xl)] translate-x-full
+    transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]
+    flex flex-col
+  "
+>
+  <!-- Header -->
+  <div class="flex items-center justify-between border-b border-[hsl(var(--color-border))] px-6 py-4">
+    <span class="font-serif font-bold text-[hsl(var(--color-foreground))]">Menu</span>
+    <button
+      id="mobile-menu-close"
+      type="button"
+      aria-label="Close navigation menu"
+      class="
+        flex h-8 w-8 items-center justify-center rounded-lg
+        text-[hsl(var(--color-foreground-muted))]
+        hover:text-[hsl(var(--color-foreground))]
+        hover:bg-[hsl(var(--color-overlay))]
+        transition-colors duration-200
+      "
+    >
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Links -->
+  <ul class="flex flex-col gap-1 px-4 py-6 flex-1" role="list">
+    {NAV_LINKS.map((link) => {
+      const isActive = link.href === '/'
+        ? currentPath === '/'
+        : currentPath.startsWith(link.href);
+
+      return (
+        <li>
+          <a
+            href={link.href}
+            class={[
+              'flex items-center gap-3 rounded-xl px-4 py-3',
+              'text-sm font-medium transition-all duration-200',
+              isActive
+                ? 'bg-[hsl(var(--color-primary)/0.12)] text-[hsl(var(--color-primary))]'
+                : 'text-[hsl(var(--color-foreground-muted))] hover:bg-[hsl(var(--color-surface))] hover:text-[hsl(var(--color-foreground))]',
+            ].join(' ')}
+            aria-current={isActive ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</nav>
+
+<script>
+  function initMobileMenu() {
+    const backdrop = document.getElementById('mobile-menu-backdrop');
+    const menu = document.getElementById('mobile-menu');
+    const closeBtn = document.getElementById('mobile-menu-close');
+    const openBtn = document.getElementById('mobile-menu-open');
+
+    if (!backdrop || !menu) return;
+
+    const open = () => {
+      menu.classList.remove('translate-x-full');
+      backdrop.classList.remove('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const close = () => {
+      menu.classList.add('translate-x-full');
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = '';
+    };
+
+    openBtn?.addEventListener('click', open);
+    closeBtn?.addEventListener('click', close);
+    backdrop.addEventListener('click', close);
+
+    // Close on route change
+    document.addEventListener('astro:before-preparation', close);
+
+    // Keyboard ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+  }
+
+  initMobileMenu();
+  document.addEventListener('astro:page-load', initMobileMenu);
+</script>

@@ -1,0 +1,102 @@
+/* ==========================================================================
+   theme.css
+   SaaS Design System Tokens (Apple, Stripe, Linear, Vercel & Framer inspired)
+   Uses strict CSS Custom Properties for light/dark theme strategies.
+   ========================================================================== */
+
+:root {
+  /* ── Light Mode (Clean, Apple-inspired) ────────────────────────────────── */
+  --bg-page: 0 0% 98%;                  /* #fafafa */
+  --bg-surface: 0 0% 100%;             /* #ffffff */
+  --bg-surface-elevated: 0 0% 99%;      /* #fcfcfc */
+  --bg-overlay: 0 0% 95%;               /* #f2f2f2 */
+
+  --fg-default: 240 10% 3.9%;           /* #09090b (Zinc 950) */
+  --fg-muted: 240 3.8% 46.1%;           /* #71717a (Zinc 500) */
+  --fg-subtle: 240 4.8% 65.9%;          /* #a1a1aa (Zinc 400) */
+
+  /* Stripe-inspired primary/accent */
+  --color-primary: 250 84% 54%;         /* #635bff (Stripe Indigo) */
+  --color-primary-hover: 250 84% 48%;
+  --color-primary-foreground: 0 0% 100%;
+
+  /* Linear-inspired secondary/amber */
+  --color-secondary: 215 20.2% 65.1%;
+  --color-secondary-hover: 215 20.2% 55.1%;
+  --color-secondary-foreground: 240 10% 3.9%;
+
+  --border-default: 240 5.9% 90%;       /* #e4e4e7 (Zinc 200) */
+  --border-strong: 240 5.9% 75%;
+  --border-glow: 250 84% 92%;
+
+  --color-muted: 240 4.8% 95.9%;
+  --color-muted-foreground: 240 4% 16%;
+
+  /* Status Colors */
+  --color-success: 142.1 76.2% 36.3%;   /* Emerald 600 */
+  --color-warning: 37.9 90.2% 50.2%;    /* Amber 500 */
+  --color-error: 346.8 77.2% 49.8%;     /* Rose 600 */
+  --color-info: 198.6 88.7% 48.4%;      /* Sky 500 */
+
+  /* Shadows (Stripe-inspired soft, ambient, multi-layered) */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 16px -1px rgba(0, 0, 0, 0.03), 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 12px 32px -4px rgba(0, 0, 0, 0.04), 0 4px 12px 0 rgba(0, 0, 0, 0.02);
+  --shadow-xl: 0 24px 64px -8px rgba(0, 0, 0, 0.06), 0 8px 24px 0 rgba(0, 0, 0, 0.04);
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --glass-blur: 16px;
+
+  /* Grid lines (Subtle light grid) */
+  --grid-line: rgba(9, 9, 11, 0.03);
+}
+
+.dark {
+  /* ── Dark Mode (Obsidian & Ink, Linear/Linear inspired) ────────────────── */
+  --bg-page: 240 10% 2%;                /* #030303 (Obsidian true dark) */
+  --bg-surface: 240 10% 3.9%;           /* #09090b (Zinc 950) */
+  --bg-surface-elevated: 240 10% 5.8%;  /* #0f0f12 */
+  --bg-overlay: 240 10% 8%;             /* #141417 */
+
+  --fg-default: 0 0% 98%;               /* #fafafa (Zinc 50) */
+  --fg-muted: 240 5% 64.9%;             /* #a1a1aa (Zinc 400) */
+  --fg-subtle: 240 3.7% 15.9%;          /* #27272a (Zinc 800) */
+
+  /* Brighter Indigo/Violet for dark mode contrast */
+  --color-primary: 250 100% 68%;        /* #8c82ff */
+  --color-primary-hover: 250 100% 74%;
+  --color-primary-foreground: 0 0% 100%;
+
+  --color-secondary: 240 3.7% 15.9%;
+  --color-secondary-hover: 240 5.3% 26.1%;
+  --color-secondary-foreground: 0 0% 98%;
+
+  --border-default: 240 3.7% 15.9%;     /* #27272a (Zinc 800) */
+  --border-strong: 240 5.3% 26.1%;      /* #3f3f46 (Zinc 700) */
+  --border-glow: 250 100% 68% / 0.15;
+
+  --color-muted: 240 3.7% 15.9%;
+  --color-muted-foreground: 240 5% 64.9%;
+
+  /* Status Colors */
+  --color-success: 142.1 70.6% 45.3%;   /* Emerald 500 */
+  --color-warning: 47.9 95.8% 51.8%;    /* Yellow 500 */
+  --color-error: 346.8 87.2% 56.5%;     /* Rose 500 */
+  --color-info: 198.6 88.7% 48.4%;      /* Sky 500 */
+
+  /* Shadows (Multi-layered black shadows for high elevation contrast) */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px -2px rgba(0, 0, 0, 0.5), 0 2px 4px 0 rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 16px 40px -4px rgba(0, 0, 0, 0.7), 0 4px 12px 0 rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 32px 80px -8px rgba(0, 0, 0, 0.8), 0 12px 28px 0 rgba(0, 0, 0, 0.5);
+
+  /* Glassmorphism */
+  --glass-bg: rgba(9, 9, 11, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: 20px;
+
+  /* Grid lines (Subtle dark grid) */
+  --grid-line: rgba(255, 255, 255, 0.015);
+}
