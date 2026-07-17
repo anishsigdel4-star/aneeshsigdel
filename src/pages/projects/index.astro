@@ -1,6 +1,6 @@
 ---
 /**
- * src/pages/projects/index.astro — Projects listing page
+ * src/pages/projects/index.astro — Premium Projects Showcase Page
  */
 
 import Page from '@layouts/Page.astro';
@@ -8,6 +8,7 @@ import { getCollection } from 'astro:content';
 import Card from '@components/ui/Card.astro';
 import Badge from '@components/ui/Badge.astro';
 import Tag from '@components/ui/Tag.astro';
+import Section from '@components/layout/Section.astro';
 
 const allProjects = await getCollection('projects', ({ data }) => !data.draft);
 const projects = allProjects.sort(
@@ -20,60 +21,115 @@ const statusVariantMap = {
   'archived': 'default',
   'coming-soon': 'warning',
 } as const;
+
+const featured = projects.filter((p) => p.data.featured);
+const rest = projects.filter((p) => !p.data.featured);
 ---
 
 <Page
-  title="Projects"
-  description="A curated showcase of projects I've built, led, and shipped."
+  title="Projects — Systems Built & Shipped"
+  description="A curated showcase of fintech systems, SaaS platforms, developer tools, and infrastructure projects designed, built, and led to production."
+  fullWidth={true}
 >
-  <div class="mb-12">
-    <h1 class="text-[hsl(var(--color-foreground))] mb-4">Projects</h1>
-    <p class="text-lg text-[hsl(var(--color-foreground-muted))]">
-      A curated showcase of projects I've built, led, and shipped.
-    </p>
-  </div>
-
-  {projects.length > 0 ? (
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-      {projects.map((project) => (
-        <Card href={`/projects/${project.id}`} variant="default" padding="md">
-          {project.data.coverImage && (
-            <figure class="-mx-6 -mt-6 mb-5 rounded-t-2xl overflow-hidden">
-              <img
-                src={project.data.coverImage}
-                alt={project.data.coverImageAlt ?? project.data.title}
-                class="w-full object-cover aspect-video"
-                loading="lazy"
-              />
-            </figure>
-          )}
-
-          <div class="flex items-start justify-between gap-3 mb-3">
-            <h2 class="text-xl font-bold text-[hsl(var(--color-foreground))]">
-              {project.data.title}
-            </h2>
-            <Badge variant={statusVariantMap[project.data.status]}>
-              {project.data.status.replace('-', ' ')}
-            </Badge>
-          </div>
-
-          <p class="text-sm text-[hsl(var(--color-foreground-muted))] mb-4 line-clamp-2">
-            {project.data.description}
-          </p>
-
-          {project.data.techStack.length > 0 && (
-            <div class="flex flex-wrap gap-1.5">
-              {project.data.techStack.slice(0, 5).map((tech) => (
-                <Tag>{tech}</Tag>
-              ))}
-            </div>
-          )}
-        </Card>
-      ))}
+  <!-- Hero -->
+  <Section background="grid-dots" padding="hero" borderBottom={true}>
+    <div class="flex flex-col gap-4 max-w-2xl reveal-on-scroll">
+      <Badge variant="secondary" size="sm" dot={true}>Portfolio</Badge>
+      <h1 class="text-4xl md:text-5xl font-serif font-bold text-foreground leading-tight">
+        Systems Built & Shipped to Production.
+      </h1>
+      <p class="text-lg text-foreground-muted leading-relaxed">
+        A showcase of distributed transaction systems, SaaS developer tools, infrastructure platforms, and advisory products designed, led, and shipped end-to-end.
+      </p>
     </div>
-  ) : (
-    <div class="text-center py-20 text-[hsl(var(--color-foreground-muted))]">
-      <p class="text-xl mb-2">Projects coming soon</p>
-    </div>
+  </Section>
+
+  <!-- Featured Projects -->
+  {featured.length > 0 && (
+    <Section borderBottom={true}>
+      <div class="flex flex-col gap-8">
+        <p class="text-xs font-semibold text-foreground-subtle uppercase tracking-widest reveal-on-scroll">Featured Builds</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal-on-scroll">
+          {featured.map((project) => (
+            <Card href={`/projects/${project.id}`} variant="elevated" padding="lg">
+              <div class="flex flex-col gap-5 h-full">
+                <div class="flex items-start justify-between gap-3">
+                  <h2 class="text-2xl font-bold font-serif text-foreground leading-tight">
+                    {project.data.title}
+                  </h2>
+                  <Badge variant={statusVariantMap[project.data.status]} size="sm" dot={true}>
+                    {project.data.status.replace('-', ' ')}
+                  </Badge>
+                </div>
+                <p class="text-sm text-foreground-muted leading-relaxed line-clamp-3">
+                  {project.data.summary}
+                </p>
+                {project.data.techStack.length > 0 && (
+                  <div class="flex flex-wrap gap-1.5 mt-auto pt-4 border-t border-border-premium/50">
+                    {project.data.techStack.slice(0, 6).map((tech) => (
+                      <Tag>{tech}</Tag>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </Section>
   )}
+
+  <!-- All Other Projects -->
+  {rest.length > 0 && (
+    <Section>
+      <div class="flex flex-col gap-6">
+        <p class="text-xs font-semibold text-foreground-subtle uppercase tracking-widest reveal-on-scroll">All Projects</p>
+        <div class="grid grid-cols-1 gap-4 reveal-on-scroll">
+          {rest.map((project) => (
+            <Card href={`/projects/${project.id}`} variant="default" padding="md">
+              <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
+                <div class="flex-1 flex flex-col gap-2">
+                  <div class="flex items-center gap-3">
+                    <h2 class="text-lg font-bold font-serif text-foreground">{project.data.title}</h2>
+                    <Badge variant={statusVariantMap[project.data.status]} size="sm">
+                      {project.data.status.replace('-', ' ')}
+                    </Badge>
+                  </div>
+                  <p class="text-sm text-foreground-muted line-clamp-2">{project.data.description}</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5 md:justify-end">
+                  {project.data.techStack.slice(0, 4).map((tech) => (
+                    <Tag>{tech}</Tag>
+                  ))}
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </Section>
+  )}
+
+  {projects.length === 0 && (
+    <Section>
+      <div class="text-center py-24 flex flex-col items-center gap-4 text-foreground-muted reveal-on-scroll">
+        <svg class="h-12 w-12 opacity-20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+        </svg>
+        <p class="text-xl font-serif font-bold text-foreground">Projects showcased soon</p>
+        <p class="text-sm">Working on something great. Check back shortly.</p>
+      </div>
+    </Section>
+  )}
+
+  <script>
+    function setupReveals() {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
+      }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal-on-scroll').forEach((el) => obs.observe(el));
+    }
+    setupReveals();
+    document.addEventListener('astro:page-load', setupReveals);
+  </script>
 </Page>

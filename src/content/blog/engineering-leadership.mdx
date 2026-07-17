@@ -1,0 +1,39 @@
+---
+title: "Engineering Leadership at Scale: From IC to CTO"
+description: "Practical frameworks for transitioning from senior individual contributor to leading high-performance engineering organizations."
+publishedAt: 2026-07-05
+author: "Aneesh Sigdel"
+tags: ["Leadership", "Engineering Management", "Career"]
+featured: false
+draft: false
+readingTime: 7
+---
+
+The transition from a highly effective senior engineer to a principal leader requires a complete paradigm shift. As an IC, you optimize for technical depth. As a leader, your throughput is measured by the clarity of frameworks you install, the systems you design for human performance, and how effectively you remove friction from your team's execution path.
+
+## 1. The Accountability Inversion
+
+Early career engineers are rewarded for individual contribution. As scope expands, you must invert this model entirely. A staff-level engineer has not fully completed a task if team members cannot confidently execute similar decisions independently. This is the root of organizational leverage.
+
+## 2. Building High-Trust Infrastructure
+
+A high-performing engineering team operates on three structural pillars:
+
+*   **Psychological Safety**: Team members must be able to raise concerns about system design, delivery risk, or team dynamics without fear of attribution.
+*   **Autonomous Decision Layers**: Architecture decisions at the component level should be delegated down, not held at VP/Director level. Reserve senior alignment for inter-team boundary disputes.
+*   **Outcomes Over Outputs**: KPIs should anchor to business impact metrics (conversion rates, latency SLAs, error rates) rather than lines of code or tickets closed.
+
+## 3. Technical Debt as Strategic Risk
+
+A frequent mistake I see in scaling engineering organizations is treating technical debt as a technology problem when it is actually a delivery risk problem. Map your debt surface to probability-weighted impact to your next quarter's OKRs. Then make investment vs. deferment decisions accordingly.
+
+```typescript
+// Debt prioritization: Impact Score = (Risk * Business Impact) / Migration Cost
+function debtPriorityScore(riskFactor: number, bizImpact: number, migrationCost: number): number {
+  return (riskFactor * bizImpact) / migrationCost;
+}
+```
+
+## 4. The 1-on-1 as Architectural Instrument
+
+1-on-1s are not status meetings. They are the primary instrument for detecting organizational signals early — burnout risk, misaligned incentives, structural bottlenecks, and career stagnation. Use structured coaching frameworks (GROW, SBI feedback) to make these sessions generative.

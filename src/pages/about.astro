@@ -1,14 +1,340 @@
 ---
 /**
- * src/pages/about.astro — About page
+ * src/pages/about.astro — Compelling Founder Story About Page
+ * Inspired by Vercel and Apple's minimalist layouts, Linear's core values, and Stripe's fluid grid structures.
  */
 
 import Page from '@layouts/Page.astro';
 import { SITE } from '@constants/site';
+import Card from '@components/ui/Card.astro';
+import Tag from '@components/ui/Tag.astro';
+import Badge from '@components/ui/Badge.astro';
+import Section from '@components/layout/Section.astro';
+import Timeline, { type TimelineItem } from '@components/ui/Timeline.astro';
 
-const description = `Learn more about ${SITE.name} — founder, entrepreneur, project manager, and technology leader.`;
+// ─── Career Timeline Milestones ─────────────────────────────────────────────
+const careerTimeline: TimelineItem[] = [
+  {
+    date: "2024 — Present",
+    title: "Lead Solutions Architect & Fractional CTO",
+    subtitle: "FinTech Advisory",
+    description: "Designing stateless multi-region payment routing backends. Auditing infrastructure stacks to achieve 99.99% edge availability. Coordinating delivery cycles across engineering teams.",
+    status: "active",
+    tags: ["Distributed Databases", "API Gateway Routing", "FinTech Scale", "AWS"],
+  },
+  {
+    date: "2022 — 2024",
+    title: "Senior Technical Program Manager",
+    subtitle: "Vercel",
+    description: "Orchestrated developer feedback pipelines into core router frameworks, shaving 14% latency off edge caching layers. Coordinated delivery processes with open-source core teams.",
+    status: "completed",
+    tags: ["Edge Infrastructure", "Next.js Core", "Developer Experience", "CI/CD"],
+  },
+  {
+    date: "2020 — 2022",
+    title: "Engineering Team Lead",
+    subtitle: "Linear",
+    description: "Pioneered offline persistence client databases. Designed sub-millisecond local indexing systems to enable fluid workspace updates. Managed feature roadmaps.",
+    status: "completed",
+    tags: ["WebSockets", "TypeScript", "Offline Sync", "Product Delivery"],
+  },
+  {
+    date: "2018 — 2020",
+    title: "Co-Founder & Chief Architect",
+    subtitle: "DevFlow SaaS",
+    description: "Co-founded a deployment diagnostics dashboard platform. Scaled active databases to 10k reads/sec, led engineering hiring pipelines, and negotiated seed stage investments.",
+    status: "completed",
+    tags: ["Founding", "Database Clustering", "Go", "Docker", "Seed Fundraising"],
+  },
+];
+
+// ─── Skills & Daily Tool Stack ──────────────────────────────────────────────
+const technologies = [
+  "Go", "Rust", "TypeScript", "PostgreSQL", "Redis", 
+  "Apache Kafka", "Docker", "Kubernetes", "AWS Infrastructure", "Terraform IaC"
+];
+
+const dailyTools = [
+  "Neovim / VS Code", "Figma", "Unix Shell (zsh)", 
+  "Notion Workspace", "Linear (Issue Tracking)", "Slack / Discord"
+];
 ---
 
-<Page title="About" description={description}>
-  <!-- About content will be built here -->
+<Page
+  title="The Founder Story"
+  description={`Learn about ${SITE.name} — founder, technology leader, Solutions Architect, and Fractional CTO.`}
+  fullWidth={true}
+>
+  <!-- 1. HERO SECTION -->
+  <Section id="about-hero" background="grid-dots" padding="hero" borderBottom={true}>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 flex flex-col gap-6 reveal-on-scroll">
+        <Badge variant="primary" size="sm" dot={true}>The Story</Badge>
+        <h1 class="text-4xl md:text-6xl font-serif font-bold text-foreground leading-[1.1] tracking-tight">
+          Building with purpose.<br />
+          Leading with clarity.<br />
+          <span class="bg-gradient-to-r from-brand-primary to-brand-primary-hover bg-clip-text text-transparent">
+            Designing for scale.
+          </span>
+        </h1>
+        <p class="text-lg text-foreground-muted leading-relaxed max-w-xl">
+          A narrative of engineering systems that withstand load, managing teams that deliver with velocity, and advisory models that align business objectives to architecture.
+        </p>
+      </div>
+      <div class="lg:col-span-5 flex justify-center reveal-on-scroll">
+        <!-- Interactive Avatar box -->
+        <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-premium-xl bg-gradient-to-tr from-brand-primary/10 to-brand-primary-hover/5 p-4 border border-border-premium/50 flex items-center justify-center shadow-premium-lg">
+          <svg class="w-full h-full text-brand-primary/20" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="20" width="160" height="160" rx="36" fill="currentColor" opacity="0.3"/>
+            <path d="M100 65 C115 65, 125 75, 125 90 C125 105, 115 115, 100 115 C85 115, 75 105, 75 90 C75 75, 85 65, 100 65 Z M60 155 C60 125, 80 130, 100 130 C120 130, 140 125, 140 155 Z" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 2. BIOGRAPHY SECTION -->
+  <Section id="bio" borderBottom={true}>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-4 flex flex-col gap-3 reveal-on-scroll">
+        <Badge variant="secondary" size="sm" dot={true}>Biography</Badge>
+        <h2 class="text-3xl font-serif font-bold text-foreground">The Narrative</h2>
+      </div>
+      <div class="lg:col-span-8 flex flex-col gap-6 text-foreground-muted leading-relaxed reveal-on-scroll">
+        <p>
+          My engineering path started out of simple curiosity: how do computers sync across networks, database clusters, and stateless threads? That drive to build things led me to spend years hands-on with databases, writing sequencers in Go, and co-founding my own SaaS diagnostics platform.
+        </p>
+        <p>
+          As systems scale, the bottlenecks shift from pure code limits to organizational complexity. I realized that achieving high product velocity requires not just decoupled system architectures, but also aligned, high-trust engineering cultures.
+        </p>
+        <p>
+          Today, I operate as a Lead Solutions Architect and Fractional CTO. I advise fast-growing FinTech and SaaS startups on architectural transitions, performance bottlenecks, and technical program management strategies.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 3. MISSION, VISION & PHILOSOPHY -->
+  <Section id="core-pillars" borderBottom={true} background="overlay">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <Card variant="elevated" padding="lg" class="reveal-on-scroll flex flex-col gap-4">
+        <div class="h-10 w-10 rounded-lg bg-brand-primary/10 flex items-center justify-center text-brand-primary">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold font-serif text-foreground">Mission</h3>
+        <p class="text-sm text-foreground-muted leading-relaxed">
+          To bridge deep system complexity with transparent business logic, helping growing startups build robust, performant products.
+        </p>
+      </Card>
+
+      <Card variant="elevated" padding="lg" class="reveal-on-scroll flex flex-col gap-4">
+        <div class="h-10 w-10 rounded-lg bg-brand-primary/10 flex items-center justify-center text-brand-primary">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold font-serif text-foreground">Vision</h3>
+        <p class="text-sm text-foreground-muted leading-relaxed">
+          A web powered by clean, stateless event-driven frameworks and built by engineers working in environments of high trust and clear standards.
+        </p>
+      </Card>
+
+      <Card variant="elevated" padding="lg" class="reveal-on-scroll flex flex-col gap-4">
+        <div class="h-10 w-10 rounded-lg bg-brand-primary/10 flex items-center justify-center text-brand-primary">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold font-serif text-foreground">Leadership</h3>
+        <p class="text-sm text-foreground-muted leading-relaxed">
+          Lead through coaching. Establish clear architectural standards, encourage extreme ownership, and foster high-trust operations.
+        </p>
+      </Card>
+    </div>
+  </Section>
+
+  <!-- 4. TIMELINE SECTION -->
+  <Section id="career-milestones" borderBottom={true}>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-4 flex flex-col gap-4 reveal-on-scroll">
+        <Badge variant="secondary" size="sm" dot={true}>Milestones</Badge>
+        <h2 class="text-3xl font-serif font-bold text-foreground">Career Timeline</h2>
+        <p class="text-foreground-muted leading-relaxed">
+          A timeline of building SaaS platforms, managing edge routing changes, and consulting startups.
+        </p>
+      </div>
+      <div class="lg:col-span-8 reveal-on-scroll">
+        <Timeline items={careerTimeline} />
+      </div>
+    </div>
+  </Section>
+
+  <!-- 5. VALUES & WORKFLOW -->
+  <Section id="values-workflow" background="grid-dots" borderBottom={true}>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      {/* Column 1: Core Values */}
+      <div class="flex flex-col gap-6 reveal-on-scroll">
+        <h2 class="text-3xl font-serif font-bold text-foreground">Personal Values</h2>
+        <ul class="flex flex-col gap-4" role="list">
+          <li class="flex gap-4">
+            <span class="h-6 w-6 rounded-full bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center text-xs font-bold text-brand-primary shrink-0 mt-0.5">1</span>
+            <div>
+              <strong class="text-foreground font-semibold">Extreme Ownership</strong>
+              <p class="text-sm text-foreground-muted mt-1">Take complete accountability for both system uptime metrics and organizational delivery outcomes.</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="h-6 w-6 rounded-full bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center text-xs font-bold text-brand-primary shrink-0 mt-0.5">2</span>
+            <div>
+              <strong class="text-foreground font-semibold">Decoupled Thinking</strong>
+              <p class="text-sm text-foreground-muted mt-1">Strive for stateless execution, modular component setups, and isolated transaction layers.</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="h-6 w-6 rounded-full bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center text-xs font-bold text-brand-primary shrink-0 mt-0.5">3</span>
+            <div>
+              <strong class="text-foreground font-semibold">Continuous Refinement</strong>
+              <p class="text-sm text-foreground-muted mt-1">Always seek performance optimizations, whether in system architecture pipelines or organizational flows.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      {/* Column 2: Daily Workflow */}
+      <div class="flex flex-col gap-6 reveal-on-scroll">
+        <h2 class="text-3xl font-serif font-bold text-foreground">Daily Workflow</h2>
+        <ul class="flex flex-col gap-4" role="list">
+          <li class="flex gap-4">
+            <span class="h-6 w-6 rounded-full bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center text-xs font-bold text-brand-primary shrink-0 mt-0.5">✓</span>
+            <div>
+              <strong class="text-foreground font-semibold">Deep Focus Blocks</strong>
+              <p class="text-sm text-foreground-muted mt-1">Protecting 3-hour blocks daily for heads-down systems engineering, data modeling, and performance code. </p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="h-6 w-6 rounded-full bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center text-xs font-bold text-brand-primary shrink-0 mt-0.5">✓</span>
+            <div>
+              <strong class="text-foreground font-semibold">Architectural Auditing</strong>
+              <p class="text-sm text-foreground-muted mt-1">Reviewing database schemas, trace routing latency metrics, and infrastructure security configs.</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="h-6 w-6 rounded-full bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center text-xs font-bold text-brand-primary shrink-0 mt-0.5">✓</span>
+            <div>
+              <strong class="text-foreground font-semibold">Asynchronous Syncs</strong>
+              <p class="text-sm text-foreground-muted mt-1">Using clear Slack outlines, Linear updates, and detailed Figma boards to minimize synchronous alignment meetings.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6. SKILLS & TOOLS ECOSYSTEM -->
+  <Section id="tech-stack" borderBottom={true}>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div class="flex flex-col gap-4 reveal-on-scroll">
+        <Badge variant="secondary" size="sm" dot={true}>Ecosystem</Badge>
+        <h2 class="text-3xl font-serif font-bold text-foreground">Skills & Tools</h2>
+        <p class="text-foreground-muted leading-relaxed">
+          A visual catalog of technologies I build systems with, alongside the daily developer tools I use to coordinate product development workflows.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-6 reveal-on-scroll">
+        <div>
+          <h3 class="text-sm font-semibold text-foreground uppercase tracking-wider mb-3">Technologies</h3>
+          <div class="flex flex-wrap gap-2">
+            {technologies.map((tech) => <Tag>{tech}</Tag>)}
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-semibold text-foreground uppercase tracking-wider mb-3">Daily Tool Stack</h3>
+          <div class="flex flex-wrap gap-2">
+            {dailyTools.map((tool) => <Tag>{tool}</Tag>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 7. ACHIEVEMENTS -->
+  <Section id="achievements" background="overlay" borderBottom={true}>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+      <div class="reveal-on-scroll flex flex-col gap-2">
+        <span class="text-5xl font-serif font-bold text-brand-primary tracking-tight">$15M+</span>
+        <span class="text-sm font-semibold text-foreground">Revenue Expansion Enabled</span>
+        <p class="text-xs text-foreground-muted mt-1">Through performance auditing, load scaling, and fractional guidance.</p>
+      </div>
+      <div class="reveal-on-scroll flex flex-col gap-2">
+        <span class="text-5xl font-serif font-bold text-brand-primary tracking-tight">99.99%</span>
+        <span class="text-sm font-semibold text-foreground">Edge Routing Uptime</span>
+        <p class="text-xs text-foreground-muted mt-1">Architected with stateless servers, Redis caching, and edge routing layers.</p>
+      </div>
+      <div class="reveal-on-scroll flex flex-col gap-2">
+        <span class="text-5xl font-serif font-bold text-brand-primary tracking-tight">50+</span>
+        <span class="text-sm font-semibold text-foreground">Engineers Guided & Mentored</span>
+        <p class="text-xs text-foreground-muted mt-1">Coaching teams on clean architectures, Git practices, and agile workflows.</p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 8. HOBBIES -->
+  <Section id="hobbies">
+    <div class="flex flex-col gap-12">
+      <div class="flex flex-col gap-3 reveal-on-scroll">
+        <Badge variant="secondary" size="sm" dot={true}>Beyond Tech</Badge>
+        <h2 class="text-3xl font-serif font-bold text-foreground">Outside the Office</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-on-scroll">
+        <Card variant="default" padding="md" class="flex flex-col gap-3">
+          <span class="text-brand-primary text-xl font-bold">📷</span>
+          <h3 class="text-lg font-bold font-serif text-foreground">Minimalist Photography</h3>
+          <p class="text-xs text-foreground-muted leading-relaxed">
+            Capturing geometry, architectural details, and negative space landscapes. Helping maintain my visual focus and design aesthetic.
+          </p>
+        </Card>
+        <Card variant="default" padding="md" class="flex flex-col gap-3">
+          <span class="text-brand-primary text-xl font-bold">🥾</span>
+          <h3 class="text-lg font-bold font-serif text-foreground">Mountain Trekking</h3>
+          <p class="text-xs text-foreground-muted leading-relaxed">
+            Hiking along mountain trails. Stepping away from the keyboard to clarify ideas and find design inspiration.
+          </p>
+        </Card>
+        <Card variant="default" padding="md" class="flex flex-col gap-3">
+          <span class="text-brand-primary text-xl font-bold">✏️</span>
+          <h3 class="text-lg font-bold font-serif text-foreground">Open-Source Writing</h3>
+          <p class="text-xs text-foreground-muted leading-relaxed">
+            Documenting scaling blueprints, Go patterns, and React optimization practices on technical logs to give back to the developer community.
+          </p>
+        </Card>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Interaction observer viewport reveal triggers -->
+  <script>
+    function setupScrollReveals() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+        observer.observe(el);
+      });
+    }
+
+    setupScrollReveals();
+    document.addEventListener('astro:page-load', setupScrollReveals);
+  </script>
 </Page>

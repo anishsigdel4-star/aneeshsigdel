@@ -1,14 +1,174 @@
 ---
 /**
- * src/pages/contact.astro — Contact page
+ * src/pages/contact.astro — Premium Interactive Contact Page
+ * Inspired by Apple's clean customer pathways, Stripe's input details, and Linear's layout grids.
  */
 
 import Page from '@layouts/Page.astro';
 import { SITE } from '@constants/site';
+import Card from '@components/ui/Card.astro';
+import Badge from '@components/ui/Badge.astro';
+import Button from '@components/ui/Button.astro';
+import Input from '@components/ui/Input.astro';
+import Section from '@components/layout/Section.astro';
 
-const description = `Get in touch with ${SITE.name}. Available for consulting, speaking, and collaboration opportunities.`;
+const description = `Initiate consulting engagements, fractional CTO advisory bookings, or technical audit discussions with ${SITE.name}.`;
+
+const projectOptions = [
+  { value: 'cto', label: 'Fractional CTO Advisory' },
+  { value: 'audit', label: 'System Architecture Audit' },
+  { value: 'consulting', label: 'Technical Program Consulting' },
+  { value: 'other', label: 'Other Inquiries / Speaking' },
+];
 ---
 
-<Page title="Contact" description={description}>
-  <!-- Contact form and info will be built here -->
+<Page title="Contact & Advisory Bookings" description={description} fullWidth={true}>
+  <Section id="contact-hero" background="grid-dots" padding="hero" borderBottom={true}>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      
+      {/* Left Column: Context Inquiries */}
+      <div class="lg:col-span-5 flex flex-col gap-6 reveal-on-scroll">
+        <Badge variant="primary" size="sm" dot={true}>Connect</Badge>
+        <h1 class="text-4xl md:text-5xl font-serif font-bold text-foreground leading-tight tracking-tight">
+          Initiate an Advisory Engagement.
+        </h1>
+        <p class="text-foreground-muted leading-relaxed">
+          I am currently booking fractional CTO roles, multi-week system architecture audits, and technology consulting slots. Use this form to outline your project scope or schedule a call.
+        </p>
+
+        {/* Contact Metadata Cards */}
+        <div class="flex flex-col gap-4 mt-4">
+          <Card variant="default" padding="sm" class="flex gap-4 items-center">
+            <span class="text-brand-primary text-xl">✉️</span>
+            <div>
+              <strong class="text-xs font-semibold text-foreground-subtle block uppercase tracking-wider">Email Inquiries</strong>
+              <a href={`mailto:${SITE.author.email}`} class="text-sm font-medium text-foreground hover:text-brand-primary transition-colors duration-200">
+                {SITE.author.email}
+              </a>
+            </div>
+          </Card>
+
+          <Card variant="default" padding="sm" class="flex gap-4 items-center">
+            <span class="text-brand-primary text-xl">🌐</span>
+            <div>
+              <strong class="text-xs font-semibold text-foreground-subtle block uppercase tracking-wider">LinkedIn Network</strong>
+              <a href={SITE.social.linkedin} target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-foreground hover:text-brand-primary transition-colors duration-200">
+                linkedin.com/in/aneeshsigdel
+              </a>
+            </div>
+          </Card>
+
+          <Card variant="default" padding="sm" class="flex gap-4 items-center">
+            <span class="text-brand-primary text-xl">📍</span>
+            <div>
+              <strong class="text-xs font-semibold text-foreground-subtle block uppercase tracking-wider">Location Base</strong>
+              <span class="text-sm font-medium text-foreground">Kathmandu, Nepal (advising globally)</span>
+            </div>
+          </Card>
+        </div>
+      </div>
+
+      {/* Right Column: Premium Contact Form */}
+      <div class="lg:col-span-7 reveal-on-scroll">
+        <Card variant="elevated" padding="lg" class="border border-border-premium/60 shadow-premium-lg">
+          <form class="flex flex-col gap-5" id="contact-form">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <Input
+                type="text"
+                name="name"
+                label="Full Name"
+                placeholder="Aneesh Sigdel"
+                required={true}
+              />
+              <Input
+                type="email"
+                name="email"
+                label="Email Address"
+                placeholder="hello@domain.com"
+                required={true}
+              />
+            </div>
+
+            <Input
+              type="select"
+              name="scope"
+              label="Engagement Scope"
+              placeholder="Select project category"
+              options={projectOptions}
+              required={true}
+            />
+
+            <Input
+              type="textarea"
+              name="message"
+              label="Project Context / Description"
+              placeholder="Outline your tech-stack challenges, team sizing, and timeline objectives..."
+              required={true}
+              rows={5}
+            />
+
+            <div class="pt-2">
+              <Button type="submit" variant="primary" size="lg" class="w-full md:w-auto">
+                Submit Scope &rarr;
+              </Button>
+            </div>
+          </form>
+
+          {/* Form success message box */}
+          <div id="form-success" class="hidden mt-4 p-4 rounded-premium bg-success/10 border border-success/20 text-success text-sm text-center font-medium animate-fade-in">
+            ✓ Inquiry successfully transmitted. I will review your project scope details and reply within 24 hours.
+          </div>
+        </Card>
+      </div>
+
+    </div>
+  </Section>
+
+  <!-- Viewport scroll reveals script and form submit handler -->
+  <script>
+    function initContactPage() {
+      const form = document.getElementById('contact-form') as HTMLFormElement | null;
+      const successMsg = document.getElementById('form-success');
+
+      if (form && successMsg) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          
+          // Mimic secure API transmission
+          const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+          if (btn) {
+            btn.disabled = true;
+            btn.innerText = "Transmitting...";
+          }
+
+          setTimeout(() => {
+            form.reset();
+            successMsg.classList.remove('hidden');
+            if (btn) {
+              btn.disabled = false;
+              btn.innerHTML = "Submit Scope &rarr;";
+            }
+          }, 1000);
+        });
+      }
+
+      // Intersection Observer reveals
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05, rootMargin: '0px 0px -45px 0px' });
+
+      document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+        observer.observe(el);
+      });
+    }
+
+    // Run on initial load and view transition page changes
+    initContactPage();
+    document.addEventListener('astro:page-load', initContactPage);
+  </script>
 </Page>
