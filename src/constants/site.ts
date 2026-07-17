@@ -23,7 +23,7 @@ export const SITE = {
     twitter: 'https://twitter.com/anishsigdel',
     linkedin: 'https://linkedin.com/in/anishsigdel',
     github: 'https://github.com/anishsigdel',
-    youtube: 'https://youtube.com/@MeroSafar',
+    youtube: 'https://www.youtube.com/@aneeshsigdel',
   },
   /** Used in robots.txt and sitemap */
   robots: {

@@ -1,135 +1,275 @@
----
+﻿---
 /**
- * src/pages/projects/index.astro — Premium Projects Showcase Page
+ * src/pages/projects/index.astro — Redesigned "Portfolio" Tab for vCard Portfolio
  */
 
-import Page from '@layouts/Page.astro';
+import Base from '@layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import Card from '@components/ui/Card.astro';
-import Badge from '@components/ui/Badge.astro';
-import Tag from '@components/ui/Tag.astro';
-import Section from '@components/layout/Section.astro';
 
 const allProjects = await getCollection('projects', ({ data }) => !data.draft);
-const projects = allProjects.sort(
+const rawProjects = allProjects.sort(
   (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
 );
 
-const statusVariantMap = {
-  'active': 'success',
-  'completed': 'primary',
-  'archived': 'default',
-  'coming-soon': 'warning',
-} as const;
+// Map projects to static categories for the portfolio filters
+const projects = rawProjects.map((p) => {
+  let category = 'Web Dev';
+  if (p.id === 'khelkunja') {
+    category = 'Business';
+  } else if (p.id === 'mero-safar') {
+    category = 'Content';
+  } else if (p.data.tags.includes('Operations') || p.data.tags.includes('Management')) {
+    category = 'Business';
+  }
+  return {
+    ...p,
+    category
+  };
+});
 
-const featured = projects.filter((p) => p.data.featured);
-const rest = projects.filter((p) => !p.data.featured);
+const categories = ['All', 'Business', 'Web Dev', 'Content'];
 ---
 
-<Page
-  title="Projects — Systems Built & Shipped"
-  description="A curated showcase of fintech systems, SaaS platforms, developer tools, and infrastructure projects designed, built, and led to production."
-  fullWidth={true}
+<Base
+  title="Portfolio | Er. Anish Sigdel"
+  description="Explore my portfolio of civil engineering projects, business management ventures, web systems, and content vlogs."
 >
-  <!-- Hero -->
-  <Section background="grid-dots" padding="hero" borderBottom={true}>
-    <div class="flex flex-col gap-4 max-w-2xl reveal-on-scroll">
-      <Badge variant="secondary" size="sm" dot={true}>Portfolio</Badge>
-      <h1 class="text-4xl md:text-5xl font-serif font-bold text-foreground leading-tight">
-        Systems Built & Shipped to Production.
-      </h1>
-      <p class="text-lg text-foreground-muted leading-relaxed">
-        A showcase of distributed transaction systems, SaaS developer tools, infrastructure platforms, and advisory products designed, led, and shipped end-to-end.
-      </p>
-    </div>
-  </Section>
+  <!-- Page Title -->
+  <header class="vcard-page-header">
+    <h2 class="vcard-page-header__title">Portfolio</h2>
+    <div class="vcard-page-header__underline"></div>
+  </header>
 
-  <!-- Featured Projects -->
-  {featured.length > 0 && (
-    <Section borderBottom={true}>
-      <div class="flex flex-col gap-8">
-        <p class="text-xs font-semibold text-foreground-subtle uppercase tracking-widest reveal-on-scroll">Featured Builds</p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal-on-scroll">
-          {featured.map((project) => (
-            <Card href={`/projects/${project.id}`} variant="elevated" padding="lg">
-              <div class="flex flex-col gap-5 h-full">
-                <div class="flex items-start justify-between gap-3">
-                  <h2 class="text-2xl font-bold font-serif text-foreground leading-tight">
-                    {project.data.title}
-                  </h2>
-                  <Badge variant={statusVariantMap[project.data.status]} size="sm" dot={true}>
-                    {project.data.status.replace('-', ' ')}
-                  </Badge>
-                </div>
-                <p class="text-sm text-foreground-muted leading-relaxed line-clamp-3">
-                  {project.data.summary}
-                </p>
-                {project.data.techStack.length > 0 && (
-                  <div class="flex flex-wrap gap-1.5 mt-auto pt-4 border-t border-border-premium/50">
-                    {project.data.techStack.slice(0, 6).map((tech) => (
-                      <Tag>{tech}</Tag>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </Card>
-          ))}
-        </div>
+  <!-- Filter Bar -->
+  <ul class="vcard-filter-bar">
+    {categories.map((cat) => (
+      <li class="vcard-filter-item">
+        <button
+          class={`vcard-filter-btn ${cat === 'All' ? 'active' : ''}`}
+          data-filter-btn={cat.toLowerCase()}
+        >
+          {cat}
+        </button>
+      </li>
+    ))}
+  </ul>
+
+  <!-- Portfolio Grid -->
+  <div class="vcard-portfolio-grid">
+    {projects.map((p) => (
+      <div
+        class="vcard-portfolio-item"
+        data-category={p.category.toLowerCase()}
+      >
+        <a href={`/projects/${p.id}`} class="vcard-portfolio-card">
+          <!-- Card Image Container -->
+          <div class="vcard-portfolio-card__img-box">
+            <img
+              src={p.data.coverImage || '/images/card-banner.png'}
+              alt={p.data.coverImageAlt || p.data.title}
+              class="vcard-portfolio-card__img"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="vcard-portfolio-card__overlay">
+              <span class="vcard-portfolio-card__eye">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Card Content Info -->
+          <h3 class="vcard-portfolio-card__title">{p.data.title}</h3>
+          <p class="vcard-portfolio-card__category">{p.category}</p>
+        </a>
       </div>
-    </Section>
-  )}
+    ))}
+  </div>
+</Base>
 
-  <!-- All Other Projects -->
-  {rest.length > 0 && (
-    <Section>
-      <div class="flex flex-col gap-6">
-        <p class="text-xs font-semibold text-foreground-subtle uppercase tracking-widest reveal-on-scroll">All Projects</p>
-        <div class="grid grid-cols-1 gap-4 reveal-on-scroll">
-          {rest.map((project) => (
-            <Card href={`/projects/${project.id}`} variant="default" padding="md">
-              <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
-                <div class="flex-1 flex flex-col gap-2">
-                  <div class="flex items-center gap-3">
-                    <h2 class="text-lg font-bold font-serif text-foreground">{project.data.title}</h2>
-                    <Badge variant={statusVariantMap[project.data.status]} size="sm">
-                      {project.data.status.replace('-', ' ')}
-                    </Badge>
-                  </div>
-                  <p class="text-sm text-foreground-muted line-clamp-2">{project.data.description}</p>
-                </div>
-                <div class="flex flex-wrap gap-1.5 md:justify-end">
-                  {project.data.techStack.slice(0, 4).map((tech) => (
-                    <Tag>{tech}</Tag>
-                  ))}
-                </div>
-              </div>
-            </Card>
-          ))}
-        </div>
-      </div>
-    </Section>
-  )}
+<script>
+  function setupPortfolioFilter() {
+    const filterButtons = document.querySelectorAll('[data-filter-btn]');
+    const portfolioItems = document.querySelectorAll('.vcard-portfolio-item');
 
-  {projects.length === 0 && (
-    <Section>
-      <div class="text-center py-24 flex flex-col items-center gap-4 text-foreground-muted reveal-on-scroll">
-        <svg class="h-12 w-12 opacity-20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
-        </svg>
-        <p class="text-xl font-serif font-bold text-foreground">Projects showcased soon</p>
-        <p class="text-sm">Working on something great. Check back shortly.</p>
-      </div>
-    </Section>
-  )}
+    if (!filterButtons.length || !portfolioItems.length) return;
 
-  <script>
-    function setupReveals() {
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
-      }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
-      document.querySelectorAll('.reveal-on-scroll').forEach((el) => obs.observe(el));
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        // Toggle active button class
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const selectedFilter = btn.getAttribute('data-filter-btn');
+
+        portfolioItems.forEach((item) => {
+          const itemCat = item.getAttribute('data-category');
+          if (selectedFilter === 'all' || selectedFilter === itemCat) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+  }
+
+  // Initialize
+  setupPortfolioFilter();
+  // Support Astro View Transitions
+  document.addEventListener('astro:page-load', setupPortfolioFilter);
+</script>
+
+<style>
+  /* ── Page Header ────────────────────────────── */
+  .vcard-page-header {
+    position: relative;
+    margin-bottom: 2rem;
+  }
+  .vcard-page-header__title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-foreground);
+    margin: 0;
+  }
+  .vcard-page-header__underline {
+    width: 38px;
+    height: 5px;
+    background: linear-gradient(90deg, var(--color-brand-primary) 0%, var(--color-brand-secondary) 100%);
+    border-radius: 3px;
+    margin-top: 0.5rem;
+  }
+
+  /* ── Filter Bar ─────────────────────────────── */
+  .vcard-filter-bar {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+  }
+  .vcard-filter-btn {
+    background: transparent;
+    border: none;
+    color: var(--color-foreground-subtle);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0.2rem 0.5rem;
+    transition: var(--transition-apple);
+  }
+  .vcard-filter-btn:hover {
+    color: var(--color-foreground-muted);
+  }
+  .vcard-filter-btn.active {
+    color: var(--color-brand-primary);
+  }
+
+  /* ── Portfolio Grid ─────────────────────────── */
+  .vcard-portfolio-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  @media (min-width: 640px) {
+    .vcard-portfolio-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
-    setupReveals();
-    document.addEventListener('astro:page-load', setupReveals);
-  </script>
-</Page>
+  }
+  @media (min-width: 1024px) {
+    .vcard-portfolio-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .vcard-portfolio-item {
+    transition: var(--transition-apple);
+  }
+  .vcard-portfolio-item.hidden {
+    display: none;
+  }
+
+  /* Portfolio Card */
+  .vcard-portfolio-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    group: hover;
+  }
+
+  /* Image Wrap */
+  .vcard-portfolio-card__img-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--color-muted-box);
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--color-border-premium);
+  }
+  .vcard-portfolio-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-apple);
+  }
+
+  /* Eye overlay */
+  .vcard-portfolio-card__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition-apple);
+    z-index: 2;
+  }
+  .vcard-portfolio-card__eye {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--color-surface-elevated);
+    border: 1px solid var(--color-border-premium);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-brand-primary);
+    transform: scale(0.85);
+    transition: var(--transition-apple);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Hover States */
+  .vcard-portfolio-card:hover .vcard-portfolio-card__img {
+    transform: scale(1.05);
+  }
+  .vcard-portfolio-card:hover .vcard-portfolio-card__overlay {
+    opacity: 1;
+  }
+  .vcard-portfolio-card:hover .vcard-portfolio-card__eye {
+    transform: scale(1);
+  }
+
+  /* Info Meta */
+  .vcard-portfolio-card__title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+    margin: 0 0 0.15rem 0;
+    line-height: 1.35;
+  }
+  .vcard-portfolio-card__category {
+    font-size: 0.75rem;
+    color: var(--color-foreground-subtle);
+    margin: 0;
+  }
+</style>

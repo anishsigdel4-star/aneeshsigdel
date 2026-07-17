@@ -5,98 +5,91 @@
    ========================================================================== */
 
 :root {
-  /* ── Light Mode (Clean, Apple-inspired) ────────────────────────────────── */
-  --bg-page: 0 0% 98%;                  /* #fafafa */
+  /* ── Light Mode (Styled to clean elegant contrast) ─────────────────────── */
+  --bg-page: 0 0% 95%;                  /* #f2f2f2 */
   --bg-surface: 0 0% 100%;             /* #ffffff */
-  --bg-surface-elevated: 0 0% 99%;      /* #fcfcfc */
-  --bg-overlay: 0 0% 95%;               /* #f2f2f2 */
+  --bg-surface-elevated: 0 0% 98%;      /* #fafafa */
+  --bg-overlay: 0 0% 92%;               /* #ebebeb */
 
-  --fg-default: 240 10% 3.9%;           /* #09090b (Zinc 950) */
-  --fg-muted: 240 3.8% 46.1%;           /* #71717a (Zinc 500) */
-  --fg-subtle: 240 4.8% 65.9%;          /* #a1a1aa (Zinc 400) */
+  --fg-default: 0 0% 7%;                /* Smoky black */
+  --fg-muted: 0 0% 30%;
+  --fg-subtle: 0 0% 50%;
 
-  /* Stripe-inspired primary/accent */
-  --color-primary: 250 84% 54%;         /* #635bff (Stripe Indigo) */
-  --color-primary-hover: 250 84% 48%;
-  --color-primary-foreground: 0 0% 100%;
+  /* VCard primary/accent - Yellow/Gold */
+  --color-primary: 45 100% 48%;         /* Rich gold */
+  --color-primary-hover: 45 100% 42%;
+  --color-primary-foreground: 0 0% 7%;
 
-  /* Linear-inspired secondary/amber */
-  --color-secondary: 215 20.2% 65.1%;
-  --color-secondary-hover: 215 20.2% 55.1%;
-  --color-secondary-foreground: 240 10% 3.9%;
+  --color-secondary: 45 54% 45%;        /* Vegas gold */
+  --color-secondary-hover: 45 54% 38%;
+  --color-secondary-foreground: 0 0% 100%;
 
-  --border-default: 240 5.9% 90%;       /* #e4e4e7 (Zinc 200) */
-  --border-strong: 240 5.9% 75%;
-  --border-glow: 250 84% 92%;
+  --border-default: 0 0% 85%;
+  --border-strong: 0 0% 70%;
+  --border-glow: 45 100% 72% / 0.15;
 
-  --color-muted: 240 4.8% 95.9%;
-  --color-muted-foreground: 240 4% 16%;
+  --color-muted: 0 0% 90%;
+  --color-muted-foreground: 0 0% 40%;
 
   /* Status Colors */
-  --color-success: 142.1 76.2% 36.3%;   /* Emerald 600 */
-  --color-warning: 37.9 90.2% 50.2%;    /* Amber 500 */
-  --color-error: 346.8 77.2% 49.8%;     /* Rose 600 */
-  --color-info: 198.6 88.7% 48.4%;      /* Sky 500 */
+  --color-success: 142.1 76.2% 36.3%;
+  --color-warning: 37.9 90.2% 50.2%;
+  --color-error: 346.8 77.2% 49.8%;
+  --color-info: 198.6 88.7% 48.4%;
 
-  /* Shadows (Stripe-inspired soft, ambient, multi-layered) */
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
   --shadow-md: 0 4px 16px -1px rgba(0, 0, 0, 0.03), 0 2px 4px 0 rgba(0, 0, 0, 0.02);
   --shadow-lg: 0 12px 32px -4px rgba(0, 0, 0, 0.04), 0 4px 12px 0 rgba(0, 0, 0, 0.02);
   --shadow-xl: 0 24px 64px -8px rgba(0, 0, 0, 0.06), 0 8px 24px 0 rgba(0, 0, 0, 0.04);
   
-  /* Glassmorphism */
   --glass-bg: rgba(255, 255, 255, 0.65);
   --glass-border: rgba(0, 0, 0, 0.06);
   --glass-blur: 16px;
 
-  /* Grid lines (Subtle light grid) */
   --grid-line: rgba(9, 9, 11, 0.03);
 }
 
 .dark {
-  /* ── Dark Mode (Obsidian & Ink, Linear/Linear inspired) ────────────────── */
-  --bg-page: 240 10% 2%;                /* #030303 (Obsidian true dark) */
-  --bg-surface: 240 10% 3.9%;           /* #09090b (Zinc 950) */
-  --bg-surface-elevated: 240 10% 5.8%;  /* #0f0f12 */
-  --bg-overlay: 240 10% 8%;             /* #141417 */
+  /* ── Dark Mode (vCard Signature Dark: Smoky Black & Eerie Black & Gold Accents) ── */
+  --bg-page: 0 0% 7%;                   /* Smoky black #111111 */
+  --bg-surface: 240 2% 12%;            /* Eerie black #1e1e1f */
+  --bg-surface-elevated: 240 2% 15%;   /* Onyx/Jet-like #252526 */
+  --bg-overlay: 240 2% 18%;             /* #2d2d30 */
 
-  --fg-default: 0 0% 98%;               /* #fafafa (Zinc 50) */
-  --fg-muted: 240 5% 64.9%;             /* #a1a1aa (Zinc 400) */
-  --fg-subtle: 240 3.7% 15.9%;          /* #27272a (Zinc 800) */
+  --fg-default: 0 0% 98%;               /* White-2 */
+  --fg-muted: 0 0% 84%;                /* Light-gray */
+  --fg-subtle: 0 0% 70%;               /* Light-gray-70 */
 
-  /* Brighter Indigo/Violet for dark mode contrast */
-  --color-primary: 250 100% 68%;        /* #8c82ff */
-  --color-primary-hover: 250 100% 74%;
-  --color-primary-foreground: 0 0% 100%;
+  /* Gold/Yellow Accent */
+  --color-primary: 45 100% 72%;         /* Yellow-gold #ffdb70 */
+  --color-primary-hover: 45 100% 64%;
+  --color-primary-foreground: 0 0% 7%;
 
-  --color-secondary: 240 3.7% 15.9%;
-  --color-secondary-hover: 240 5.3% 26.1%;
+  --color-secondary: 45 54% 58%;        /* Vegas gold #cca750 */
+  --color-secondary-hover: 45 54% 48%;
   --color-secondary-foreground: 0 0% 98%;
 
-  --border-default: 240 3.7% 15.9%;     /* #27272a (Zinc 800) */
-  --border-strong: 240 5.3% 26.1%;      /* #3f3f46 (Zinc 700) */
-  --border-glow: 250 100% 68% / 0.15;
+  --border-default: 0 0% 22%;           /* Jet #383838 */
+  --border-strong: 0 0% 28%;            /* #484848 */
+  --border-glow: 45 100% 72% / 0.12;
 
-  --color-muted: 240 3.7% 15.9%;
-  --color-muted-foreground: 240 5% 64.9%;
+  --color-muted: 0 0% 22%;
+  --color-muted-foreground: 0 0% 84%;
 
   /* Status Colors */
-  --color-success: 142.1 70.6% 45.3%;   /* Emerald 500 */
-  --color-warning: 47.9 95.8% 51.8%;    /* Yellow 500 */
-  --color-error: 346.8 87.2% 56.5%;     /* Rose 500 */
-  --color-info: 198.6 88.7% 48.4%;      /* Sky 500 */
+  --color-success: 142.1 70.6% 45.3%;
+  --color-warning: 45 100% 72%;
+  --color-error: 346.8 87.2% 56.5%;
+  --color-info: 198.6 88.7% 48.4%;
 
-  /* Shadows (Multi-layered black shadows for high elevation contrast) */
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 16px -2px rgba(0, 0, 0, 0.5), 0 2px 4px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 20px -2px rgba(0, 0, 0, 0.5), 0 2px 4px 0 rgba(0, 0, 0, 0.3);
   --shadow-lg: 0 16px 40px -4px rgba(0, 0, 0, 0.7), 0 4px 12px 0 rgba(0, 0, 0, 0.4);
   --shadow-xl: 0 32px 80px -8px rgba(0, 0, 0, 0.8), 0 12px 28px 0 rgba(0, 0, 0, 0.5);
 
-  /* Glassmorphism */
-  --glass-bg: rgba(9, 9, 11, 0.55);
+  --glass-bg: rgba(30, 30, 31, 0.75);
   --glass-border: rgba(255, 255, 255, 0.08);
   --glass-blur: 20px;
 
-  /* Grid lines (Subtle dark grid) */
   --grid-line: rgba(255, 255, 255, 0.015);
 }

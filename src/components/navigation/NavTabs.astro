@@ -1,0 +1,131 @@
+﻿---
+/**
+ * NavTabs.astro
+ * Header tabs for main card navigation.
+ * Renders as top-right tabs on desktop, and static bottom bar on mobile.
+ */
+
+const currentPath = Astro.url.pathname;
+
+const tabs = [
+  { label: 'About', href: '/' },
+  { label: 'Resume', href: '/resume' },
+  { label: 'Portfolio', href: '/projects' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Contact', href: '/contact' }
+];
+
+function isTabActive(href: string) {
+  if (href === '/') {
+    return currentPath === '/' || currentPath === '/about' || currentPath === '/about/';
+  }
+  return currentPath.startsWith(href);
+}
+---
+
+<nav class="nav-tabs">
+  <ul class="nav-tabs__list">
+    {tabs.map((tab) => {
+      const active = isTabActive(tab.href);
+      return (
+        <li class="nav-tabs__item">
+          <a
+            href={tab.href}
+            class={`nav-tabs__link ${active ? 'active' : ''}`}
+            aria-current={active ? 'page' : undefined}
+          >
+            {tab.label}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</nav>
+
+<style>
+  /* ── Desktop & Base Style ────────────────────── */
+  .nav-tabs {
+    background: var(--color-surface-elevated);
+    border: 1px solid var(--color-border-premium);
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    height: 60px;
+    z-index: 50;
+  }
+
+  @media (min-width: 1024px) {
+    .nav-tabs {
+      position: absolute;
+      top: 0;
+      right: 0;
+      border-radius: 0 20px 0 20px;
+      border-top: none;
+      border-right: none;
+      height: 65px;
+      padding: 0 2.5rem;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .nav-tabs {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 65px;
+      background: color-mix(in srgb, var(--color-surface) 95%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: none;
+      border-left: none;
+      border-right: none;
+      border-top: 1px solid var(--color-border-premium);
+      border-radius: 12px 12px 0 0;
+      justify-content: center;
+      padding: 0 1rem;
+    }
+  }
+
+  .nav-tabs__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    justify-content: space-around;
+  }
+
+  @media (min-width: 1024px) {
+    .nav-tabs__list {
+      gap: 2.25rem;
+      justify-content: flex-end;
+    }
+  }
+
+  .nav-tabs__link {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-foreground-subtle);
+    text-decoration: none;
+    transition: var(--transition-apple);
+    position: relative;
+    padding: 0.5rem 0;
+  }
+
+  @media (min-width: 1024px) {
+    .nav-tabs__link {
+      font-size: 0.95rem;
+    }
+  }
+
+  .nav-tabs__link:hover {
+    color: var(--color-foreground-muted);
+  }
+
+  .nav-tabs__link.active {
+    color: var(--color-brand-primary);
+  }
+</style>

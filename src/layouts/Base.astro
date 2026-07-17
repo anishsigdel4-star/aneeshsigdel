@@ -13,11 +13,15 @@
 
 import type { SEOProps, StructuredData } from '@localTypes/seo';
 import SEO from '@components/seo/SEO.astro';
-import Header from '@components/layout/Header.astro';
-import Footer from '@components/layout/Footer.astro';
-import PageWrapper from '@components/layout/PageWrapper.astro';
+import Sidebar from '@components/layout/Sidebar.astro';
+import NavTabs from '@components/navigation/NavTabs.astro';
 import { ClientRouter } from 'astro:transitions';
 import { SITE } from '@constants/site';
+
+// ─── Global Styles (imported here so Vite/Astro bundles them correctly) ───────
+import '@styles/global.css';
+import '@styles/theme.css';
+import '@styles/animations.css';
 
 // ─── Props ─────────────────────────────────────────────────────────────────
 
@@ -88,10 +92,7 @@ const {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <!-- Global styles (Tailwind v4 + typography + theme tokens) -->
-    <link rel="stylesheet" href="/src/styles/global.css" />
-    <link rel="stylesheet" href="/src/styles/theme.css" />
-    <link rel="stylesheet" href="/src/styles/animations.css" />
+    <!-- Preconnect to Google Fonts CDN for fast font loading -->
 
     <!-- Astro Client Router (page transitions) -->
     <ClientRouter />
@@ -113,8 +114,7 @@ const {
     </script>
   </head>
 
-  <body class="flex min-h-dvh flex-col bg-[hsl(var(--color-background))] text-[hsl(var(--color-foreground))] antialiased">
-
+  <body class="bg-[var(--color-page)] text-[var(--color-foreground)] antialiased min-h-screen">
     <!-- Skip to main content (accessibility) -->
     <a
       href="#main-content"
@@ -128,19 +128,25 @@ const {
       Skip to main content
     </a>
 
-    <!-- Header -->
-    <Header />
-
-    <!-- Page Content -->
     {wrapContent ? (
-      <PageWrapper>
-        <slot />
-      </PageWrapper>
-    ) : (
-      <slot />
-    )}
+      <div class="max-w-[1250px] mx-auto px-4 py-8 md:py-12 lg:py-20 flex flex-col lg:flex-row gap-6 items-start pb-24 lg:pb-20">
+        <!-- Left Sidebar Column -->
+        <div class="w-full lg:w-[280px] lg:flex-shrink-0">
+          <Sidebar />
+        </div>
 
-    <!-- Footer -->
-    <Footer />
+        <!-- Right Main Content Card -->
+        <div class="w-full min-h-[500px] bg-[var(--color-surface)] border border-[var(--color-border-premium)] rounded-[20px] p-6 md:p-8 lg:p-10 relative pt-[85px] lg:pt-[105px] overflow-hidden">
+          <NavTabs />
+          <main id="main-content" class="active-tab-fade">
+            <slot />
+          </main>
+        </div>
+      </div>
+    ) : (
+      <main id="main-content" class="active-tab-fade">
+        <slot />
+      </main>
+    )}
   </body>
 </html>

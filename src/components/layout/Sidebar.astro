@@ -1,0 +1,433 @@
+﻿---
+/**
+ * Sidebar.astro
+ * Sticky profile panel on the left (desktop), collapsible panel on top (mobile).
+ */
+
+import { SITE } from '@constants/site';
+---
+
+<aside class="sidebar-card" data-sidebar>
+  <!-- Sidebar Header Info -->
+  <div class="sidebar-card__info-box">
+    <figure class="sidebar-card__avatar-box">
+      <img
+        src="/images/anish-sigdel.jpg"
+        alt={SITE.name}
+        class="sidebar-card__avatar"
+        width="150"
+        height="150"
+      />
+    </figure>
+
+    <div class="sidebar-card__header-meta">
+      <h1 class="sidebar-card__name" title={SITE.name}>{SITE.name}</h1>
+      <p class="sidebar-card__title">Civil Engineer & CEO</p>
+    </div>
+
+    <!-- Toggle contacts button for mobile -->
+    <button class="sidebar-card__toggle-btn" data-sidebar-btn aria-expanded="false">
+      <span>Show Contacts</span>
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" class="sidebar-card__toggle-icon">
+        <path d="M2 4L6 8L10 4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Collapsible Content (Contacts and socials) -->
+  <div class="sidebar-card__more-info">
+    <div class="sidebar-card__separator"></div>
+
+    <ul class="sidebar-card__contacts-list">
+      <!-- Email -->
+      <li class="sidebar-card__contact-item">
+        <div class="sidebar-card__icon-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+        </div>
+        <div class="sidebar-card__contact-info">
+          <p class="sidebar-card__contact-label">Email</p>
+          <a href={`mailto:${SITE.author.email}`} class="sidebar-card__contact-value">{SITE.author.email}</a>
+        </div>
+      </li>
+
+      <!-- Phone -->
+      <li class="sidebar-card__contact-item">
+        <div class="sidebar-card__icon-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <div class="sidebar-card__contact-info">
+          <p class="sidebar-card__contact-label">Phone</p>
+          <a href={`tel:${SITE.author.phone}`} class="sidebar-card__contact-value">{SITE.author.phone}</a>
+        </div>
+      </li>
+
+      <!-- Location -->
+      <li class="sidebar-card__contact-item">
+        <div class="sidebar-card__icon-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div class="sidebar-card__contact-info">
+          <p class="sidebar-card__contact-label">Location</p>
+          <address class="sidebar-card__contact-value not-italic">Pokhara, Nepal</address>
+        </div>
+      </li>
+
+      <!-- CV Download -->
+      <li class="sidebar-card__contact-item">
+        <div class="sidebar-card__icon-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+          </svg>
+        </div>
+        <div class="sidebar-card__contact-info">
+          <p class="sidebar-card__contact-label">Resume</p>
+          <a href="/images/anish-sigdel-resume.pdf" download class="sidebar-card__contact-value sidebar-card__cv-link">
+            Download CV PDF
+          </a>
+        </div>
+      </li>
+    </ul>
+
+    <div class="sidebar-card__separator"></div>
+
+    <!-- Social Links -->
+    <ul class="sidebar-card__socials-list">
+      {SITE.social.linkedin && (
+        <li>
+          <a href={SITE.social.linkedin} target="_blank" rel="noopener noreferrer" class="sidebar-card__social-link" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
+        </li>
+      )}
+      {SITE.social.github && (
+        <li>
+          <a href={SITE.social.github} target="_blank" rel="noopener noreferrer" class="sidebar-card__social-link" aria-label="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>
+            </svg>
+          </a>
+        </li>
+      )}
+      {SITE.social.twitter && (
+        <li>
+          <a href={SITE.social.twitter} target="_blank" rel="noopener noreferrer" class="sidebar-card__social-link" aria-label="Twitter">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>
+            </svg>
+          </a>
+        </li>
+      )}
+      {SITE.social.youtube && (
+        <li>
+          <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" class="sidebar-card__social-link" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+            </svg>
+          </a>
+        </li>
+      )}
+    </ul>
+  </div>
+</aside>
+
+<script>
+  function setupSidebarToggle() {
+    const sidebar = document.querySelector('[data-sidebar]');
+    const sidebarBtn = document.querySelector('[data-sidebar-btn]');
+
+    if (!sidebar || !sidebarBtn) return;
+
+    sidebarBtn.addEventListener('click', () => {
+      const isExpanded = sidebar.classList.toggle('active');
+      sidebarBtn.setAttribute('aria-expanded', isExpanded.toString());
+      
+      const buttonText = sidebarBtn.querySelector('span');
+      if (buttonText) {
+        buttonText.textContent = isExpanded ? 'Hide Contacts' : 'Show Contacts';
+      }
+    });
+  }
+
+  // Initialize
+  setupSidebarToggle();
+  // Support Astro View Transitions
+  document.addEventListener('astro:page-load', setupSidebarToggle);
+</script>
+
+<style>
+  /* ── Sidebar Container ────────────────────────── */
+  .sidebar-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-premium);
+    border-radius: 20px;
+    padding: 1.5rem;
+    position: relative;
+    z-index: 10;
+    transition: var(--transition-apple);
+    overflow: hidden;
+  }
+
+  @media (min-width: 1024px) {
+    .sidebar-card {
+      position: sticky;
+      top: 60px;
+      padding: 2.25rem 1.8rem;
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+    }
+  }
+
+  /* ── Header Area ────────────────────────────── */
+  .sidebar-card__info-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+  }
+
+  @media (min-width: 1024px) {
+    .sidebar-card__info-box {
+      flex-direction: column;
+      text-align: center;
+      gap: 1.8rem;
+    }
+  }
+
+  /* Avatar */
+  .sidebar-card__avatar-box {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--color-muted-box), transparent);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border-premium);
+  }
+
+  @media (min-width: 1024px) {
+    .sidebar-card__avatar-box {
+      width: 150px;
+      height: 150px;
+      border-radius: 30px;
+    }
+  }
+
+  .sidebar-card__avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Meta Names */
+  .sidebar-card__header-meta {
+    flex-grow: 1;
+  }
+
+  .sidebar-card__name {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-foreground);
+    margin: 0 0 0.4rem 0;
+    line-height: 1.25;
+  }
+
+  @media (min-width: 1024px) {
+    .sidebar-card__name {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  .sidebar-card__title {
+    font-size: 0.775rem;
+    font-weight: 500;
+    color: var(--color-foreground-subtle);
+    background: var(--color-muted-box);
+    padding: 0.3rem 0.8rem;
+    border-radius: 8px;
+    width: fit-content;
+    margin: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .sidebar-card__title {
+      margin-inline: auto;
+      font-size: 0.825rem;
+    }
+  }
+
+  /* Toggle button on mobile */
+  .sidebar-card__toggle-btn {
+    position: absolute;
+    top: 0.2rem;
+    right: 0.2rem;
+    background: transparent;
+    border: 1px solid var(--color-border-premium);
+    color: var(--color-brand-primary);
+    font-size: 0.725rem;
+    font-weight: 600;
+    padding: 0.35rem 0.65rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+    transition: var(--transition-apple);
+  }
+
+  .sidebar-card__toggle-btn:hover {
+    background: color-mix(in srgb, var(--color-brand-primary) 10%, transparent);
+  }
+
+  .sidebar-card__toggle-icon {
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar-card.active .sidebar-card__toggle-icon {
+    transform: rotate(180deg);
+  }
+
+  @media (min-width: 1024px) {
+    .sidebar-card__toggle-btn {
+      display: none;
+    }
+  }
+
+  /* Separators */
+  .sidebar-card__separator {
+    height: 1px;
+    background: var(--color-border-premium);
+    margin: 1.5rem 0;
+  }
+
+  /* Collapsible Area */
+  .sidebar-card__more-info {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+  }
+
+  @media (max-width: 1023px) {
+    .sidebar-card.active .sidebar-card__more-info {
+      max-height: 500px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .sidebar-card__more-info {
+      max-height: none;
+      overflow: visible;
+    }
+  }
+
+  /* ── Contact Items ───────────────────────────── */
+  .sidebar-card__contacts-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .sidebar-card__contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .sidebar-card__icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--color-surface-elevated), transparent);
+    border: 1px solid var(--color-border-premium);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-brand-primary);
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .sidebar-card__contact-info {
+    flex-grow: 1;
+    min-width: 0;
+  }
+
+  .sidebar-card__contact-label {
+    font-size: 0.725rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--color-foreground-subtle);
+    margin: 0 0 0.15rem 0;
+  }
+
+  .sidebar-card__contact-value {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--color-foreground-muted);
+    margin: 0;
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: var(--transition-apple);
+  }
+
+  .sidebar-card__contact-value:hover:not(address) {
+    color: var(--color-brand-primary);
+  }
+
+  .sidebar-card__cv-link {
+    font-weight: 500;
+    color: var(--color-brand-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .sidebar-card__cv-link:hover {
+    color: var(--color-brand-primary-hover);
+  }
+
+  /* ── Social Icons ────────────────────────────── */
+  .sidebar-card__socials-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  @media (min-width: 1024px) {
+    .sidebar-card__socials-list {
+      justify-content: flex-start;
+      padding-left: 0.5rem;
+    }
+  }
+
+  .sidebar-card__social-link {
+    color: var(--color-foreground-subtle);
+    transition: var(--transition-apple);
+    display: block;
+  }
+
+  .sidebar-card__social-link:hover {
+    color: var(--color-brand-primary);
+    transform: translateY(-2px);
+  }
+</style>

@@ -1,0 +1,292 @@
+﻿---
+/**
+ * src/pages/resume.astro — Redesigned "Resume" Tab for vCard Portfolio
+ */
+
+import Base from '@layouts/Base.astro';
+import { SITE } from '@constants/site';
+
+const education = [
+  {
+    title: 'Manipal University Jaipur',
+    date: '2024 — 2026',
+    subtitle: 'Master of Business Administration (MBA) in Project Management',
+    desc: 'Deepened competencies in corporate finance, project procurement, operations strategy, leadership decisions, and predictive business analytics.'
+  },
+  {
+    title: 'Pokhara Engineering College',
+    date: '2015 — 2020',
+    subtitle: 'Bachelor of Civil Engineering',
+    desc: 'Acquired structural design fundamentals, site survey methods, quantity surveying, cost estimation planning, and AutoCAD structural detailing.'
+  }
+];
+
+const experience = [
+  {
+    title: 'Khelkunja Arena Pvt. Ltd.',
+    date: '2024 — Present',
+    subtitle: 'Chief Executive Officer (CEO)',
+    desc: 'Directing full operations, brand expansion, financial projections, team alignment, marketing campaigns, and technology integrations at Pokhara’s premier multi-sport center.'
+  },
+  {
+    title: 'National Noble Planners Pvt. Ltd.',
+    date: '2020 — 2024',
+    subtitle: 'Managing Director',
+    desc: 'Spearheaded corporate operations in the construction sector, delivering 30+ residential and commercial structures with budgets exceeding NPR 15 Crore. Oversaw surveying, cost controls, and client contract management.'
+  }
+];
+
+const skills = [
+  { name: 'Civil Engineering & Quantity Surveying', level: '90%' },
+  { name: 'Business Operations & Project Management', level: '85%' },
+  { name: 'Web Development (Astro, TypeScript, Tailwind)', level: '80%' },
+  { name: 'Video Editing & Content Creation (Premiere Pro)', level: '85%' }
+];
+---
+
+<Base
+  title="Resume | Er. Anish Sigdel"
+  description={`Read the professional CV, milestones, and daily tools stack of ${SITE.name}.`}
+>
+  <!-- Page Title -->
+  <header class="vcard-page-header">
+    <h2 class="vcard-page-header__title">Resume</h2>
+    <div class="vcard-page-header__underline"></div>
+  </header>
+
+  <!-- Timelines Grid -->
+  <div class="vcard-timelines-container">
+    <!-- Education Column -->
+    <section class="vcard-timeline-section">
+      <div class="vcard-timeline-section__header">
+        <div class="vcard-timeline-section__icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+            <path d="M6 6h10M6 10h10"/>
+          </svg>
+        </div>
+        <h3 class="vcard-timeline-section__title">Education</h3>
+      </div>
+
+      <ol class="vcard-timeline-list">
+        {education.map((item) => (
+          <li class="vcard-timeline-item">
+            <h4 class="vcard-timeline-item__title">{item.title}</h4>
+            <span class="vcard-timeline-item__date">{item.date}</span>
+            <p class="vcard-timeline-item__subtitle">{item.subtitle}</p>
+            <p class="vcard-timeline-item__desc">{item.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Experience Column -->
+    <section class="vcard-timeline-section">
+      <div class="vcard-timeline-section__header">
+        <div class="vcard-timeline-section__icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect width="20" height="14" x="2" y="7" rx="2" ry="2"/>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+          </svg>
+        </div>
+        <h3 class="vcard-timeline-section__title">Experience</h3>
+      </div>
+
+      <ol class="vcard-timeline-list">
+        {experience.map((item) => (
+          <li class="vcard-timeline-item">
+            <h4 class="vcard-timeline-item__title">{item.title}</h4>
+            <span class="vcard-timeline-item__date">{item.date}</span>
+            <p class="vcard-timeline-item__subtitle">{item.subtitle}</p>
+            <p class="vcard-timeline-item__desc">{item.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+
+  <!-- Skills Section -->
+  <section class="vcard-section mt-10">
+    <h3 class="vcard-section__title">My Skills</h3>
+    <div class="vcard-skills-card">
+      <ul class="vcard-skills-list">
+        {skills.map((skill) => (
+          <li class="vcard-skills-item">
+            <div class="vcard-skills-item__meta">
+              <span class="vcard-skills-item__name">{skill.name}</span>
+              <span class="vcard-skills-item__value">{skill.level}</span>
+            </div>
+            <div class="vcard-skills-item__bar-bg">
+              <div class="vcard-skills-item__bar-fill" style={`width: ${skill.level}`}></div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ── Page Header ────────────────────────────── */
+  .vcard-page-header {
+    position: relative;
+    margin-bottom: 2rem;
+  }
+  .vcard-page-header__title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-foreground);
+    margin: 0;
+  }
+  .vcard-page-header__underline {
+    width: 38px;
+    height: 5px;
+    background: linear-gradient(90deg, var(--color-brand-primary) 0%, var(--color-brand-secondary) 100%);
+    border-radius: 3px;
+    margin-top: 0.5rem;
+  }
+
+  /* ── Timelines Layout ────────────────────────── */
+  .vcard-timelines-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  /* Timeline Header */
+  .vcard-timeline-section {
+    position: relative;
+  }
+  .vcard-timeline-section__header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .vcard-timeline-section__icon-box {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--color-surface-elevated), transparent);
+    border: 1px solid var(--color-border-premium);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-brand-primary);
+  }
+  .vcard-timeline-section__title {
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+    margin: 0;
+  }
+
+  /* Vertical Timeline Path and Bullets */
+  .vcard-timeline-list {
+    list-style: none;
+    padding: 0 0 0 2.25rem;
+    margin: 0;
+    border-left: 1px solid var(--color-border-premium);
+    position: relative;
+  }
+  .vcard-timeline-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+  .vcard-timeline-item:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Timeline dot */
+  .vcard-timeline-item::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: calc(-2.25rem - 6px); /* Centers dot on line */
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--color-brand-primary);
+    border: 2px solid var(--color-surface);
+    box-shadow: 0 0 0 3px var(--color-border-premium);
+  }
+
+  /* Timeline Contents */
+  .vcard-timeline-item__title {
+    font-size: 0.975rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+    margin: 0 0 0.25rem 0;
+  }
+  .vcard-timeline-item__date {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-brand-primary);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .vcard-timeline-item__subtitle {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-foreground-muted);
+    margin: 0 0 0.5rem 0;
+  }
+  .vcard-timeline-item__desc {
+    font-size: 0.825rem;
+    color: var(--color-foreground-subtle);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ── Skills styling ──────────────────────────── */
+  .vcard-section {
+    margin-bottom: 1.5rem;
+  }
+  .vcard-section__title {
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+    margin: 0 0 1.25rem 0;
+  }
+  .vcard-skills-card {
+    background: linear-gradient(135deg, var(--color-surface-elevated), transparent);
+    border: 1px solid var(--color-border-premium);
+    border-radius: 14px;
+    padding: 1.75rem 1.5rem;
+  }
+  .vcard-skills-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .vcard-skills-item__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.45rem;
+  }
+  .vcard-skills-item__name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+  .vcard-skills-item__value {
+    font-size: 0.825rem;
+    font-weight: 500;
+    color: var(--color-foreground-muted);
+  }
+  .vcard-skills-item__bar-bg {
+    height: 8px;
+    background: var(--color-border-premium);
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+  .vcard-skills-item__bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-brand-primary) 0%, var(--color-brand-secondary) 100%);
+    border-radius: 9999px;
+  }
+</style>

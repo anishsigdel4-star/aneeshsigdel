@@ -4,14 +4,14 @@
    ========================================================================== */
 
 /* ─── Google Fonts ─────────────────────────────────────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..400&family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..400&family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 /* ─── Tailwind v4 Core Import ─────────────────────────────────────────────── */
 @import 'tailwindcss';
 
 /* ─── Tailwind v4 Theme Configuration ─────────────────────────────────────── */
 @theme {
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
@@ -161,4 +161,36 @@
 @keyframes shimmer-load {
   0% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-page);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted-box);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-primary);
+}
+
+/* Tab Content Fade In Animation */
+@utility active-tab-fade {
+  animation: active-tab-fade-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes active-tab-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
