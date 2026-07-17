@@ -99,6 +99,7 @@ const {
 
     <!-- ⚡ CRITICAL: Theme init script — MUST be before first paint to prevent FOUC -->
     <script is:inline>
+      // Apply theme immediately on first load
       (function () {
         try {
           var stored = localStorage.getItem('theme');
@@ -107,10 +108,31 @@ const {
           document.documentElement.classList.toggle('dark', theme === 'dark');
           document.documentElement.setAttribute('data-theme', theme);
         } catch (e) {
-          // Default to dark if localStorage is unavailable
           document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
         }
       })();
+
+      // Preserve theme across Astro View Transitions (Client Router)
+      // astro:before-swap fires just before the new <html> is swapped in.
+      // We copy the current theme state onto the incoming document so it
+      // inherits the correct class before any paint occurs.
+      document.addEventListener('astro:before-swap', function (e) {
+        try {
+          var theme = localStorage.getItem('theme') || 'dark';
+          e.newDocument.documentElement.classList.toggle('dark', theme === 'dark');
+          e.newDocument.documentElement.setAttribute('data-theme', theme);
+        } catch (_) {}
+      });
+
+      // Safety net: re-apply after swap in case anything wiped the class
+      document.addEventListener('astro:after-swap', function () {
+        try {
+          var theme = localStorage.getItem('theme') || 'dark';
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (_) {}
+      });
     </script>
   </head>
 

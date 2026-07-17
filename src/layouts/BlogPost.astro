@@ -81,84 +81,86 @@ const breadcrumbSchema: StructuredDataBreadcrumb = {
   tags={tags}
   schemas={[articleSchema, breadcrumbSchema]}
 >
-  <article class="w-full">
+  <div class="container-narrow py-12 md:py-16 animate-fade-in">
+    <article class="w-full">
 
-    <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" class="mb-8">
-      <ol class="flex items-center gap-2 text-sm text-[hsl(var(--color-foreground-muted))]" role="list">
-        <li><a href="/" class="hover:text-[hsl(var(--color-primary))] transition-colors">Home</a></li>
-        <li aria-hidden="true">/</li>
-        <li><a href="/blog" class="hover:text-[hsl(var(--color-primary))] transition-colors">Blog</a></li>
-        <li aria-hidden="true">/</li>
-        <li class="text-[hsl(var(--color-foreground))] truncate max-w-[200px]" aria-current="page">{title}</li>
-      </ol>
-    </nav>
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="mb-8">
+        <ol class="flex items-center gap-2 text-sm text-[var(--color-foreground-muted)]" role="list">
+          <li><a href="/" class="hover:text-[var(--color-brand-primary)] transition-colors">Home</a></li>
+          <li aria-hidden="true" class="text-[var(--color-foreground-subtle)]">/</li>
+          <li><a href="/journal" class="hover:text-[var(--color-brand-primary)] transition-colors">Journal</a></li>
+          <li aria-hidden="true" class="text-[var(--color-foreground-subtle)]">/</li>
+          <li class="text-[var(--color-foreground)] truncate max-w-[200px] font-medium" aria-current="page">{title}</li>
+        </ol>
+      </nav>
 
-    <!-- Post Header -->
-    <header class="mb-10">
-      <!-- Tags -->
-      {tags.length > 0 && (
-        <div class="flex flex-wrap gap-2 mb-4">
-          {tags.map((tag) => (
-            <Tag href={`/blog?tag=${tag}`}>{tag}</Tag>
-          ))}
+      <!-- Post Header -->
+      <header class="mb-10 border-b border-[var(--color-border-premium)] pb-8">
+        <!-- Tags -->
+        {tags.length > 0 && (
+          <div class="flex flex-wrap gap-2 mb-6">
+            {tags.map((tag) => (
+              <Tag href={`/journal?tag=${tag.toLowerCase()}`}>{tag}</Tag>
+            ))}
+          </div>
+        )}
+
+        <!-- Title -->
+        <h1 class="mb-4 text-3xl md:text-5xl font-extrabold text-[var(--color-foreground)] tracking-tight leading-tight">{title}</h1>
+
+        <!-- Description -->
+        <p class="text-lg md:text-xl text-[var(--color-foreground-muted)] leading-relaxed mb-6 font-light">{description}</p>
+
+        <!-- Meta row -->
+        <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-[var(--color-foreground-subtle)]">
+          <span>By <strong class="text-[var(--color-foreground)] font-semibold">{author}</strong></span>
+          <span aria-hidden="true" class="text-[var(--color-border-premium-strong)]">·</span>
+          <time datetime={publishedISO}>{formatDate(publishedAt)}</time>
+          {updatedAt && (
+            <>
+              <span aria-hidden="true" class="text-[var(--color-border-premium-strong)]">·</span>
+              <span>Updated <time datetime={updatedISO}>{formatDate(updatedAt)}</time></span>
+            </>
+          )}
+          {readingTime && (
+            <>
+              <span aria-hidden="true" class="text-[var(--color-border-premium-strong)]">·</span>
+              <span>{readingTime} min read</span>
+            </>
+          )}
         </div>
+      </header>
+
+      <!-- Cover Image -->
+      {coverImage && (
+        <figure class="mb-10 rounded-2xl overflow-hidden border border-[var(--color-border-premium)] shadow-premium-md">
+          <img
+            src={coverImage}
+            alt={coverImageAlt}
+            class="w-full object-cover aspect-video"
+            loading="eager"
+            decoding="async"
+          />
+        </figure>
       )}
 
-      <!-- Title -->
-      <h1 class="mb-4 text-[hsl(var(--color-foreground))]">{title}</h1>
-
-      <!-- Description -->
-      <p class="text-lg text-[hsl(var(--color-foreground-muted))] leading-relaxed mb-6">{description}</p>
-
-      <!-- Meta row -->
-      <div class="flex flex-wrap items-center gap-4 text-sm text-[hsl(var(--color-foreground-muted))]">
-        <span>By <strong class="text-[hsl(var(--color-foreground))]">{author}</strong></span>
-        <span aria-hidden="true">·</span>
-        <time datetime={publishedISO}>{formatDate(publishedAt)}</time>
-        {updatedAt && (
-          <>
-            <span aria-hidden="true">·</span>
-            <span>Updated <time datetime={updatedISO}>{formatDate(updatedAt)}</time></span>
-          </>
-        )}
-        {readingTime && (
-          <>
-            <span aria-hidden="true">·</span>
-            <span>{readingTime} min read</span>
-          </>
-        )}
+      <!-- MDX Content -->
+      <div class="prose active-tab-fade">
+        <slot />
       </div>
-    </header>
 
-    <!-- Cover Image -->
-    {coverImage && (
-      <figure class="mb-10 rounded-2xl overflow-hidden border border-[hsl(var(--color-border))]">
-        <img
-          src={coverImage}
-          alt={coverImageAlt}
-          class="w-full object-cover aspect-video"
-          loading="eager"
-          decoding="async"
-        />
-      </figure>
-    )}
-
-    <!-- MDX Content -->
-    <div class="prose">
-      <slot />
-    </div>
-
-    <!-- Post Footer -->
-    <footer class="mt-12 pt-8 border-t border-[hsl(var(--color-border))]">
-      {tags.length > 0 && (
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-sm text-[hsl(var(--color-foreground-muted))]">Tags:</span>
-          {tags.map((tag) => (
-            <Tag href={`/blog?tag=${tag}`}>{tag}</Tag>
-          ))}
-        </div>
-      )}
-    </footer>
-  </article>
+      <!-- Post Footer -->
+      <footer class="mt-16 pt-8 border-t border-[var(--color-border-premium)]">
+        {tags.length > 0 && (
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-sm font-medium text-[var(--color-foreground-subtle)]">Tags:</span>
+            {tags.map((tag) => (
+              <Tag href={`/journal?tag=${tag.toLowerCase()}`}>{tag}</Tag>
+            ))}
+          </div>
+        )}
+      </footer>
+    </article>
+  </div>
 </Base>
