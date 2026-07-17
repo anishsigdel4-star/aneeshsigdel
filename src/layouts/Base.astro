@@ -13,8 +13,8 @@
 
 import type { SEOProps, StructuredData } from '@localTypes/seo';
 import SEO from '@components/seo/SEO.astro';
-import Sidebar from '@components/layout/Sidebar.astro';
-import NavTabs from '@components/navigation/NavTabs.astro';
+import Navbar from '@components/navigation/Navbar.astro';
+import Footer from '@components/layout/Footer.astro';
 import { ClientRouter } from 'astro:transitions';
 import { SITE } from '@constants/site';
 
@@ -114,7 +114,7 @@ const {
     </script>
   </head>
 
-  <body class="bg-[var(--color-page)] text-[var(--color-foreground)] antialiased min-h-screen">
+  <body class="bg-[var(--color-page)] text-[var(--color-foreground)] antialiased min-h-screen flex flex-col pt-[70px]">
     <!-- Skip to main content (accessibility) -->
     <a
       href="#main-content"
@@ -128,25 +128,38 @@ const {
       Skip to main content
     </a>
 
-    {wrapContent ? (
-      <div class="max-w-[1250px] mx-auto px-4 py-8 md:py-12 lg:py-20 flex flex-col lg:flex-row gap-6 items-start pb-24 lg:pb-20">
-        <!-- Left Sidebar Column -->
-        <div class="w-full lg:w-[280px] lg:flex-shrink-0">
-          <Sidebar />
-        </div>
+    <!-- Floating Global Navigation Header -->
+    <Navbar />
 
-        <!-- Right Main Content Card -->
-        <div class="w-full min-h-[500px] bg-[var(--color-surface)] border border-[var(--color-border-premium)] rounded-[20px] p-6 md:p-8 lg:p-10 relative pt-[85px] lg:pt-[105px] overflow-hidden">
-          <NavTabs />
-          <main id="main-content" class="active-tab-fade">
-            <slot />
-          </main>
-        </div>
-      </div>
-    ) : (
-      <main id="main-content" class="active-tab-fade">
-        <slot />
-      </main>
-    )}
+    <!-- Main site context wrapper -->
+    <main id="main-content" class="active-tab-fade flex-grow">
+      <slot />
+    </main>
+
+    <!-- Global Footer -->
+    <Footer />
+
+    <!-- Scroll Reveal Animation Script -->
+    <script>
+      function setupScrollReveal() {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.05,
+          rootMargin: '0px 0px -20px 0px'
+        });
+
+        const targets = document.querySelectorAll('.reveal-on-scroll');
+        targets.forEach((target) => observer.observe(target));
+      }
+
+      setupScrollReveal();
+      document.addEventListener('astro:page-load', setupScrollReveal);
+    </script>
   </body>
 </html>

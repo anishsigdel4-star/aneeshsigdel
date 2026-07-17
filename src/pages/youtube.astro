@@ -1,0 +1,236 @@
+---
+/**
+ * src/pages/youtube.astro — Media Hub
+ * Fetches latest videos from YouTube API with high-quality fallback.
+ */
+
+import Base from '@layouts/Base.astro';
+import { SITE } from '@constants/site';
+
+const API_KEY     = import.meta.env.YOUTUBE_API_KEY;
+const CHANNEL_ID  = import.meta.env.YOUTUBE_CHANNEL_ID ?? 'UCGnK3K19UxaHz9KdE1WicsQ';
+const MAX_VIDEOS  = 6;
+
+interface VideoItem {
+  videoId: string;
+  title: string;
+  publishedAt: string;
+  thumbnail: string;
+  viewCount: string;
+  duration: string;
+  url: string;
+}
+
+const fallbacks: VideoItem[] = [
+  {
+    videoId: 'fallback-1',
+    title: 'Exploring Hidden Beauty of Nepal — Himalayan Motorcycle Ride',
+    publishedAt: new Date(Date.now() - 14 * 86400000).toISOString(),
+    thumbnail: '/images/projects/mero-safar.png',
+    viewCount: '1.2K',
+    duration: '14:32',
+    url: 'https://www.youtube.com/@aneeshsigdel'
+  },
+  {
+    videoId: 'fallback-2',
+    title: 'Must Visit Place Near Pokhara — Scenic Roadtrip & Viewpoints',
+    publishedAt: new Date(Date.now() - 30 * 86400000).toISOString(),
+    thumbnail: '/images/projects/mero-safar.png',
+    viewCount: '1K',
+    duration: '12:18',
+    url: 'https://www.youtube.com/@aneeshsigdel'
+  },
+  {
+    videoId: 'fallback-3',
+    title: 'DIY Wooden Table Build at Home — Creative Woodworking Vlog',
+    publishedAt: new Date(Date.now() - 45 * 86400000).toISOString(),
+    thumbnail: '/images/projects/khelkunja.png',
+    viewCount: '890',
+    duration: '10:45',
+    url: 'https://www.youtube.com/@aneeshsigdel'
+  },
+  {
+    videoId: 'fallback-4',
+    title: 'Solo Travel Experience & Operations Learnings in Nepal',
+    publishedAt: new Date(Date.now() - 60 * 86400000).toISOString(),
+    thumbnail: '/images/card-banner.png',
+    viewCount: '1.3K',
+    duration: '11:30',
+    url: 'https://www.youtube.com/@aneeshsigdel'
+  }
+];
+
+let videos: VideoItem[] = [];
+let fetchError = false;
+
+// Convert ISO duration
+function parseDuration(iso: string): string {
+  const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+  if (!m) return '';
+  const h = parseInt(m[1] ?? '0');
+  const min = parseInt(m[2] ?? '0');
+  const sec = parseInt(m[3] ?? '0');
+  const mm = String(min).padStart(h > 0 ? 2 : 1, '0');
+  const ss = String(sec).padStart(2, '0');
+  return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+}
+
+// Format views
+function fmtViews(n: string): string {
+  const v = parseInt(n ?? '0');
+  if (v >= 1000000) return `${(v / 1000000).toFixed(1)}M`;
+  if (v >= 1000)     return `${(v / 1000).toFixed(1)}K`;
+  return `${v}`;
+}
+
+// Format dates
+function fmtDate(iso: string): string {
+  return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+}
+
+try {
+  if (API_KEY) {
+    const searchUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${CHANNEL_ID}&maxResults=${MAX_VIDEOS}&order=date&type=video&key=${API_KEY}`;
+    const searchRes = await fetch(searchUrl);
+    if (searchRes.ok) {
+      const searchData = await searchRes.json() as any;
+      const items = searchData.items ?? [];
+      const videoIds = items.map((i: any) => i.id.videoId).filter(Boolean).join(',');
+
+      if (videoIds) {
+        const detailsUrl = `https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,contentDetails&id=${videoIds}&key=${API_KEY}`;
+        const detailsRes = await fetch(detailsUrl);
+        if (detailsRes.ok) {
+          const detailsData = await detailsRes.json() as any;
+          videos = (detailsData.items ?? []).map((v: any) => {
+            const thumb = v.snippet.thumbnails;
+            return {
+              videoId: v.id,
+              title: v.snippet.title,
+              publishedAt: v.snippet.publishedAt,
+              thumbnail: thumb.maxres?.url ?? thumb.high?.url ?? thumb.default?.url ?? '',
+              viewCount: fmtViews(v.statistics?.viewCount ?? '0'),
+              duration: parseDuration(v.contentDetails?.duration ?? ''),
+              url: `https://www.youtube.com/watch?v=${v.id}`
+            };
+          });
+        }
+      }
+    }
+  }
+} catch (e) {
+  fetchError = true;
+}
+
+if (videos.length === 0) {
+  videos = fallbacks;
+}
+
+const playlists = [
+  { title: '🏍️ Travel & Motorcycle Rides', count: '45+ Videos', desc: 'Touring across remote and scenic routes in Nepal.' },
+  { title: '🔨 DIY Woodworking & Crafts', count: '15+ Videos', desc: 'Designing and building custom tables, setups and crafts.' },
+  { title: '💼 Business & Startup Logs', count: '10+ Videos', desc: 'Corporate management, project plans, and advisory logs.' }
+];
+---
+
+<Base
+  title="Media Hub | Er. Anish Sigdel"
+  description="Explore the YouTube travel vlogs, motorcycle diaries, and DIY woodworking projects from Er. Anish Sigdel."
+>
+  <div class="py-16 md:py-24 max-w-[1200px] mx-auto px-6 animate-fade-in">
+    
+    <!-- Header -->
+    <header class="text-left mb-20 max-w-2xl">
+      <span class="text-xs font-bold text-amber-500 uppercase tracking-widest block mb-3">YouTube Hub</span>
+      <h1 class="text-4xl md:text-5xl font-bold text-foreground tracking-tight leading-tight">
+        Mero Safar Vlogs
+      </h1>
+      <p class="text-lg text-foreground-muted leading-relaxed mt-4 font-light">
+        Integrating my travel storytelling, motorcycle adventures, and lifestyle vlogs beautifully.
+      </p>
+    </header>
+
+    <!-- Channel Stats Row -->
+    <div class="p-8 rounded-3xl border border-[var(--color-border-premium)] bg-gradient-to-br from-[var(--color-surface-elevated)] to-transparent flex flex-col md:flex-row md:items-center justify-between gap-8 mb-16">
+      <div class="flex items-center gap-4">
+        <span class="text-4xl bg-red-600/10 text-red-500 border border-red-500/20 w-16 h-16 rounded-2xl flex items-center justify-center">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.002 3.002 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </span>
+        <div>
+          <h3 class="text-xl font-bold text-foreground">@aneeshsigdel</h3>
+          <p class="text-sm text-foreground-muted">Travel, DIY Projects, and Business Journeys</p>
+        </div>
+      </div>
+
+      <div class="flex gap-8">
+        <div>
+          <span class="text-2xl font-bold text-foreground">170+</span>
+          <p class="text-xs text-foreground-subtle">Subscribers</p>
+        </div>
+        <div>
+          <span class="text-2xl font-bold text-foreground">100+</span>
+          <p class="text-xs text-foreground-subtle">Video Uploads</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Grid -->
+    <div class="flex flex-col gap-6 mb-16">
+      <h3 class="text-xl font-bold text-foreground mb-4">Latest Video Uploads</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+        {videos.map((vid) => (
+          <div class="group border border-[var(--color-border-premium)] bg-[var(--color-surface)] rounded-2xl overflow-hidden flex flex-col justify-between hover:border-amber-500/20 transition-all duration-300">
+            <!-- Thumbnail Box -->
+            <div class="relative w-full aspect-video overflow-hidden bg-overlay">
+              <img
+                src={vid.thumbnail}
+                alt={vid.title}
+                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700"
+              />
+              <span class="absolute bottom-3 right-3 bg-black/80 px-2 py-0.5 rounded text-xs font-mono text-white">
+                {vid.duration}
+              </span>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6">
+              <h4 class="text-base font-bold text-foreground mb-3 leading-snug line-clamp-2">
+                {vid.title}
+              </h4>
+              <div class="flex items-center gap-4 text-xs text-foreground-subtle">
+                <span>{vid.viewCount} views</span>
+                <span>&middot;</span>
+                <time>{fmtDate(vid.publishedAt)}</time>
+              </div>
+              <a href={vid.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-500 hover:text-amber-400 mt-4 transition-colors">
+                Watch on YouTube <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Playlists Stack -->
+    <div class="flex flex-col gap-6">
+      <h3 class="text-xl font-bold text-foreground mb-4">Channel Playlists</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {playlists.map((pl) => (
+          <div class="p-6 rounded-2xl border border-[var(--color-border-premium)] bg-[var(--color-surface-elevated)] flex flex-col justify-between h-full">
+            <div>
+              <span class="text-xs text-amber-500 font-bold block mb-2">{pl.count}</span>
+              <h4 class="text-base font-bold text-foreground mb-2">{pl.title}</h4>
+              <p class="text-xs text-foreground-muted leading-relaxed font-light">{pl.desc}</p>
+            </div>
+            <a href="https://www.youtube.com/@aneeshsigdel" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-foreground hover:text-amber-500 mt-6 transition-colors block">
+              View playlist <span>&rarr;</span>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</Base>

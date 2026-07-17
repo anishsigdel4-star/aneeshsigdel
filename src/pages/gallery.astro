@@ -1,0 +1,157 @@
+---
+/**
+ * src/pages/gallery.astro — Image Gallery Showcase
+ * Categories: Construction, Travel, Studio, Professional Life.
+ */
+
+import Base from '@layouts/Base.astro';
+import { SITE } from '@constants/site';
+
+const galleryItems = [
+  {
+    src: '/images/projects/khelkunja.png',
+    alt: 'Khelkunja Arena sports facilities collage — Pokhara Nepal',
+    title: 'Khelkunja Arena Pitch & Pool',
+    category: 'construction'
+  },
+  {
+    src: '/images/projects/national-noble-planners.png',
+    alt: 'National Noble Planners office card layout and metrics',
+    title: 'National Noble Planners Company Blueprint',
+    category: 'professional'
+  },
+  {
+    src: '/images/anish-sigdel.jpg',
+    alt: 'Er. Anish Sigdel Portrait — Civil Engineer and Entrepreneur',
+    title: 'Er. Anish Sigdel Portrait',
+    category: 'professional'
+  },
+  {
+    src: '/images/projects/free-construction-calculator.png',
+    alt: 'Free Construction Calculator app screens mockup on laptop and mobile',
+    title: 'FreeConstructionCalculator.com Mockups',
+    category: 'studio'
+  },
+  {
+    src: '/images/projects/mero-safar.png',
+    alt: 'Mero Safar YouTube channel header showing Pokhara lake and mountains',
+    title: 'Mero Safar channel banner and motorcycle logo',
+    category: 'travel'
+  },
+  {
+    src: '/images/card-banner.png',
+    alt: 'Personal brand card banner of Er. Anish Sigdel showing project list',
+    title: 'Digital Identity Card Banner',
+    category: 'studio'
+  }
+];
+
+const categories = ['All', 'Construction', 'Travel', 'Studio', 'Professional'];
+---
+
+<Base
+  title="Media Gallery | Er. Anish Sigdel"
+  description="A visual showcase of my civil engineering projects, travel diaries, creative vlogging studio, and professional life."
+>
+  <div class="py-16 md:py-24 max-w-[1200px] mx-auto px-6 animate-fade-in">
+    
+    <!-- Header -->
+    <header class="text-left mb-20 max-w-2xl">
+      <span class="text-xs font-bold text-amber-500 uppercase tracking-widest block mb-3">Gallery</span>
+      <h1 class="text-4xl md:text-5xl font-bold text-foreground tracking-tight leading-tight">
+        Visual Chronicles
+      </h1>
+      <p class="text-lg text-foreground-muted leading-relaxed mt-4 font-light">
+        A gallery showcasing engineering sites, travel rides, media studio gear, and professional milestones.
+      </p>
+    </header>
+
+    <!-- Filter Buttons -->
+    <ul class="flex flex-wrap gap-4 mb-12 list-none p-0">
+      {categories.map((cat) => (
+        <li>
+          <button
+            class={`px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg border border-[var(--color-border-premium)] bg-[var(--color-surface-elevated)] text-foreground-subtle cursor-pointer hover:border-amber-500/20 hover:text-foreground transition-all duration-300 gallery-filter-btn ${cat === 'All' ? 'active-filter' : ''}`}
+            data-filter-btn={cat.toLowerCase()}
+          >
+            {cat}
+          </button>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Gallery Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 gallery-grid">
+      {galleryItems.map((item) => (
+        <div
+          class="gallery-item-card group overflow-hidden rounded-2xl border border-[var(--color-border-premium)] bg-[var(--color-surface)] relative transition-all duration-500"
+          data-category={item.category}
+        >
+          <!-- Image -->
+          <div class="w-full aspect-[4/3] overflow-hidden bg-overlay">
+            <img
+              src={item.src}
+              alt={item.alt}
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <!-- Hover Overlay -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+            <span class="text-xs font-bold text-amber-500 uppercase tracking-wider mb-1">{item.category}</span>
+            <h3 class="text-base font-bold text-white leading-tight">{item.title}</h3>
+            <p class="text-xs text-zinc-300 leading-normal mt-1 font-light">{item.alt}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</Base>
+
+<script>
+  function setupGalleryFilters() {
+    const buttons = document.querySelectorAll('.gallery-filter-btn');
+    const items = document.querySelectorAll('.gallery-item-card');
+
+    if (!buttons.length || !items.length) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        // Toggle Active style
+        buttons.forEach((b) => b.classList.remove('active-filter'));
+        btn.classList.add('active-filter');
+
+        const selectedFilter = btn.getAttribute('data-filter-btn');
+
+        items.forEach((item) => {
+          const itemCat = item.getAttribute('data-category');
+          if (selectedFilter === 'all' || selectedFilter === itemCat) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+  }
+
+  // Init gallery script
+  setupGalleryFilters();
+  document.addEventListener('astro:page-load', setupGalleryFilters);
+</script>
+
+<style>
+  /* Active filter styling button override */
+  .gallery-filter-btn.active-filter {
+    background: var(--color-brand-primary) !important;
+    color: var(--color-brand-primary-fg) !important;
+    border-color: var(--color-brand-primary) !important;
+  }
+
+  .gallery-item-card.hidden {
+    display: none;
+  }
+</style>

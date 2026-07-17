@@ -1,0 +1,152 @@
+---
+/**
+ * src/pages/ventures.astro — Business & Products Profiles
+ * Detailed display of Anish's ventures and corporate roles.
+ */
+
+import Base from '@layouts/Base.astro';
+import { SITE } from '@constants/site';
+
+const ventures = [
+  {
+    name: 'National Noble Planners Pvt. Ltd.',
+    tagline: 'Engineering blueprint plans to solid structures.',
+    role: 'Managing Director & Co-Founder',
+    period: '2020 — 2024',
+    desc: 'A Pokhara-based registered civil engineering and construction firm offering complete building solutions — from architectural plans and structural supervision to cost estimation and rate analysis.',
+    metrics: [
+      { value: '30+', label: 'Residential Projects' },
+      { value: '15+', label: 'Commercial Projects' },
+      { value: 'NPR 15 Cr+', label: 'Budget Managed' }
+    ],
+    mission: 'To deliver structural integrity, rate transparency, and professional aesthetics to the construction industry in Pokhara.',
+    future: 'Expanding into building information modeling (BIM), pre-fabricated systems, and sustainable green structures.',
+    logo: '🏗️',
+    site: 'http://www.nationalnobleplanners.com'
+  },
+  {
+    name: 'Khelkunja Arena Pvt. Ltd.',
+    tagline: 'Bringing community together through elite recreation.',
+    role: 'Chief Executive Officer',
+    period: '2024 — Present',
+    desc: 'Pokhara’s leading sports destination featuring high-quality futsal courts, swimming pools, fitness centers, and cafe lounges. Managing business strategy, finance, and digital operations.',
+    metrics: [
+      { value: '1,000+', label: 'Registered Players' },
+      { value: '5,000+', label: 'Completed Bookings' },
+      { value: '4.8 / 5', label: 'Satisfaction Rating' }
+    ],
+    mission: 'To automate sports facility scheduling, build active lifestyles, and cultivate recreation hubs.',
+    future: 'Launching fully automated mobile booking apps, subscription membership layers, and regional sports tournaments.',
+    logo: '⚽',
+    site: 'https://khelkunja.com'
+  },
+  {
+    name: 'FreeConstructionCalculator.com',
+    tagline: 'AI-assisted estimators for builders globally.',
+    role: 'Founder & Full-Stack Architect',
+    period: '2023 — Present',
+    desc: 'A complete online calculation portal built independently from scratch. Includes brick/cement estimators, financial mortgages, and custom foreman AI assistant.',
+    metrics: [
+      { value: '100+', label: 'Estimating Tools' },
+      { value: '1,000+', label: 'Weekly Active Users' },
+      { value: '99.9%', label: 'Google Uptime & AdSense' }
+    ],
+    mission: 'To democratize construction budgeting for homeowners, contractors, architects, and site supervisors.',
+    future: 'Integrating AI-driven material list detection from drawing uploads and expanding the engineering tool stack.',
+    logo: '🧮',
+    site: 'https://www.freeconstructioncalculator.com'
+  },
+  {
+    name: 'Mero Safar (YouTube Media)',
+    tagline: 'Travel storytelling, motorcycle touring, and lifestyle vlogging.',
+    role: 'Creator & Travel Vlogger',
+    period: '2021 — Present',
+    desc: 'Outside of engineering operations, I write, shoot, edit, and host a YouTube channel dedicated to regional motorcycle touring vlogs and travel documentaries.',
+    metrics: [
+      { value: '170+', label: 'Subscribers' },
+      { value: '100+', label: 'High-Quality Videos' },
+      { value: '1K+', label: 'Channel Views monthly' }
+    ],
+    mission: 'To inspire wanderlust, promote domestic tourism in Nepal, and document storytelling logs of remote Himalayan communities.',
+    future: 'Planning trans-Himalayan motorcycle expeditions and high-production cultural travel series.',
+    logo: '🎥',
+    site: 'https://www.youtube.com/@aneeshsigdel'
+  }
+];
+---
+
+<Base
+  title="My Ventures | Er. Anish Sigdel"
+  description="Explore the businesses and digital products co-founded and led by Er. Anish Sigdel — including Khelkunja Arena and National Noble Planners."
+>
+  <div class="py-16 md:py-24 max-w-[1200px] mx-auto px-6 animate-fade-in">
+    
+    <!-- Header -->
+    <header class="text-left mb-20 max-w-2xl">
+      <span class="text-xs font-bold text-amber-500 uppercase tracking-widest block mb-3">Ventures</span>
+      <h1 class="text-4xl md:text-5xl font-bold text-foreground tracking-tight leading-tight">
+        Businesses & Digital Platforms
+      </h1>
+      <p class="text-lg text-foreground-muted leading-relaxed mt-4 font-light">
+        A detailed view of the companies, platforms, and media channels co-founded and directed by Er. Anish Sigdel.
+      </p>
+    </header>
+
+    <!-- Ventures Stack -->
+    <div class="flex flex-col gap-16">
+      {ventures.map((v) => (
+        <div class="p-8 md:p-12 rounded-3xl border border-[var(--color-border-premium)] bg-gradient-to-br from-[var(--color-surface-elevated)] to-transparent grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Column 1: Info (7 cols) -->
+          <div class="lg:col-span-8 flex flex-col gap-6">
+            <div class="flex items-center gap-4">
+              <span class="text-4xl">{v.logo}</span>
+              <div>
+                <h3 class="text-2xl font-bold text-foreground leading-tight">{v.name}</h3>
+                <p class="text-xs font-semibold text-amber-500 uppercase tracking-wider mt-1">
+                  {v.role} &middot; {v.period}
+                </p>
+              </div>
+            </div>
+
+            <p class="text-base text-foreground-muted leading-relaxed font-light">
+              {v.desc}
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-[var(--color-border-premium)]">
+              <div>
+                <h4 class="text-xs font-semibold text-foreground uppercase tracking-widest mb-2">Our Mission</h4>
+                <p class="text-sm text-foreground-subtle leading-relaxed font-light">{v.mission}</p>
+              </div>
+              <div>
+                <h4 class="text-xs font-semibold text-foreground uppercase tracking-widest mb-2">Future Vision</h4>
+                <p class="text-sm text-foreground-subtle leading-relaxed font-light">{v.future}</p>
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <a href={v.site} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors">
+                Visit Venture Website <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Column 2: Stats Display (4 cols) -->
+          <div class="lg:col-span-4 bg-[var(--color-surface)] border border-[var(--color-border-premium)] rounded-2xl p-6 md:p-8 flex flex-col gap-6 w-full lg:sticky lg:top-24">
+            <h4 class="text-xs font-bold text-foreground uppercase tracking-widest border-b border-[var(--color-border-premium)] pb-3">Key Metrics</h4>
+            <div class="flex flex-col gap-6">
+              {v.metrics.map((m) => (
+                <div class="flex flex-col">
+                  <span class="text-2xl md:text-3xl font-bold text-[var(--color-foreground)]">{m.value}</span>
+                  <span class="text-xs text-foreground-subtle mt-1">{m.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+  </div>
+</Base>

@@ -1,0 +1,116 @@
+---
+/**
+ * src/pages/journey.astro — Founder Story Timeline
+ * Elegant scroll-aligned roadmap showing Anish's path.
+ */
+
+import Base from '@layouts/Base.astro';
+import { SITE } from '@constants/site';
+
+const steps = [
+  {
+    year: '2015 — 2020',
+    title: 'Civil Engineering Roots',
+    subtitle: 'Pokhara Engineering College',
+    desc: 'Established robust technical foundation in structural mechanics, quantity surveying, cost estimations, and AutoCAD planning. Completed my Bachelor of Civil Engineering.',
+    icon: '🏗️'
+  },
+  {
+    year: '2020 — 2024',
+    title: 'Managing Director & Co-Founder',
+    subtitle: 'National Noble Planners Pvt. Ltd.',
+    desc: 'Co-founded and directed Pokhara-based construction company. Led structural design, bid proposals, and site construction operations.',
+    icon: '🏢'
+  },
+  {
+    year: '30+ Builds',
+    title: 'Large-Scale Project Execution',
+    subtitle: 'Residential & Commercial Projects',
+    desc: 'Delivered over 30 construction projects worth over NPR 15 Crore on schedule, managing procurement budgets and coordinating multi-disciplinary teams.',
+    icon: '📈'
+  },
+  {
+    year: '2024 — 2026',
+    title: 'MBA Specialized in Project Management',
+    subtitle: 'Manipal University Jaipur',
+    desc: 'Strengthened organizational leadership, finance, operations, business analytics, and strategic execution tools in man-management.',
+    icon: '🎓'
+  },
+  {
+    year: '2023',
+    title: 'Self-Taught Programmer Journey',
+    subtitle: 'Learning Technology from Scratch',
+    desc: 'Without prior coding background, I self-taught full-stack web development through docs, YouTube, ChatGPT, and hands-on trial and error.',
+    icon: '💻'
+  },
+  {
+    year: '2023 — Present',
+    title: 'Built FreeConstructionCalculator.com',
+    subtitle: 'Founder, Developer & SEO lead',
+    desc: 'Coded and launched an AI-assisted construction estimation platform. Scaled it to 1,000+ weekly visitors, approved by Google AdSense.',
+    icon: '🧮'
+  },
+  {
+    year: '2024 — Present',
+    title: 'Chief Executive Officer',
+    subtitle: 'Khelkunja Arena Pvt. Ltd.',
+    desc: 'Leading Pokhara’s premier sports facility. Driving digital transformation, financial control, operations, and customer branding programs.',
+    icon: '💼'
+  },
+  {
+    year: '2021 — Present',
+    title: 'YouTube Creator & Travel Storyteller',
+    subtitle: 'Mero Safar channel',
+    desc: 'Directing travel vlogs, motorcycle roadtrips, photography, and storytelling. Building a community around visual travel narratives.',
+    icon: '🎥'
+  },
+  {
+    year: 'Future',
+    title: 'Integrated Global Solutions',
+    subtitle: 'Continuous Growth & Impact',
+    desc: 'Bridging physical engineering with automated digital systems. Deploying AI products to serve millions of builders and creators worldwide.',
+    icon: '🚀'
+  }
+];
+---
+
+<Base
+  title="My Journey | Er. Anish Sigdel"
+  description="Follow the career roadmap of Er. Anish Sigdel — from civil engineering to co-founding construction companies and leading digital products."
+>
+  <div class="py-16 md:py-24 max-w-[1000px] mx-auto px-6 animate-fade-in">
+    
+    <!-- Header -->
+    <header class="text-center mb-20">
+      <span class="text-xs font-bold text-amber-500 uppercase tracking-widest block mb-3">Timeline</span>
+      <h1 class="text-4xl md:text-5xl font-bold text-foreground tracking-tight leading-tight">
+        The Narrative Journey
+      </h1>
+      <p class="text-lg text-foreground-muted leading-relaxed max-w-xl mx-auto mt-4 font-light">
+        A chronological roadmap of engineering builds, entrepreneurship operations, code platforms, and stories.
+      </p>
+    </header>
+
+    <!-- Timeline Grid -->
+    <div class="relative border-l border-[var(--color-border-premium)] pl-8 md:pl-12 ml-4 md:ml-8 flex flex-col gap-16">
+      
+      {steps.map((step) => (
+        <div class="relative timeline-step-card reveal-on-scroll">
+          <!-- Timeline Marker Node -->
+          <div class="absolute -left-[54px] md:-left-[70px] top-2 w-10 h-10 rounded-xl bg-[var(--color-surface-elevated)] border border-[var(--color-border-premium)] flex items-center justify-center text-lg shadow-md hover:border-amber-500/50 hover:text-amber-500 transition-colors">
+            {step.icon}
+          </div>
+
+          <!-- Step Content Card -->
+          <div class="p-6 md:p-8 rounded-2xl border border-[var(--color-border-premium)] bg-[var(--color-surface-elevated)] hover:border-amber-500/20 transition-all duration-300">
+            <span class="text-xs font-bold text-amber-500 uppercase tracking-wider block mb-2">{step.year}</span>
+            <h3 class="text-xl font-bold text-foreground mb-1">{step.title}</h3>
+            <h4 class="text-sm font-medium text-foreground-subtle mb-4">{step.subtitle}</h4>
+            <p class="text-sm text-foreground-muted leading-relaxed font-light">{step.desc}</p>
+          </div>
+        </div>
+      ))}
+
+    </div>
+  </div>
+</Base>

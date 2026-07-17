@@ -1,6 +1,7 @@
-﻿---
+---
 /**
- * src/pages/projects/index.astro — Redesigned "Portfolio" Tab for vCard Portfolio
+ * src/pages/projects/index.astro — Portfolio Page
+ * Inspired by Apple & Stripe layouts.
  */
 
 import Base from '@layouts/Base.astro';
@@ -18,8 +19,12 @@ const projects = rawProjects.map((p) => {
     category = 'Business';
   } else if (p.id === 'mero-safar') {
     category = 'Content';
+  } else if (p.id === 'national-noble-planners') {
+    category = 'Engineering';
   } else if (p.data.tags.includes('Operations') || p.data.tags.includes('Management')) {
     category = 'Business';
+  } else if (p.data.tags.includes('Civil Engineering') || p.data.tags.includes('Construction')) {
+    category = 'Engineering';
   }
   return {
     ...p,
@@ -27,85 +32,116 @@ const projects = rawProjects.map((p) => {
   };
 });
 
-const categories = ['All', 'Business', 'Web Dev', 'Content'];
+const categories = ['All', 'Engineering', 'Business', 'Web Dev', 'Content'];
 ---
 
 <Base
   title="Portfolio | Er. Anish Sigdel"
-  description="Explore my portfolio of civil engineering projects, business management ventures, web systems, and content vlogs."
+  description="Explore my case studies of civil engineering builds, business management ventures, full-stack software, and travel storytelling."
 >
-  <!-- Page Title -->
-  <header class="vcard-page-header">
-    <h2 class="vcard-page-header__title">Portfolio</h2>
-    <div class="vcard-page-header__underline"></div>
-  </header>
+  <div class="py-16 md:py-24 max-w-[1200px] mx-auto px-6 animate-fade-in">
+    
+    <!-- Header -->
+    <header class="text-left mb-16 max-w-2xl">
+      <span class="text-xs font-bold text-amber-500 uppercase tracking-widest block mb-3">Portfolio</span>
+      <h1 class="text-4xl md:text-5xl font-bold text-foreground tracking-tight leading-tight">
+        Case Studies & Systems Shipped
+      </h1>
+      <p class="text-lg text-foreground-muted leading-relaxed mt-4 font-light">
+        A curated showcase of civil engineering, digital software, scheduling engines, and travel media.
+      </p>
+    </header>
 
-  <!-- Filter Bar -->
-  <ul class="vcard-filter-bar">
-    {categories.map((cat) => (
-      <li class="vcard-filter-item">
-        <button
-          class={`vcard-filter-btn ${cat === 'All' ? 'active' : ''}`}
-          data-filter-btn={cat.toLowerCase()}
+    <!-- Filter Tabs Bar -->
+    <ul class="flex flex-wrap gap-4 mb-12 list-none p-0">
+      {categories.map((cat) => (
+        <li>
+          <button
+            class={`px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg border border-[var(--color-border-premium)] bg-[var(--color-surface-elevated)] text-foreground-subtle cursor-pointer hover:border-amber-500/20 hover:text-foreground transition-all duration-300 portfolio-filter-btn ${cat === 'All' ? 'active-filter' : ''}`}
+            data-filter-btn={cat.toLowerCase()}
+          >
+            {cat}
+          </button>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Portfolio Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+      {projects.map((p) => (
+        <div
+          class="portfolio-card-item group border border-[var(--color-border-premium)] bg-[var(--color-surface)] rounded-2xl overflow-hidden flex flex-col justify-between hover:border-amber-500/20 hover:shadow-xl transition-all duration-500"
+          data-category={p.category.toLowerCase()}
         >
-          {cat}
-        </button>
-      </li>
-    ))}
-  </ul>
-
-  <!-- Portfolio Grid -->
-  <div class="vcard-portfolio-grid">
-    {projects.map((p) => (
-      <div
-        class="vcard-portfolio-item"
-        data-category={p.category.toLowerCase()}
-      >
-        <a href={`/projects/${p.id}`} class="vcard-portfolio-card">
-          <!-- Card Image Container -->
-          <div class="vcard-portfolio-card__img-box">
-            <img
-              src={p.data.coverImage || '/images/card-banner.png'}
-              alt={p.data.coverImageAlt || p.data.title}
-              class="vcard-portfolio-card__img"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="vcard-portfolio-card__overlay">
-              <span class="vcard-portfolio-card__eye">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
-                  <circle cx="12" cy="12" r="3"/>
-                </svg>
-              </span>
+          <a href={`/projects/${p.id}`} class="block text-decoration-none color-inherit">
+            <!-- Cover image aspect container -->
+            <div class="relative w-full aspect-[16/10] overflow-hidden bg-overlay">
+              <img
+                src={p.data.coverImage || '/images/card-banner.png'}
+                alt={p.data.coverImageAlt || p.data.title}
+                class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-700"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                <span class="w-10 h-10 rounded-xl bg-[var(--color-surface-elevated)] border border-[var(--color-border-premium)] flex items-center justify-center text-amber-500 shadow-md transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </span>
+              </div>
             </div>
-          </div>
 
-          <!-- Card Content Info -->
-          <h3 class="vcard-portfolio-card__title">{p.data.title}</h3>
-          <p class="vcard-portfolio-card__category">{p.category}</p>
-        </a>
-      </div>
-    ))}
+            <!-- Content Meta info -->
+            <div class="p-8">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-xs font-semibold text-amber-500 bg-amber-500/5 border border-amber-500/10 px-2 py-0.5 rounded-md">
+                  {p.category}
+                </span>
+                <span class="text-xs text-foreground-subtle uppercase tracking-wider font-bold">
+                  {p.data.status}
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-foreground mb-3 leading-tight">
+                {p.data.title}
+              </h3>
+              <p class="text-sm text-foreground-muted leading-relaxed font-light mb-6 line-clamp-3">
+                {p.data.summary}
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 pt-4 border-t border-[var(--color-border-premium)]">
+                {p.data.techStack.map((tech) => (
+                  <span class="text-xs font-medium text-foreground-subtle bg-[var(--color-surface-elevated)] border border-[var(--color-border-premium)] px-2 py-0.5 rounded">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </a>
+        </div>
+      ))}
+    </div>
+
   </div>
 </Base>
 
 <script>
-  function setupPortfolioFilter() {
-    const filterButtons = document.querySelectorAll('[data-filter-btn]');
-    const portfolioItems = document.querySelectorAll('.vcard-portfolio-item');
+  function setupPortfolioFilters() {
+    const buttons = document.querySelectorAll('.portfolio-filter-btn');
+    const items = document.querySelectorAll('.portfolio-card-item');
 
-    if (!filterButtons.length || !portfolioItems.length) return;
+    if (!buttons.length || !items.length) return;
 
-    filterButtons.forEach((btn) => {
+    buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        // Toggle active button class
-        filterButtons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
+        // Toggle Active style
+        buttons.forEach((b) => b.classList.remove('active-filter'));
+        btn.classList.add('active-filter');
 
         const selectedFilter = btn.getAttribute('data-filter-btn');
 
-        portfolioItems.forEach((item) => {
+        items.forEach((item) => {
           const itemCat = item.getAttribute('data-category');
           if (selectedFilter === 'all' || selectedFilter === itemCat) {
             item.classList.remove('hidden');
@@ -117,159 +153,20 @@ const categories = ['All', 'Business', 'Web Dev', 'Content'];
     });
   }
 
-  // Initialize
-  setupPortfolioFilter();
-  // Support Astro View Transitions
-  document.addEventListener('astro:page-load', setupPortfolioFilter);
+  // Init portfolio script
+  setupPortfolioFilters();
+  document.addEventListener('astro:page-load', setupPortfolioFilters);
 </script>
 
 <style>
-  /* ── Page Header ────────────────────────────── */
-  .vcard-page-header {
-    position: relative;
-    margin-bottom: 2rem;
-  }
-  .vcard-page-header__title {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--color-foreground);
-    margin: 0;
-  }
-  .vcard-page-header__underline {
-    width: 38px;
-    height: 5px;
-    background: linear-gradient(90deg, var(--color-brand-primary) 0%, var(--color-brand-secondary) 100%);
-    border-radius: 3px;
-    margin-top: 0.5rem;
+  /* Active filter styling button override */
+  .portfolio-filter-btn.active-filter {
+    background: var(--color-brand-primary) !important;
+    color: var(--color-brand-primary-fg) !important;
+    border-color: var(--color-brand-primary) !important;
   }
 
-  /* ── Filter Bar ─────────────────────────────── */
-  .vcard-filter-bar {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 2rem 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    align-items: center;
-  }
-  .vcard-filter-btn {
-    background: transparent;
-    border: none;
-    color: var(--color-foreground-subtle);
-    font-size: 0.85rem;
-    font-weight: 500;
-    cursor: pointer;
-    padding: 0.2rem 0.5rem;
-    transition: var(--transition-apple);
-  }
-  .vcard-filter-btn:hover {
-    color: var(--color-foreground-muted);
-  }
-  .vcard-filter-btn.active {
-    color: var(--color-brand-primary);
-  }
-
-  /* ── Portfolio Grid ─────────────────────────── */
-  .vcard-portfolio-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-  @media (min-width: 640px) {
-    .vcard-portfolio-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (min-width: 1024px) {
-    .vcard-portfolio-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  .vcard-portfolio-item {
-    transition: var(--transition-apple);
-  }
-  .vcard-portfolio-item.hidden {
+  .portfolio-card-item.hidden {
     display: none;
-  }
-
-  /* Portfolio Card */
-  .vcard-portfolio-card {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-    position: relative;
-    group: hover;
-  }
-
-  /* Image Wrap */
-  .vcard-portfolio-card__img-box {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    border-radius: 12px;
-    overflow: hidden;
-    background: var(--color-muted-box);
-    margin-bottom: 0.75rem;
-    border: 1px solid var(--color-border-premium);
-  }
-  .vcard-portfolio-card__img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: var(--transition-apple);
-  }
-
-  /* Eye overlay */
-  .vcard-portfolio-card__overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.45);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: var(--transition-apple);
-    z-index: 2;
-  }
-  .vcard-portfolio-card__eye {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    background: var(--color-surface-elevated);
-    border: 1px solid var(--color-border-premium);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-brand-primary);
-    transform: scale(0.85);
-    transition: var(--transition-apple);
-    box-shadow: var(--shadow-md);
-  }
-
-  /* Hover States */
-  .vcard-portfolio-card:hover .vcard-portfolio-card__img {
-    transform: scale(1.05);
-  }
-  .vcard-portfolio-card:hover .vcard-portfolio-card__overlay {
-    opacity: 1;
-  }
-  .vcard-portfolio-card:hover .vcard-portfolio-card__eye {
-    transform: scale(1);
-  }
-
-  /* Info Meta */
-  .vcard-portfolio-card__title {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--color-foreground);
-    margin: 0 0 0.15rem 0;
-    line-height: 1.35;
-  }
-  .vcard-portfolio-card__category {
-    font-size: 0.75rem;
-    color: var(--color-foreground-subtle);
-    margin: 0;
   }
 </style>

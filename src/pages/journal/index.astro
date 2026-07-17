@@ -1,0 +1,159 @@
+---
+/**
+ * src/pages/journal/index.astro — Founder's Journal
+ * Inspired by Vercel & Medium minimal typography styles.
+ */
+
+import Base from '@layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { formatDate } from '@lib/utils';
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const posts = allPosts.sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()
+);
+
+const categories = [
+  'All',
+  'Engineering',
+  'Technology',
+  'Business',
+  'Project Management',
+  'Artificial Intelligence',
+  'Cloud Computing',
+  'Entrepreneurship',
+  'Travel',
+  'Mero Safar'
+];
+---
+
+<Base
+  title="Journal | Er. Anish Sigdel"
+  description="Writings on civil engineering, full-stack tech, cloud workflows, business PM models, and travel storytelling by Er. Anish Sigdel."
+>
+  <div class="py-16 md:py-24 max-w-[1000px] mx-auto px-6 animate-fade-in">
+    
+    <!-- Header -->
+    <header class="text-left mb-16 max-w-2xl">
+      <span class="text-xs font-bold text-amber-500 uppercase tracking-widest block mb-3">Journal</span>
+      <h1 class="text-4xl md:text-5xl font-bold text-foreground tracking-tight leading-tight">
+        The Founder’s Logs
+      </h1>
+      <p class="text-lg text-foreground-muted leading-relaxed mt-4 font-light">
+        Life stories, technical workflows, business post-mortems, and reflections at the intersection of bits, bricks, and cameras.
+      </p>
+    </header>
+
+    <!-- Category Filter Tags -->
+    <div class="flex flex-wrap gap-2 mb-12 border-b border-[var(--color-border-premium)] pb-6">
+      {categories.map((cat) => (
+        <button
+          class={`px-3 py-1.5 text-xs font-semibold rounded-lg border border-[var(--color-border-premium)] bg-[var(--color-surface-elevated)] text-foreground-subtle cursor-pointer hover:border-amber-500/20 hover:text-foreground transition-all duration-300 journal-filter-btn ${cat === 'All' ? 'active-filter' : ''}`}
+          data-filter-btn={cat.toLowerCase()}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <!-- Journal Feed Stack -->
+    {posts.length === 0 ? (
+      <div class="p-12 text-center border border-dashed border-[var(--color-border-premium)] rounded-2xl text-foreground-subtle text-sm">
+        New entries are currently drafting. Check back soon.
+      </div>
+    ) : (
+      <div class="flex flex-col gap-12">
+        {posts.map((post) => (
+          <article
+            class="journal-post-item group flex flex-col gap-4 pb-12 border-b border-[var(--color-border-premium)] last:border-0"
+            data-categories={post.data.tags.map(t => t.toLowerCase()).join(',')}
+          >
+            <!-- Meta Date -->
+            <div class="flex items-center gap-2 text-xs text-foreground-subtle">
+              <time datetime={post.data.publishedAt.toISOString()}>
+                {formatDate(post.data.publishedAt)}
+              </time>
+              <span>&middot;</span>
+              <span>Er. Anish Sigdel</span>
+              {post.data.readingTime && (
+                <>
+                  <span>&middot;</span>
+                  <span>{post.data.readingTime} min read</span>
+                </>
+              )}
+            </div>
+
+            <!-- Title -->
+            <h2 class="text-2xl font-bold text-foreground group-hover:text-amber-500 transition-colors leading-tight">
+              <a href={`/journal/${post.id}`} class="text-decoration-none color-inherit">
+                {post.data.title}
+              </a>
+            </h2>
+
+            <!-- Description -->
+            <p class="text-sm text-foreground-muted leading-relaxed font-light line-clamp-3">
+              {post.data.description}
+            </p>
+
+            <!-- Tags -->
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              {post.data.tags.map((tag) => (
+                <span class="text-xs font-medium text-foreground-subtle bg-[var(--color-surface-elevated)] border border-[var(--color-border-premium)] px-2 py-0.5 rounded">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+
+  </div>
+</Base>
+
+<script>
+  function setupJournalFilters() {
+    const buttons = document.querySelectorAll('.journal-filter-btn');
+    const posts = document.querySelectorAll('.journal-post-item');
+
+    if (!buttons.length || !posts.length) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        // Toggle Active
+        buttons.forEach((b) => b.classList.remove('active-filter'));
+        btn.classList.add('active-filter');
+
+        const selectedFilter = btn.getAttribute('data-filter-btn');
+
+        posts.forEach((post) => {
+          const postCats = post.getAttribute('data-categories') || '';
+          const catList = postCats.split(',').map(c => c.trim());
+
+          if (selectedFilter === 'all' || catList.includes(selectedFilter)) {
+            post.classList.remove('hidden');
+          } else {
+            post.classList.add('hidden');
+          }
+        });
+      });
+    });
+  }
+
+  // Init journal filters
+  setupJournalFilters();
+  document.addEventListener('astro:page-load', setupJournalFilters);
+</script>
+
+<style>
+  /* Active filter tag highlight */
+  .journal-filter-btn.active-filter {
+    background: var(--color-brand-primary) !important;
+    color: var(--color-brand-primary-fg) !important;
+    border-color: var(--color-brand-primary) !important;
+  }
+
+  .journal-post-item.hidden {
+    display: none;
+  }
+</style>

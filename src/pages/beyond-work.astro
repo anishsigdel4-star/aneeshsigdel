@@ -1,0 +1,80 @@
+---
+/**
+ * src/pages/beyond-work.astro — Hobbies & Interests Showcase
+ * Hobbies like Guitar, Motorcycles, Swimming, Photography.
+ */
+
+import Base from '@layouts/Base.astro';
+import { SITE } from '@constants/site';
+
+const interests = [
+  {
+    title: 'Motorcycles & Riding',
+    desc: 'Motorcycle roadtrips across Nepal. Exploring rough terrains, high Himalayan passes, and managing routine motorcycle customization setups. Riding is my active form of meditation.',
+    icon: '🏍️',
+    details: 'Favorite route: Pokhara to Mustang, Nepal'
+  },
+  {
+    title: 'Guitar & Melodies',
+    desc: 'Playing acoustic guitar, fingerstyle covers, and local Nepali songs. Music is how I recharge my creative batteries after coding and site management.',
+    icon: '🎸',
+    details: 'Instrument: Acoustic steel-string guitar'
+  },
+  {
+    title: 'Photography & Filmmaking',
+    desc: 'Capturing landscape framing, editing travel videos using Adobe Premiere Pro, and color grading in Lightroom. The visual details are as important as the code.',
+    icon: '📷',
+    details: 'Software: Premiere Pro & Lightroom Classic'
+  },
+  {
+    title: 'Swimming & Swimming Operations',
+    desc: 'Active swimmer and swimming pool operations advisor at Khelkunja Arena. Swimming provides the physical cardio standard for managing multi-million budgets.',
+    icon: '🏊‍♂️',
+    details: 'Facility: Khelkunja Arena Pool'
+  },
+  {
+    title: 'Himalayan Exploration',
+    desc: 'Trekking remote mountain circuits, learning regional narratives, and documenting visual travel guides for my motorcycle vlogging channel Mero Safar.',
+    icon: '🏔️',
+    details: 'Locations: Annapurna and Mustang circuits'
+  }
+];
+---
+
+<Base
+  title="Beyond Work | Er. Anish Sigdel"
+  description="Explore the personal interests, travel roadtrips, guitar melodies, and hobbies of Er. Anish Sigdel."
+>
+  <div class="py-16 md:py-24 max-w-[1000px] mx-auto px-6 animate-fade-in">
+    
+    <!-- Header -->
+    <header class="text-left mb-20 max-w-2xl">
+      <span class="text-xs font-bold text-amber-500 uppercase tracking-widest block mb-3">Beyond Work</span>
+      <h1 class="text-4xl md:text-5xl font-bold text-foreground tracking-tight leading-tight">
+        Interests & Hobbies
+      </h1>
+      <p class="text-lg text-foreground-muted leading-relaxed mt-4 font-light">
+        A glimpse into what keeps me active, inspired, and creative outside of construction coordinates and web servers.
+      </p>
+    </header>
+
+    <!-- Interests Grid -->
+    <div class="flex flex-col gap-8">
+      {interests.map((i) => (
+        <div class="p-8 rounded-3xl border border-[var(--color-border-premium)] bg-gradient-to-r from-[var(--color-surface-elevated)] to-transparent hover:border-amber-500/20 transition-all duration-300 flex flex-col md:flex-row gap-6 items-start">
+          <span class="text-4xl bg-[var(--color-surface)] border border-[var(--color-border-premium)] w-14 h-14 rounded-xl flex items-center justify-center shadow-sm flex-shrink-0">
+            {i.icon}
+          </span>
+          <div class="flex-grow">
+            <h3 class="text-xl font-bold text-foreground mb-2 leading-tight">{i.title}</h3>
+            <p class="text-sm text-foreground-muted leading-relaxed mb-4 font-light">{i.desc}</p>
+            <span class="text-xs font-semibold text-amber-500 bg-amber-500/5 border border-amber-500/10 px-2.5 py-1 rounded-md">
+              {i.details}
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</Base>

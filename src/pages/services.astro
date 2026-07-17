@@ -1,0 +1,126 @@
+---
+/**
+ * src/pages/services.astro — Consulting & Services Deck
+ * Professional offerings by Er. Anish Sigdel.
+ */
+
+import Base from '@layouts/Base.astro';
+import { SITE } from '@constants/site';
+
+const services = [
+  {
+    title: 'Construction Consulting & Estimations',
+    subtitle: 'Structural Analysis & Blueprint Audits',
+    desc: 'Professional civil engineering consultations, drawing audits, rate analysis, AutoCAD blueprints coordination, and construction compliance checks matching National Building Code guidelines.',
+    deliverables: ['AutoCAD detailing reviews', 'Structural feasibility reports', 'Rate validation analysis'],
+    icon: '🏗️'
+  },
+  {
+    title: 'Project Management & BOQ Estimation',
+    subtitle: 'Cost Control & Operational Timelines',
+    desc: 'Preparing comprehensive Bills of Quantities (BOQ), material budget plans, resource allocation schedules, and contract bidding reviews to ensure zero budget leakage.',
+    deliverables: ['Detailed quantity surveying', 'Cost control spreadsheets', 'Bidding and contract templates'],
+    icon: '📊'
+  },
+  {
+    title: 'Full-Stack Web Development & Apps',
+    subtitle: 'High-Performance Static & Headless builds',
+    desc: 'Designing and coding custom responsive web platforms, specialized calculation suites, dashboards, and operational web portals using Astro, React, and serverless backends.',
+    deliverables: ['Custom calculations engines', 'Fast static website builds', 'Secure API databases'],
+    icon: '💻'
+  },
+  {
+    title: 'Technical SEO & GEO Audits',
+    subtitle: 'Search Visibility & Performance Auditing',
+    desc: 'Optimizing sites for high Google search ranks, lightning-fast indexation speeds, schema structured markup integration, Core Web Vitals compliance, and local search presence.',
+    deliverables: ['Schema.org JSON-LD audits', 'Core Web Vitals checks', 'Google Index optimizations'],
+    icon: '🚀'
+  },
+  {
+    title: 'Business Automation & Strategy',
+    subtitle: 'Digital Transformation & Workflows',
+    desc: 'Digitizing operations, automated customer scheduling platforms, inventory checkers, and CRM custom dashboards to help traditional businesses scale efficiently.',
+    deliverables: ['Customer scheduling systems', 'Lead capture pipelines', 'Analytical dashboard portals'],
+    icon: '💼'
+  },
+  {
+    title: 'Technology & AI Consulting',
+    subtitle: 'Integrating AI Tools into Operations',
+    desc: 'Consulting on cloud deployment architectures, database setups, and custom AI assistant assistants (like the Foreman AI helper) to increase workforce productivity.',
+    deliverables: ['Cloudflare / Appwrite setups', 'Custom AI assistant prototypes', 'Technical tech stack advice'],
+    icon: '🧠'
+  }
+];
+---
+
+<Base
+  title="Consulting & Services | Er. Anish Sigdel"
+  description="Explore the consulting, engineering estimation, full-stack software development, and SEO services offered by Er. Anish Sigdel."
+>
+  <div class="py-16 md:py-24 max-w-[1200px] mx-auto px-6 animate-fade-in">
+    
+    <!-- Header -->
+    <header class="text-left mb-20 max-w-2xl">
+      <span class="text-xs font-bold text-amber-500 uppercase tracking-widest block mb-3">Services</span>
+      <h1 class="text-4xl md:text-5xl font-bold text-foreground tracking-tight leading-tight">
+        Advisory & Technical Solutions
+      </h1>
+      <p class="text-lg text-foreground-muted leading-relaxed mt-4 font-light">
+        Bridging civil engineering precision and software engineering speed to help you build physical and digital systems.
+      </p>
+    </header>
+
+    <!-- Services Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {services.map((s) => (
+        <div class="p-8 rounded-3xl border border-[var(--color-border-premium)] bg-gradient-to-b from-[var(--color-surface-elevated)] to-transparent hover:border-amber-500/20 transition-all duration-300 flex flex-col justify-between">
+          <div class="flex flex-col gap-6">
+            <div class="flex items-center gap-4">
+              <span class="text-3xl bg-[var(--color-surface)] border border-[var(--color-border-premium)] w-12 h-12 rounded-xl flex items-center justify-center shadow-sm">
+                {s.icon}
+              </span>
+              <div>
+                <h3 class="text-lg font-bold text-foreground leading-snug">{s.title}</h3>
+                <p class="text-xs text-foreground-subtle font-medium">{s.subtitle}</p>
+              </div>
+            </div>
+
+            <p class="text-sm text-foreground-muted leading-relaxed font-light">
+              {s.desc}
+            </p>
+
+            <div class="pt-4 border-t border-[var(--color-border-premium)]">
+              <h4 class="text-xs font-bold text-foreground uppercase tracking-widest mb-3">Key Deliverables</h4>
+              <ul class="flex flex-col gap-2">
+                {s.deliverables.map((d) => (
+                  <li class="flex items-center gap-2 text-xs text-foreground-muted font-light">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div class="pt-8">
+            <a href="/contact" class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-500 hover:text-amber-400 transition-colors">
+              Book a consultation <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- CTA Section -->
+    <div class="mt-20 p-8 md:p-12 rounded-3xl border border-[var(--color-border-premium)] bg-[var(--color-surface-elevated)] text-center max-w-[800px] mx-auto">
+      <h3 class="text-2xl font-bold text-foreground mb-4">Need a custom technical solution?</h3>
+      <p class="text-sm text-foreground-muted mb-8 max-w-lg mx-auto font-light">
+        If you have a complex project combining structural engineering, web dashboards, and business workflows, let’s co-design a custom framework.
+      </p>
+      <a href="/contact" class="px-6 py-3 rounded-xl bg-[var(--color-brand-primary)] text-[var(--color-brand-primary-fg)] font-bold text-xs hover:bg-[var(--color-brand-primary-hover)] transition-all">
+        Get In Touch
+      </a>
+    </div>
+
+  </div>
+</Base>

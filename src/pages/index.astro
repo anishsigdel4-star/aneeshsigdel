@@ -1,284 +1,210 @@
 ﻿---
 /**
- * src/pages/index.astro — Redesigned "About Me" Tab for vCard Portfolio
+ * src/pages/index.astro — World-Class Personal Homepage for Er. Anish Sigdel
+ * Designed with Apple & Stripe aesthetics. Competing for premium look.
  */
 
 import Base from '@layouts/Base.astro';
 import { SITE } from '@constants/site';
 
-const services = [
+const stats = [
+  { value: '30+', label: 'Delivered Projects' },
+  { value: 'NPR 15 Cr+', label: 'Budget Managed' },
+  { value: '4+ Years', label: 'CEO & Leadership' },
+  { value: '1,000+', label: 'Weekly Product Users' }
+];
+
+const pillars = [
   {
     title: 'Civil Engineering',
-    desc: 'Quantity surveying, cost estimation, AutoCAD drafting, site supervision, and contract administration for 30+ commercial & residential projects.',
-    icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-[var(--color-primary)]">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-      <path d="M8 11h8"/>
-      <path d="M12 7v8"/>
-    </svg>`
+    desc: 'Managing quantity surveyings, AutoCAD structural drawings, and cost estimations. Delivered 30+ residential and commercial building constructions.',
+    icon: '🏗️'
   },
   {
-    title: 'Business & Operations',
-    desc: 'Leading business growth, strategic execution, financial analysis, contract bidding, and customer experience operations as CEO of Khelkunja Arena.',
-    icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-[var(--color-primary)]">
-      <rect width="20" height="14" x="2" y="7" rx="2" ry="2"/>
-      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
-    </svg>`
+    title: 'Business Operations',
+    desc: 'Directing corporate finance, marketing, team dynamics, and business expansion. Currently serving as CEO of Khelkunja Arena.',
+    icon: '💼'
   },
   {
-    title: 'Web Development',
-    desc: 'Developing high-performance static websites, SaaS architectures, and automated calculations engines with Astro, TypeScript, and Tailwind CSS.',
-    icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-[var(--color-primary)]">
-      <polyline points="16 18 22 12 16 6"/>
-      <polyline points="8 6 2 12 8 18"/>
-      <line x1="14" x2="10" y1="4" y2="20"/>
-    </svg>`
+    title: 'Technology & Dev',
+    desc: 'Building modern web calculator platforms, API configurations, and automation workflows using Astro, TypeScript, Appwrite, and Cloudflare.',
+    icon: '💻'
   },
   {
-    title: 'Video Production',
-    desc: 'Creating travel vlogs and motorcycle vlogging logs for my channel "Mero Safar". Specialized in Premiere Pro editing and digital marketing.',
-    icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-[var(--color-primary)]">
-      <path d="M23 7a2 2 0 0 0-2.45-1.45L16 7V5a2 2 0 0 0-2-2H2a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2l4.55 1.45A2 2 0 0 0 23 17V7z"/>
-    </svg>`
+    title: 'Content & Storytelling',
+    desc: 'Creating travel storytelling videos, motorcycle roadtrip vlogs, and photography logs for my media channel Mero Safar.',
+    icon: '🎥'
   }
 ];
 
-const testimonials = [
+const spotlightVentures = [
   {
-    name: 'Academic Milestone',
-    title: 'MBA Graduate in Project Management',
-    text: 'Graduated from Manipal University Jaipur with an MBA specialized in Project Management, integrating operational research with strategic administrative tools.'
+    name: 'National Noble Planners',
+    role: 'Managing Director & Co-Founder',
+    desc: 'Pokhara-based registered construction firm. Managed architectural, structural, and execution phases of projects worth 15 Crore+.',
+    link: '/ventures'
   },
   {
-    name: 'Industrial Achievement',
-    title: 'Quantity & Structural Supervision',
-    text: 'Delivered construction projects worth over NPR 15 Crore on schedule with strict budget control and quality benchmarks, managing 30+ multi-disciplinary teams.'
+    name: 'Khelkunja Arena',
+    role: 'Chief Executive Officer',
+    desc: 'Pokhara’s premier sports facility offering futsal, pool, and swimming. Automating operations, booking platforms, and leading customer growth.',
+    link: '/ventures'
+  },
+  {
+    name: 'FreeConstructionCalculator.com',
+    role: 'Founder & Full-Stack Developer',
+    desc: 'AI-assisted estimation suite for global construction professionals. Attracts 1,000+ weekly users and is monetized via AdSense.',
+    link: '/ventures'
   }
-];
-
-const brands = [
-  { name: 'Khelkunja Arena', logo: '⚽ Khelkunja' },
-  { name: 'National Noble Planners', logo: '🏗️ Noble Planners' },
-  { name: 'Mero Safar Vlogs', logo: '🎥 Mero Safar' }
 ];
 ---
 
 <Base
-  title="About Me | Er. Anish Sigdel"
+  title="Er. Anish Sigdel — Civil Engineer, Founder & Tech Leader"
   description={SITE.description}
 >
-  <!-- Page Title -->
-  <header class="vcard-page-header">
-    <h2 class="vcard-page-header__title">About Me</h2>
-    <div class="vcard-page-header__underline"></div>
-  </header>
+  <!-- 1. HERO SECTION -->
+  <section class="relative overflow-hidden py-16 md:py-28 bg-grid-dots">
+    <!-- Blurry glowing background blobs -->
+    <div class="absolute top-1/4 left-1/10 w-96 h-96 bg-gradient-to-r from-amber-500/10 to-transparent rounded-full blur-3xl opacity-50 -z-10"></div>
+    <div class="absolute bottom-1/4 right-1/10 w-96 h-96 bg-gradient-to-r from-indigo-500/10 to-transparent rounded-full blur-3xl opacity-50 -z-10"></div>
 
-  <!-- Biography -->
-  <article class="vcard-bio">
-    <p>
-      I'm <strong>Er. Anish Sigdel</strong>, a Civil Engineer, MBA graduate in Project Management, entrepreneur, and full-stack web developer based in Pokhara, Nepal. I enjoy designing structures, managing business operations, coding modern interfaces, and telling stories through video logs.
-    </p>
-    <p>
-      My journey began in structural civil engineering, supervising multi-crore construction sites. As my career progressed, I expanded into corporate management and technology development. I bridge the gap between traditional engineering execution and modern digital platforms.
-    </p>
-  </article>
+    <div class="max-w-[1200px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <!-- Left Content Column -->
+      <div class="lg:col-span-7 flex flex-col gap-6 text-left">
+        <div class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500/10 to-amber-500/5 border border-amber-500/20 px-3 py-1 rounded-full w-fit">
+          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <span class="text-xs font-semibold text-amber-500 uppercase tracking-wider">Available for Consulting & Tech Leadership</span>
+        </div>
 
-  <!-- Services -->
-  <section class="vcard-section">
-    <h3 class="vcard-section__title">What I'm Doing</h3>
-    <div class="vcard-services-grid">
-      {services.map((s) => (
-        <div class="vcard-service-card">
-          <div class="vcard-service-card__icon" fragment set:html={s.icon} />
-          <div class="vcard-service-card__content">
-            <h4 class="vcard-service-card__title">{s.title}</h4>
-            <p class="vcard-service-card__desc">{s.desc}</p>
+        <h1 class="text-4xl md:text-6xl font-bold tracking-tight leading-[1.1] text-foreground">
+          Building Businesses.<br />
+          Engineering Solutions.<br />
+          <span class="bg-gradient-to-r from-brand-primary to-brand-secondary bg-clip-text text-transparent">
+            Creating Digital Legacy.
+          </span>
+        </h1>
+
+        <p class="text-lg md:text-xl text-foreground-muted leading-relaxed max-w-2xl font-light">
+          Welcome to my digital home. I’m <strong>Er. Anish Sigdel</strong>, a Civil Engineer, MBA specialized in Project Management, entrepreneur, software developer, and content creator based in Pokhara, Nepal. I design physical spaces and deploy virtual architectures.
+        </p>
+
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="/contact" class="px-6 py-3 rounded-xl bg-[var(--color-brand-primary)] text-[var(--color-brand-primary-fg)] font-semibold text-sm hover:scale-[1.02] active:scale-[0.98] transition-all hover:bg-[var(--color-brand-primary-hover)] shadow-lg shadow-amber-500/10">
+            Let's Collaborate
+          </a>
+          <a href="/journey" class="px-6 py-3 rounded-xl border border-[var(--color-border-premium)] bg-[var(--color-surface-elevated)] text-[var(--color-foreground)] font-semibold text-sm hover:border-amber-500/30 hover:bg-[var(--color-surface)] active:scale-[0.98] transition-all">
+            Read My Story
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Photo Profile Column -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative group">
+          <div class="absolute -inset-2 rounded-2xl bg-gradient-to-r from-brand-primary to-brand-secondary opacity-25 blur-xl group-hover:opacity-45 transition duration-700"></div>
+          <div class="relative w-72 h-72 md:w-96 md:h-96 rounded-2xl overflow-hidden border border-[var(--color-border-premium)] bg-[var(--color-surface)] p-3 shadow-2xl">
+            <img
+              src="/images/anish-sigdel.jpg"
+              alt="Er. Anish Sigdel Profile Portrait"
+              class="w-full h-full object-cover rounded-xl filter grayscale-[5%] contrast-[102%] brightness-[97%] transition-transform duration-700 group-hover:scale-105"
+              loading="eager"
+            />
           </div>
         </div>
-      ))}
+      </div>
     </div>
   </section>
 
-  <!-- Testimonials / Milestones -->
-  <section class="vcard-section">
-    <h3 class="vcard-section__title">Milestones</h3>
-    <div class="vcard-testimonials-grid">
-      {testimonials.map((t) => (
-        <div class="vcard-testimonial-card">
-          <div class="vcard-testimonial-card__avatar">⭐</div>
-          <h4 class="vcard-testimonial-card__name">{t.name}</h4>
-          <p class="vcard-testimonial-card__title">{t.title}</p>
-          <p class="vcard-testimonial-card__text">"{t.text}"</p>
-        </div>
-      ))}
+  <!-- 2. STATS SECTION -->
+  <section class="py-12 border-y border-[var(--color-border-premium)] bg-[var(--color-surface)]">
+    <div class="max-w-[1200px] mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        {stats.map((s) => (
+          <div class="flex flex-col gap-1">
+            <span class="text-3xl md:text-5xl font-bold tracking-tight text-[var(--color-foreground)] bg-gradient-to-r from-brand-primary to-brand-secondary bg-clip-text text-transparent">
+              {s.value}
+            </span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[var(--color-foreground-subtle)]">
+              {s.label}
+            </span>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
-  <!-- Brands/Clients -->
-  <section class="vcard-section">
-    <h3 class="vcard-section__title">Organizations & Brands</h3>
-    <div class="vcard-brands-list">
-      {brands.map((b) => (
-        <div class="vcard-brand-item" title={b.name}>
-          <span class="vcard-brand-item__logo">{b.logo}</span>
+  <!-- 3. CORE PILLARS SECTION -->
+  <section class="py-16 md:py-24">
+    <div class="max-w-[1200px] mx-auto px-6">
+      <div class="text-left mb-16 max-w-2xl">
+        <span class="text-xs font-bold text-amber-500 uppercase tracking-widest block mb-3">Core Pillars</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-foreground">How I solve problems and create impact.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {pillars.map((p) => (
+          <div class="p-8 rounded-2xl border border-[var(--color-border-premium)] bg-gradient-to-b from-[var(--color-surface-elevated)] to-transparent hover:border-amber-500/20 transition-all duration-300">
+            <div class="text-4xl mb-6">{p.icon}</div>
+            <h3 class="text-lg font-bold text-foreground mb-3">{p.title}</h3>
+            <p class="text-sm text-foreground-muted leading-relaxed font-light">{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. VENTURE SPOTLIGHTS -->
+  <section class="py-16 md:py-24 bg-[var(--color-surface)] border-y border-[var(--color-border-premium)]">
+    <div class="max-w-[1200px] mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div class="text-left">
+          <span class="text-xs font-bold text-indigo-500 uppercase tracking-widest block mb-3">Ventures</span>
+          <h2 class="text-3xl md:text-4xl font-bold text-foreground">Businesses & Products Showcase.</h2>
         </div>
-      ))}
+        <a href="/ventures" class="text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors flex items-center gap-1">
+          Explore all ventures <span>&rarr;</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {spotlightVentures.map((v) => (
+          <div class="flex flex-col justify-between p-8 rounded-2xl border border-[var(--color-border-premium)] bg-[var(--color-surface-elevated)] hover:border-amber-500/30 hover:shadow-xl transition-all duration-500">
+            <div class="flex flex-col gap-4">
+              <span class="text-xs font-bold text-amber-500 uppercase tracking-wider">{v.role}</span>
+              <h3 class="text-xl font-bold text-foreground leading-tight">{v.name}</h3>
+              <p class="text-sm text-foreground-muted leading-relaxed font-light">{v.desc}</p>
+            </div>
+            <a href={v.link} class="text-sm font-semibold text-foreground hover:text-amber-500 transition-colors mt-8 flex items-center gap-1">
+              View details <span>&rarr;</span>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CALL TO ACTION SECTION -->
+  <section class="py-16 md:py-24 relative overflow-hidden">
+    <div class="absolute -inset-4 bg-gradient-to-r from-brand-primary/5 to-brand-secondary/5 rounded-3xl blur-3xl opacity-50 -z-10 max-w-[1200px] mx-auto"></div>
+    <div class="max-w-[800px] mx-auto px-6 text-center flex flex-col items-center gap-6">
+      <h2 class="text-3xl md:text-5xl font-bold text-foreground tracking-tight leading-tight">
+        Let’s build something meaningful together.
+      </h2>
+      <p class="text-base text-foreground-muted leading-relaxed max-w-xl font-light">
+        Whether you have a construction project, need custom software architectures, or want to advise on project management models, let’s schedule a brief talk.
+      </p>
+      <a href="/contact" class="px-8 py-4 rounded-xl bg-[var(--color-brand-primary)] text-[var(--color-brand-primary-fg)] font-bold text-sm hover:scale-105 active:scale-95 transition-all shadow-xl shadow-amber-500/10">
+        Start Conversation
+      </a>
     </div>
   </section>
 </Base>
 
 <style>
-  /* ── Page Header ────────────────────────────── */
-  .vcard-page-header {
-    position: relative;
-    margin-bottom: 1.5rem;
-  }
-  .vcard-page-header__title {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--color-foreground);
-    margin: 0;
-  }
-  .vcard-page-header__underline {
-    width: 38px;
-    height: 5px;
-    background: linear-gradient(90deg, var(--color-brand-primary) 0%, var(--color-brand-secondary) 100%);
-    border-radius: 3px;
-    margin-top: 0.5rem;
-  }
-
-  /* ── Biography ──────────────────────────────── */
-  .vcard-bio {
-    color: var(--color-foreground-muted);
-    font-size: 0.95rem;
-    line-height: 1.7;
-    margin-bottom: 2rem;
-  }
-  .vcard-bio p {
-    margin: 0 0 1rem 0;
-  }
-  .vcard-bio strong {
-    color: var(--color-foreground);
-  }
-
-  /* ── Services Section ────────────────────────── */
-  .vcard-section {
-    margin-bottom: 2.25rem;
-  }
-  .vcard-section__title {
-    font-size: 1.35rem;
-    font-weight: 600;
-    color: var(--color-foreground);
-    margin: 0 0 1.5rem 0;
-  }
-  .vcard-services-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-  @media (min-width: 640px) {
-    .vcard-services-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  .vcard-service-card {
-    display: flex;
-    gap: 1.25rem;
-    background: linear-gradient(135deg, var(--color-surface-elevated), transparent);
-    border: 1px solid var(--color-border-premium);
-    border-radius: 14px;
-    padding: 1.5rem;
-    align-items: flex-start;
-  }
-  .vcard-service-card__icon {
-    flex-shrink: 0;
-    margin-top: 0.15rem;
-  }
-  .vcard-service-card__title {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--color-foreground);
-    margin: 0 0 0.35rem 0;
-  }
-  .vcard-service-card__desc {
-    font-size: 0.825rem;
-    color: var(--color-foreground-muted);
-    line-height: 1.5;
-    margin: 0;
-  }
-
-  /* ── Testimonials ───────────────────────────── */
-  .vcard-testimonials-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-  @media (min-width: 640px) {
-    .vcard-testimonials-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  .vcard-testimonial-card {
-    background: linear-gradient(135deg, var(--color-surface-elevated), transparent);
-    border: 1px solid var(--color-border-premium);
-    border-radius: 14px;
-    padding: 1.5rem;
-    position: relative;
-  }
-  .vcard-testimonial-card__avatar {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: var(--color-muted-box);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.9rem;
-    margin-bottom: 0.85rem;
-  }
-  .vcard-testimonial-card__name {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--color-foreground);
-    margin: 0 0 0.2rem 0;
-  }
-  .vcard-testimonial-card__title {
-    font-size: 0.775rem;
-    font-weight: 500;
-    color: var(--color-foreground-subtle);
-    margin: 0 0 0.75rem 0;
-  }
-  .vcard-testimonial-card__text {
-    font-size: 0.825rem;
-    color: var(--color-foreground-muted);
-    line-height: 1.6;
-    margin: 0;
-    font-style: italic;
-  }
-
-  /* ── Brands ─────────────────────────────────── */
-  .vcard-brands-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    align-items: center;
-  }
-  .vcard-brand-item {
-    background: var(--color-surface-elevated);
-    border: 1px solid var(--color-border-premium);
-    border-radius: 10px;
-    padding: 0.75rem 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: var(--transition-apple);
-    cursor: default;
-  }
-  .vcard-brand-item:hover {
-    border-color: var(--color-brand-primary);
-  }
-  .vcard-brand-item__logo {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--color-foreground-muted);
+  /* Dot grids background utility styling */
+  .bg-grid-dots {
+    background-image: radial-gradient(var(--grid-line) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 </style>

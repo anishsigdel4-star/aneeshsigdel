@@ -1,114 +1,261 @@
----
+﻿---
 /**
- * Footer.astro — Site-wide footer.
+ * Footer.astro — Premium Founder Sitemap Footer
+ * Inspired by Vercel and Apple.
  */
 
 import { SITE } from '@constants/site';
-import { FOOTER_LINKS } from '@constants/nav';
-import Divider from '@components/ui/Divider.astro';
 
-const year = new Date().getFullYear();
+const currentYear = new Date().getFullYear();
+
+const navColumn1 = [
+  { label: 'Home', href: '/' },
+  { label: 'Journey', href: '/journey' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Ventures', href: '/ventures' },
+  { label: 'Journal', href: '/journal' }
+];
+
+const navColumn2 = [
+  { label: 'Services', href: '/services' },
+  { label: 'Resume', href: '/resume' },
+  { label: 'Gallery', href: '/gallery' },
+  { label: 'YouTube', href: '/youtube' },
+  { label: 'Beyond Work', href: '/beyond-work' }
+];
 ---
 
-<footer class="bg-[hsl(var(--color-surface))] border-t border-[hsl(var(--color-border))]">
-  <div class="container-page py-12">
-    <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
-
-      <!-- Brand Column -->
-      <div class="flex flex-col gap-3">
-        <a
-          href="/"
-          class="font-serif text-xl font-bold text-[hsl(var(--color-foreground))] hover:text-[hsl(var(--color-primary))] transition-colors duration-200 w-fit"
-        >
-          {SITE.name}
+<footer class="site-footer">
+  <div class="site-footer__container">
+    
+    <!-- Top Grid -->
+    <div class="site-footer__grid">
+      <!-- Brand column -->
+      <div class="footer-brand-col">
+        <a href="/" class="footer-logo">
+          <span class="logo-badge">Er.</span> Anish Sigdel
         </a>
-        <p class="text-sm text-[hsl(var(--color-foreground-muted))] leading-relaxed max-w-xs">
-          {SITE.description.slice(0, 100)}...
+        <p class="footer-description">
+          Bridging structural engineering, business management, full-stack software development, and storytelling to solve real-world problems.
         </p>
+        <div class="footer-location">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[var(--color-primary)]">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>Pokhara, Nepal</span>
+        </div>
       </div>
 
-      <!-- Navigation Column -->
-      <div class="flex flex-col gap-3">
-        <h2 class="text-sm font-semibold text-[hsl(var(--color-foreground))] uppercase tracking-widest">
-          Navigation
-        </h2>
-        <ul class="flex flex-col gap-2" role="list">
-          {FOOTER_LINKS.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                target={link.external ? '_blank' : undefined}
-                rel={link.external ? 'noopener noreferrer' : undefined}
-                class="text-sm text-[hsl(var(--color-foreground-muted))] hover:text-[hsl(var(--color-primary))] transition-colors duration-200"
-              >
-                {link.label}
-              </a>
-            </li>
+      <!-- Navigation Column 1 -->
+      <div class="footer-links-col">
+        <h4 class="footer-heading">Navigation</h4>
+        <ul class="footer-list">
+          {navColumn1.map((link) => (
+            <li><a href={link.href} class="footer-link">{link.label}</a></li>
           ))}
         </ul>
       </div>
 
-      <!-- Social Column -->
-      <div class="flex flex-col gap-3">
-        <h2 class="text-sm font-semibold text-[hsl(var(--color-foreground))] uppercase tracking-widest">
-          Connect
-        </h2>
-        <ul class="flex flex-col gap-2" role="list">
-          <li>
-            <a
-              href={SITE.social.twitter}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-sm text-[hsl(var(--color-foreground-muted))] hover:text-[hsl(var(--color-primary))] transition-colors duration-200"
-              aria-label="Twitter/X profile"
-            >
-              Twitter / X
-            </a>
-          </li>
-          <li>
-            <a
-              href={SITE.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-sm text-[hsl(var(--color-foreground-muted))] hover:text-[hsl(var(--color-primary))] transition-colors duration-200"
-              aria-label="LinkedIn profile"
-            >
-              LinkedIn
-            </a>
-          </li>
-          <li>
-            <a
-              href={SITE.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-sm text-[hsl(var(--color-foreground-muted))] hover:text-[hsl(var(--color-primary))] transition-colors duration-200"
-              aria-label="GitHub profile"
-            >
-              GitHub
-            </a>
-          </li>
-          <li>
-            <a
-              href={`mailto:${SITE.author.email}`}
-              class="text-sm text-[hsl(var(--color-foreground-muted))] hover:text-[hsl(var(--color-primary))] transition-colors duration-200"
-              aria-label="Send an email"
-            >
-              Email
-            </a>
-          </li>
+      <!-- Navigation Column 2 -->
+      <div class="footer-links-col">
+        <h4 class="footer-heading">Resources</h4>
+        <ul class="footer-list">
+          {navColumn2.map((link) => (
+            <li><a href={link.href} class="footer-link">{link.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Social Connect Column -->
+      <div class="footer-links-col">
+        <h4 class="footer-heading">Connect</h4>
+        <ul class="footer-list">
+          {SITE.social.linkedin && (
+            <li><a href={SITE.social.linkedin} target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a></li>
+          )}
+          {SITE.social.github && (
+            <li><a href={SITE.social.github} target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a></li>
+          )}
+          {SITE.social.twitter && (
+            <li><a href={SITE.social.twitter} target="_blank" rel="noopener noreferrer" class="footer-link">Twitter</a></li>
+          )}
+          {SITE.social.youtube && (
+            <li><a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" class="footer-link">YouTube</a></li>
+          )}
+          <li><a href={`mailto:${SITE.author.email}`} class="footer-link">Email Direct</a></li>
         </ul>
       </div>
     </div>
 
-    <Divider class="my-8" />
+    <div class="footer-separator"></div>
 
     <!-- Bottom Bar -->
-    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-xs text-[hsl(var(--color-foreground-subtle))]">
-      <p>© {year} {SITE.name}. All rights reserved.</p>
-      <p>
-        Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="hover:text-[hsl(var(--color-primary))] transition-colors">Astro</a>
-        & deployed on <a href="https://pages.cloudflare.com" target="_blank" rel="noopener noreferrer" class="hover:text-[hsl(var(--color-primary))] transition-colors">Cloudflare Pages</a>
+    <div class="footer-bottom">
+      <p class="copyright-text">
+        © {currentYear} Er. Anish Sigdel. All rights reserved. Registered Civil Engineer & Entrepreneur.
+      </p>
+      <p class="footer-credits">
+        Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> & deployed on Cloudflare.
       </p>
     </div>
   </div>
 </footer>
+
+<style>
+  /* ── Footer Main Styling ──────────────────────── */
+  .site-footer {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border-premium);
+    padding: 4rem 0 2rem 0;
+    margin-top: auto;
+  }
+
+  .site-footer__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* Grid layout */
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+  }
+
+  @media (min-width: 640px) {
+    .site-footer__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-footer__grid {
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 4rem;
+    }
+  }
+
+  /* Column Brand */
+  .footer-brand-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-foreground);
+    text-decoration: none;
+    letter-spacing: -0.03em;
+  }
+
+  .logo-badge {
+    background: var(--color-brand-primary);
+    color: var(--color-brand-primary-fg);
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.15rem 0.4rem;
+    border-radius: 6px;
+  }
+
+  .footer-description {
+    font-size: 0.85rem;
+    color: var(--color-foreground-muted);
+    line-height: 1.6;
+    max-width: 320px;
+  }
+
+  .footer-location {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--color-foreground-subtle);
+  }
+
+  /* Links Column */
+  .footer-links-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .footer-heading {
+    font-size: 0.725rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-foreground);
+  }
+
+  .footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-link {
+    font-size: 0.825rem;
+    color: var(--color-foreground-subtle);
+    text-decoration: none;
+    transition: var(--transition-apple);
+  }
+
+  .footer-link:hover {
+    color: var(--color-brand-primary);
+    padding-left: 2px;
+  }
+
+  /* Separator */
+  .footer-separator {
+    height: 1px;
+    background: var(--color-border-premium);
+    margin-bottom: 2rem;
+  }
+
+  /* Bottom bar */
+  .footer-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--color-foreground-subtle);
+  }
+
+  @media (min-width: 768px) {
+    .footer-bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+
+  .copyright-text {
+    margin: 0;
+  }
+
+  .footer-credits {
+    margin: 0;
+  }
+
+  .footer-credits a {
+    color: var(--color-foreground-muted);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .footer-credits a:hover {
+    color: var(--color-brand-primary);
+    text-decoration: underline;
+  }
+</style>

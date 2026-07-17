@@ -1,6 +1,7 @@
-﻿---
+---
 /**
- * src/pages/resume.astro — Redesigned "Resume" Tab for vCard Portfolio
+ * src/pages/resume.astro — Interactive Resume Page
+ * Designed with minimal typography and vertical timeline bars.
  */
 
 import Base from '@layouts/Base.astro';
@@ -46,247 +47,96 @@ const skills = [
 
 <Base
   title="Resume | Er. Anish Sigdel"
-  description={`Read the professional CV, milestones, and daily tools stack of ${SITE.name}.`}
+  description={`Read the professional CV, milestones, and technical skillset of ${SITE.name}.`}
 >
-  <!-- Page Title -->
-  <header class="vcard-page-header">
-    <h2 class="vcard-page-header__title">Resume</h2>
-    <div class="vcard-page-header__underline"></div>
-  </header>
-
-  <!-- Timelines Grid -->
-  <div class="vcard-timelines-container">
-    <!-- Education Column -->
-    <section class="vcard-timeline-section">
-      <div class="vcard-timeline-section__header">
-        <div class="vcard-timeline-section__icon-box">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
-            <path d="M6 6h10M6 10h10"/>
-          </svg>
-        </div>
-        <h3 class="vcard-timeline-section__title">Education</h3>
+  <div class="py-16 md:py-24 max-w-[1000px] mx-auto px-6 animate-fade-in">
+    
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 border-b border-[var(--color-border-premium)] pb-8">
+      <div>
+        <span class="text-xs font-bold text-amber-500 uppercase tracking-widest block mb-3">Resume</span>
+        <h1 class="text-4xl md:text-5xl font-bold text-foreground tracking-tight leading-tight">
+          Professional Qualifications
+        </h1>
+        <p class="text-sm text-foreground-muted leading-relaxed mt-2 font-light">
+          Academic degrees, executive history, and core competencies list.
+        </p>
       </div>
 
-      <ol class="vcard-timeline-list">
-        {education.map((item) => (
-          <li class="vcard-timeline-item">
-            <h4 class="vcard-timeline-item__title">{item.title}</h4>
-            <span class="vcard-timeline-item__date">{item.date}</span>
-            <p class="vcard-timeline-item__subtitle">{item.subtitle}</p>
-            <p class="vcard-timeline-item__desc">{item.desc}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-
-    <!-- Experience Column -->
-    <section class="vcard-timeline-section">
-      <div class="vcard-timeline-section__header">
-        <div class="vcard-timeline-section__icon-box">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect width="20" height="14" x="2" y="7" rx="2" ry="2"/>
-            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+      <!-- Quick Actions -->
+      <div class="flex flex-wrap gap-3">
+        <a href="/images/anish-sigdel-resume.pdf" download class="px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg border border-[var(--color-border-premium)] bg-[var(--color-surface-elevated)] text-foreground hover:border-amber-500/20 hover:text-amber-500 transition-colors flex items-center gap-1.5">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
           </svg>
-        </div>
-        <h3 class="vcard-timeline-section__title">Experience</h3>
+          Download PDF
+        </a>
+        <a href="/images/anish-sigdel-resume.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-lg border border-[var(--color-border-premium)] bg-[var(--color-surface-elevated)] text-foreground-subtle hover:border-amber-500/20 hover:text-foreground transition-colors">
+          Print Version
+        </a>
+      </div>
+    </header>
+
+    <!-- Timelines columns -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+      
+      <!-- Education -->
+      <div>
+        <h3 class="text-xl font-bold text-foreground mb-8 flex items-center gap-2">
+          <span class="text-amber-500">🎓</span> Education
+        </h3>
+        <ol class="relative border-l border-[var(--color-border-premium)] pl-6 ml-2 flex flex-col gap-10">
+          {education.map((item) => (
+            <li class="relative">
+              <span class="absolute -left-[30px] top-1.5 w-3 h-3 rounded-full bg-amber-500 border border-[var(--color-surface)]"></span>
+              <h4 class="text-base font-bold text-foreground mb-1 leading-snug">{item.title}</h4>
+              <span class="text-xs font-semibold text-amber-500 uppercase tracking-wider block mb-2">{item.date}</span>
+              <p class="text-xs font-semibold text-foreground-subtle mb-2 leading-normal">{item.subtitle}</p>
+              <p class="text-xs text-foreground-muted leading-relaxed font-light">{item.desc}</p>
+            </li>
+          ))}
+        </ol>
       </div>
 
-      <ol class="vcard-timeline-list">
-        {experience.map((item) => (
-          <li class="vcard-timeline-item">
-            <h4 class="vcard-timeline-item__title">{item.title}</h4>
-            <span class="vcard-timeline-item__date">{item.date}</span>
-            <p class="vcard-timeline-item__subtitle">{item.subtitle}</p>
-            <p class="vcard-timeline-item__desc">{item.desc}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-  </div>
+      <!-- Experience -->
+      <div>
+        <h3 class="text-xl font-bold text-foreground mb-8 flex items-center gap-2">
+          <span class="text-amber-500">💼</span> Experience
+        </h3>
+        <ol class="relative border-l border-[var(--color-border-premium)] pl-6 ml-2 flex flex-col gap-10">
+          {experience.map((item) => (
+            <li class="relative">
+              <span class="absolute -left-[30px] top-1.5 w-3 h-3 rounded-full bg-amber-500 border border-[var(--color-surface)]"></span>
+              <h4 class="text-base font-bold text-foreground mb-1 leading-snug">{item.title}</h4>
+              <span class="text-xs font-semibold text-amber-500 uppercase tracking-wider block mb-2">{item.date}</span>
+              <p class="text-xs font-semibold text-foreground-subtle mb-2 leading-normal">{item.subtitle}</p>
+              <p class="text-xs text-foreground-muted leading-relaxed font-light">{item.desc}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
 
-  <!-- Skills Section -->
-  <section class="vcard-section mt-10">
-    <h3 class="vcard-section__title">My Skills</h3>
-    <div class="vcard-skills-card">
-      <ul class="vcard-skills-list">
-        {skills.map((skill) => (
-          <li class="vcard-skills-item">
-            <div class="vcard-skills-item__meta">
-              <span class="vcard-skills-item__name">{skill.name}</span>
-              <span class="vcard-skills-item__value">{skill.level}</span>
-            </div>
-            <div class="vcard-skills-item__bar-bg">
-              <div class="vcard-skills-item__bar-fill" style={`width: ${skill.level}`}></div>
-            </div>
-          </li>
-        ))}
-      </ul>
     </div>
-  </section>
+
+    <!-- Skills Section -->
+    <section>
+      <h3 class="text-xl font-bold text-foreground mb-8 flex items-center gap-2">
+        <span class="text-amber-500">⚡</span> Competencies
+      </h3>
+      <div class="p-8 rounded-2xl border border-[var(--color-border-premium)] bg-[var(--color-surface-elevated)] flex flex-col gap-6">
+        {skills.map((skill) => (
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-semibold text-foreground">{skill.name}</span>
+              <span class="text-xs font-bold text-foreground-muted">{skill.level}</span>
+            </div>
+            <div class="h-2 bg-[var(--color-border-premium)] rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-brand-primary to-brand-secondary rounded-full" style={`width: ${skill.level}`}></div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+  </div>
 </Base>
-
-<style>
-  /* ── Page Header ────────────────────────────── */
-  .vcard-page-header {
-    position: relative;
-    margin-bottom: 2rem;
-  }
-  .vcard-page-header__title {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--color-foreground);
-    margin: 0;
-  }
-  .vcard-page-header__underline {
-    width: 38px;
-    height: 5px;
-    background: linear-gradient(90deg, var(--color-brand-primary) 0%, var(--color-brand-secondary) 100%);
-    border-radius: 3px;
-    margin-top: 0.5rem;
-  }
-
-  /* ── Timelines Layout ────────────────────────── */
-  .vcard-timelines-container {
-    display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
-  }
-
-  /* Timeline Header */
-  .vcard-timeline-section {
-    position: relative;
-  }
-  .vcard-timeline-section__header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-  }
-  .vcard-timeline-section__icon-box {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, var(--color-surface-elevated), transparent);
-    border: 1px solid var(--color-border-premium);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-brand-primary);
-  }
-  .vcard-timeline-section__title {
-    font-size: 1.35rem;
-    font-weight: 600;
-    color: var(--color-foreground);
-    margin: 0;
-  }
-
-  /* Vertical Timeline Path and Bullets */
-  .vcard-timeline-list {
-    list-style: none;
-    padding: 0 0 0 2.25rem;
-    margin: 0;
-    border-left: 1px solid var(--color-border-premium);
-    position: relative;
-  }
-  .vcard-timeline-item {
-    position: relative;
-    margin-bottom: 1.5rem;
-  }
-  .vcard-timeline-item:last-child {
-    margin-bottom: 0;
-  }
-
-  /* Timeline dot */
-  .vcard-timeline-item::before {
-    content: '';
-    position: absolute;
-    top: 5px;
-    left: calc(-2.25rem - 6px); /* Centers dot on line */
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: var(--color-brand-primary);
-    border: 2px solid var(--color-surface);
-    box-shadow: 0 0 0 3px var(--color-border-premium);
-  }
-
-  /* Timeline Contents */
-  .vcard-timeline-item__title {
-    font-size: 0.975rem;
-    font-weight: 600;
-    color: var(--color-foreground);
-    margin: 0 0 0.25rem 0;
-  }
-  .vcard-timeline-item__date {
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: var(--color-brand-primary);
-    display: block;
-    margin-bottom: 0.5rem;
-  }
-  .vcard-timeline-item__subtitle {
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--color-foreground-muted);
-    margin: 0 0 0.5rem 0;
-  }
-  .vcard-timeline-item__desc {
-    font-size: 0.825rem;
-    color: var(--color-foreground-subtle);
-    line-height: 1.6;
-    margin: 0;
-  }
-
-  /* ── Skills styling ──────────────────────────── */
-  .vcard-section {
-    margin-bottom: 1.5rem;
-  }
-  .vcard-section__title {
-    font-size: 1.35rem;
-    font-weight: 600;
-    color: var(--color-foreground);
-    margin: 0 0 1.25rem 0;
-  }
-  .vcard-skills-card {
-    background: linear-gradient(135deg, var(--color-surface-elevated), transparent);
-    border: 1px solid var(--color-border-premium);
-    border-radius: 14px;
-    padding: 1.75rem 1.5rem;
-  }
-  .vcard-skills-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-  .vcard-skills-item__meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.45rem;
-  }
-  .vcard-skills-item__name {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--color-foreground);
-  }
-  .vcard-skills-item__value {
-    font-size: 0.825rem;
-    font-weight: 500;
-    color: var(--color-foreground-muted);
-  }
-  .vcard-skills-item__bar-bg {
-    height: 8px;
-    background: var(--color-border-premium);
-    border-radius: 9999px;
-    overflow: hidden;
-  }
-  .vcard-skills-item__bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--color-brand-primary) 0%, var(--color-brand-secondary) 100%);
-    border-radius: 9999px;
-  }
-</style>

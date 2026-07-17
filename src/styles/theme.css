@@ -5,31 +5,31 @@
    ========================================================================== */
 
 :root {
-  /* ── Light Mode (Styled to clean elegant contrast) ─────────────────────── */
-  --bg-page: 0 0% 95%;                  /* #f2f2f2 */
+  /* ── Light Mode (Warm White & Quartz, Apple inspired) ──────────────────── */
+  --bg-page: 240 10% 98%;                /* #fafafa */
   --bg-surface: 0 0% 100%;             /* #ffffff */
-  --bg-surface-elevated: 0 0% 98%;      /* #fafafa */
-  --bg-overlay: 0 0% 92%;               /* #ebebeb */
+  --bg-surface-elevated: 240 5% 96%;   /* #f3f3f5 */
+  --bg-overlay: 240 5% 93%;             /* #ececee */
 
-  --fg-default: 0 0% 7%;                /* Smoky black */
-  --fg-muted: 0 0% 30%;
-  --fg-subtle: 0 0% 50%;
+  --fg-default: 240 10% 3.9%;           /* Dark slate */
+  --fg-muted: 240 5% 35%;              /* Muted gray */
+  --fg-subtle: 240 4% 50%;             /* Subtle gray */
 
-  /* VCard primary/accent - Yellow/Gold */
-  --color-primary: 45 100% 48%;         /* Rich gold */
-  --color-primary-hover: 45 100% 42%;
-  --color-primary-foreground: 0 0% 7%;
+  /* Stripe primary/accent - Indigo & Gold */
+  --color-primary: 250 84% 54%;         /* Indigo */
+  --color-primary-hover: 250 84% 46%;
+  --color-primary-foreground: 0 0% 100%;
 
-  --color-secondary: 45 54% 45%;        /* Vegas gold */
-  --color-secondary-hover: 45 54% 38%;
-  --color-secondary-foreground: 0 0% 100%;
+  --color-secondary: 45 100% 48%;       /* Amber Gold */
+  --color-secondary-hover: 45 100% 42%;
+  --color-secondary-foreground: 240 10% 3.9%;
 
-  --border-default: 0 0% 85%;
-  --border-strong: 0 0% 70%;
-  --border-glow: 45 100% 72% / 0.15;
+  --border-default: 240 5.9% 90%;       /* Light gray border */
+  --border-strong: 240 5.9% 75%;
+  --border-glow: 250 84% 54% / 0.08;
 
-  --color-muted: 0 0% 90%;
-  --color-muted-foreground: 0 0% 40%;
+  --color-muted: 240 4.8% 95.9%;
+  --color-muted-foreground: 240 4% 16%;
 
   /* Status Colors */
   --color-success: 142.1 76.2% 36.3%;
@@ -42,43 +42,43 @@
   --shadow-lg: 0 12px 32px -4px rgba(0, 0, 0, 0.04), 0 4px 12px 0 rgba(0, 0, 0, 0.02);
   --shadow-xl: 0 24px 64px -8px rgba(0, 0, 0, 0.06), 0 8px 24px 0 rgba(0, 0, 0, 0.04);
   
-  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-bg: rgba(255, 255, 255, 0.75);
   --glass-border: rgba(0, 0, 0, 0.06);
   --glass-blur: 16px;
 
-  --grid-line: rgba(9, 9, 11, 0.03);
+  --grid-line: rgba(9, 9, 11, 0.04);
 }
 
 .dark {
-  /* ── Dark Mode (vCard Signature Dark: Smoky Black & Eerie Black & Gold Accents) ── */
-  --bg-page: 0 0% 7%;                   /* Smoky black #111111 */
-  --bg-surface: 240 2% 12%;            /* Eerie black #1e1e1f */
-  --bg-surface-elevated: 240 2% 15%;   /* Onyx/Jet-like #252526 */
-  --bg-overlay: 240 2% 18%;             /* #2d2d30 */
+  /* ── Dark Mode (Deep Space & Obsidian, Linear / Vercel inspired) ──────── */
+  --bg-page: 240 10% 3.5%;              /* #08080a */
+  --bg-surface: 240 6% 8%;              /* #121216 */
+  --bg-surface-elevated: 240 6% 12%;    /* #1a1a20 */
+  --bg-overlay: 240 6% 15%;             /* #22222a */
 
-  --fg-default: 0 0% 98%;               /* White-2 */
-  --fg-muted: 0 0% 84%;                /* Light-gray */
-  --fg-subtle: 0 0% 70%;               /* Light-gray-70 */
+  --fg-default: 0 0% 98%;               /* Off-white */
+  --fg-muted: 240 5% 75%;              /* Muted text */
+  --fg-subtle: 240 4% 60%;             /* Subtle text */
 
-  /* Gold/Yellow Accent */
-  --color-primary: 45 100% 72%;         /* Yellow-gold #ffdb70 */
-  --color-primary-hover: 45 100% 64%;
-  --color-primary-foreground: 0 0% 7%;
+  /* Gold and Indigo highlights */
+  --color-primary: 45 100% 60%;         /* Rich Amber Gold #fbbf24 */
+  --color-primary-hover: 45 100% 52%;
+  --color-primary-foreground: 240 10% 3.5%;
 
-  --color-secondary: 45 54% 58%;        /* Vegas gold #cca750 */
-  --color-secondary-hover: 45 54% 48%;
-  --color-secondary-foreground: 0 0% 98%;
+  --color-secondary: 250 84% 66%;       /* Electric Indigo */
+  --color-secondary-hover: 250 84% 58%;
+  --color-secondary-foreground: 0 0% 100%;
 
-  --border-default: 0 0% 22%;           /* Jet #383838 */
-  --border-strong: 0 0% 28%;            /* #484848 */
-  --border-glow: 45 100% 72% / 0.12;
+  --border-default: 240 6% 15%;         /* Deep gray border */
+  --border-strong: 240 6% 22%;
+  --border-glow: 45 100% 60% / 0.12;
 
-  --color-muted: 0 0% 22%;
-  --color-muted-foreground: 0 0% 84%;
+  --color-muted: 240 6% 15%;
+  --color-muted-foreground: 240 5% 75%;
 
   /* Status Colors */
   --color-success: 142.1 70.6% 45.3%;
-  --color-warning: 45 100% 72%;
+  --color-warning: 45 100% 60%;
   --color-error: 346.8 87.2% 56.5%;
   --color-info: 198.6 88.7% 48.4%;
 
@@ -87,9 +87,9 @@
   --shadow-lg: 0 16px 40px -4px rgba(0, 0, 0, 0.7), 0 4px 12px 0 rgba(0, 0, 0, 0.4);
   --shadow-xl: 0 32px 80px -8px rgba(0, 0, 0, 0.8), 0 12px 28px 0 rgba(0, 0, 0, 0.5);
 
-  --glass-bg: rgba(30, 30, 31, 0.75);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-blur: 20px;
+  --glass-bg: rgba(8, 8, 10, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-blur: 24px;
 
   --grid-line: rgba(255, 255, 255, 0.015);
 }
