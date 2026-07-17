@@ -4,24 +4,26 @@
  */
 
 export const SITE = {
-  name: 'Aneesh Sigdel',
-  title: 'Aneesh Sigdel — Founder, Entrepreneur & Technology Leader',
+  name: 'Er. Anish Sigdel',
+  title: 'Er. Anish Sigdel — Civil Engineer, Entrepreneur & Tech Leader',
   description:
-    'Personal brand website of Aneesh Sigdel — founder, entrepreneur, project manager, and technology leader building impactful digital products.',
+    'Personal website of Er. Anish Sigdel — Civil Engineer, MBA specializing in Project Management, CEO of Khelkunja Arena, and Full-Stack Developer based in Pokhara, Nepal.',
   url: 'https://aneeshsigdel.com.np',
-  ogImage: '/og-default.png',
+  ogImage: '/images/card-banner.png',
   locale: 'en_US',
   language: 'en',
   timezone: 'Asia/Kathmandu',
   author: {
-    name: 'Aneesh Sigdel',
-    email: 'hello@aneeshsigdel.com.np',
-    twitter: '@aneeshsigdel',
+    name: 'Er. Anish Sigdel',
+    email: 'er.anish.nnp@gmail.com',
+    phone: '+9779856024665',
+    twitter: '@anishsigdel',
   },
   social: {
-    twitter: 'https://twitter.com/aneeshsigdel',
-    linkedin: 'https://linkedin.com/in/aneeshsigdel',
-    github: 'https://github.com/aneeshsigdel',
+    twitter: 'https://twitter.com/anishsigdel',
+    linkedin: 'https://linkedin.com/in/anishsigdel',
+    github: 'https://github.com/anishsigdel',
+    youtube: 'https://youtube.com/@MeroSafar',
   },
   /** Used in robots.txt and sitemap */
   robots: {

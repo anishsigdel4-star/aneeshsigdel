@@ -11,7 +11,7 @@ const blog = defineCollection({
     description: z.string().min(10).max(160, 'Description must be ≤ 160 chars'),
     publishedAt: z.coerce.date(),
     updatedAt: z.coerce.date().optional(),
-    author: z.string().default('Aneesh Sigdel'),
+    author: z.string().default('Er. Anish Sigdel'),
     tags: z.array(z.string()).default([]),
     coverImage: z.string().optional(),
     coverImageAlt: z.string().optional(),

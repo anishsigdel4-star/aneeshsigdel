@@ -9,6 +9,7 @@ import { SITE } from '@constants/site';
 import Card from '@components/ui/Card.astro';
 import Tag from '@components/ui/Tag.astro';
 import Badge from '@components/ui/Badge.astro';
+import Button from '@components/ui/Button.astro';
 import Section from '@components/layout/Section.astro';
 import Timeline, { type TimelineItem } from '@components/ui/Timeline.astro';
 
@@ -16,53 +17,53 @@ import Timeline, { type TimelineItem } from '@components/ui/Timeline.astro';
 const careerTimeline: TimelineItem[] = [
   {
     date: "2024 — Present",
-    title: "Lead Solutions Architect & Fractional CTO",
-    subtitle: "FinTech Advisory",
-    description: "Designing stateless multi-region payment routing backends. Auditing infrastructure stacks to achieve 99.99% edge availability. Coordinating delivery cycles across engineering teams.",
+    title: "Chief Executive Officer (CEO)",
+    subtitle: "Khelkunja Arena Pvt. Ltd.",
+    description: "Leading overall business strategy, operations, financial planning, customer experience, team leadership, and digital transformation for Pokhara's premier sports and recreation destination.",
     status: "active",
-    tags: ["Distributed Databases", "API Gateway Routing", "FinTech Scale", "AWS"],
+    tags: ["Operations", "Business Strategy", "Finance Planning", "Branding", "Team Leadership"],
   },
   {
-    date: "2022 — 2024",
-    title: "Senior Technical Program Manager",
-    subtitle: "Vercel",
-    description: "Orchestrated developer feedback pipelines into core router frameworks, shaving 14% latency off edge caching layers. Coordinated delivery processes with open-source core teams.",
+    date: "2020 — 2024",
+    title: "Managing Director",
+    subtitle: "National Noble Planners Pvt. Ltd.",
+    description: "Served as Managing Director in the construction sector, successfully delivering more than 30 residential and commercial projects worth over NPR 15 Crore. Managed quantity estimation, site supervision, and team coordination.",
     status: "completed",
-    tags: ["Edge Infrastructure", "Next.js Core", "Developer Experience", "CI/CD"],
+    tags: ["Project Planning", "Site Supervision", "Quantity Estimation", "Cost Control", "Quality Assurance"],
   },
   {
-    date: "2020 — 2022",
-    title: "Engineering Team Lead",
-    subtitle: "Linear",
-    description: "Pioneered offline persistence client databases. Designed sub-millisecond local indexing systems to enable fluid workspace updates. Managed feature roadmaps.",
+    date: "2024 — 2026",
+    title: "Master of Business Administration (MBA)",
+    subtitle: "Manipal University Jaipur",
+    description: "Specialized in Project Management. Strengthened understanding of leadership, finance, operations, business analytics, and strategic management decision-making.",
     status: "completed",
-    tags: ["WebSockets", "TypeScript", "Offline Sync", "Product Delivery"],
+    tags: ["MBA", "Project Management", "Business Analytics", "Strategic Leadership"],
   },
   {
-    date: "2018 — 2020",
-    title: "Co-Founder & Chief Architect",
-    subtitle: "DevFlow SaaS",
-    description: "Co-founded a deployment diagnostics dashboard platform. Scaled active databases to 10k reads/sec, led engineering hiring pipelines, and negotiated seed stage investments.",
+    date: "2015 — 2020",
+    title: "Bachelor of Civil Engineering",
+    subtitle: "Pokhara Engineering College",
+    description: "Established a robust technical foundation in structural engineering, survey methods, project estimation, planning, and infrastructure development.",
     status: "completed",
-    tags: ["Founding", "Database Clustering", "Go", "Docker", "Seed Fundraising"],
+    tags: ["B.E. Civil", "Structural Engineering", "Infrastructure Planning", "AutoCAD"],
   },
 ];
 
 // ─── Skills & Daily Tool Stack ──────────────────────────────────────────────
 const technologies = [
-  "Go", "Rust", "TypeScript", "PostgreSQL", "Redis", 
-  "Apache Kafka", "Docker", "Kubernetes", "AWS Infrastructure", "Terraform IaC"
+  "Astro", "HTML5", "CSS3", "JavaScript", "TypeScript", 
+  "Tailwind CSS", "Appwrite", "Cloudflare Pages", "Git & GitHub", "Technical SEO", "GEO Optimization"
 ];
 
 const dailyTools = [
-  "Neovim / VS Code", "Figma", "Unix Shell (zsh)", 
-  "Notion Workspace", "Linear (Issue Tracking)", "Slack / Discord"
+  "VS Code", "AutoCAD", "Notion Workspace", 
+  "Adobe Premiere Pro", "Photoshop", "Lightroom", "YouTube Studio"
 ];
 ---
 
 <Page
-  title="The Founder Story"
-  description={`Learn about ${SITE.name} — founder, technology leader, Solutions Architect, and Fractional CTO.`}
+  title="The Journey Story"
+  description={`Learn about ${SITE.name} — Civil Engineer, MBA graduate, entrepreneur, technology developer, and content creator.`}
   fullWidth={true}
 >
   <!-- 1. HERO SECTION -->
@@ -70,24 +71,27 @@ const dailyTools = [
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
       <div class="lg:col-span-7 flex flex-col gap-6 reveal-on-scroll">
         <Badge variant="primary" size="sm" dot={true}>The Story</Badge>
-        <h1 class="text-4xl md:text-6xl font-serif font-bold text-foreground leading-[1.1] tracking-tight">
-          Building with purpose.<br />
-          Leading with clarity.<br />
+        <h1 class="text-4xl md:text-6xl font-serif font-bold text-foreground leading-[1.15] tracking-tight">
+          Building Solutions.<br />
+          Engineering Growth.<br />
           <span class="bg-gradient-to-r from-brand-primary to-brand-primary-hover bg-clip-text text-transparent">
-            Designing for scale.
+            Bridging Business & Tech.
           </span>
         </h1>
         <p class="text-lg text-foreground-muted leading-relaxed max-w-xl">
-          A narrative of engineering systems that withstand load, managing teams that deliver with velocity, and advisory models that align business objectives to architecture.
+          A narrative of managing construction projects, directing business strategy as a CEO, building SEO-optimized tools, and telling stories through video logs.
         </p>
       </div>
       <div class="lg:col-span-5 flex justify-center reveal-on-scroll">
-        <!-- Interactive Avatar box -->
-        <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-premium-xl bg-gradient-to-tr from-brand-primary/10 to-brand-primary-hover/5 p-4 border border-border-premium/50 flex items-center justify-center shadow-premium-lg">
-          <svg class="w-full h-full text-brand-primary/20" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="20" y="20" width="160" height="160" rx="36" fill="currentColor" opacity="0.3"/>
-            <path d="M100 65 C115 65, 125 75, 125 90 C125 105, 115 115, 100 115 C85 115, 75 105, 75 90 C75 75, 85 65, 100 65 Z M60 155 C60 125, 80 130, 100 130 C120 130, 140 125, 140 155 Z" fill="currentColor"/>
-          </svg>
+        <div class="relative group">
+          <div class="absolute -inset-1 rounded-premium-xl bg-gradient-to-r from-brand-primary to-brand-primary-hover opacity-30 blur-lg group-hover:opacity-50 transition duration-500"></div>
+          <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-premium-xl overflow-hidden border border-border-premium/50 bg-overlay p-2 shadow-premium-lg">
+            <img
+              src="/images/anish-sigdel.jpg"
+              alt="Er. Anish Sigdel Portrait"
+              class="w-full h-full object-cover rounded-premium-lg filter grayscale-[10%]"
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -98,17 +102,17 @@ const dailyTools = [
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
       <div class="lg:col-span-4 flex flex-col gap-3 reveal-on-scroll">
         <Badge variant="secondary" size="sm" dot={true}>Biography</Badge>
-        <h2 class="text-3xl font-serif font-bold text-foreground">The Narrative</h2>
+        <h2 class="text-3xl font-serif font-bold text-foreground">The Journey</h2>
       </div>
       <div class="lg:col-span-8 flex flex-col gap-6 text-foreground-muted leading-relaxed reveal-on-scroll">
         <p>
-          My engineering path started out of simple curiosity: how do computers sync across networks, database clusters, and stateless threads? That drive to build things led me to spend years hands-on with databases, writing sequencers in Go, and co-founding my own SaaS diagnostics platform.
+          I am **Er. Anish Sigdel**, a Civil Engineer and MBA graduate based in Pokhara, Nepal. Over the past several years, I have built my career at the intersection of **engineering, business management, technology, and creativity**.
         </p>
         <p>
-          As systems scale, the bottlenecks shift from pure code limits to organizational complexity. I realized that achieving high product velocity requires not just decoupled system architectures, but also aligned, high-trust engineering cultures.
+          My professional roots began in civil engineering, where I directed more than **30 residential and commercial construction projects** worth over **NPR 15 Crore**. In this role, I developed detailed skills in cost estimation, planning, and execution management. Expanding into leadership, my MBA program specializing in Project Management reinforced my strategic vision, financial optimization, and team-building frameworks.
         </p>
         <p>
-          Today, I operate as a Lead Solutions Architect and Fractional CTO. I advise fast-growing FinTech and SaaS startups on architectural transitions, performance bottlenecks, and technical program management strategies.
+          Beyond managing physical structures, I have a deep passion for digital platforms. I designed and coded the **Free Construction Calculator**, a comprehensive calculation suite assisting homeowners and contractors globally. I also administer the official portal for **Khelkunja Arena**, where I currently serve as Chief Executive Officer.
         </p>
       </div>
     </div>
@@ -125,7 +129,7 @@ const dailyTools = [
         </div>
         <h3 class="text-xl font-bold font-serif text-foreground">Mission</h3>
         <p class="text-sm text-foreground-muted leading-relaxed">
-          To bridge deep system complexity with transparent business logic, helping growing startups build robust, performant products.
+          Engineering is not just about building structures—it is about solving problems, creating opportunities, and improving lives.
         </p>
       </Card>
 
@@ -138,7 +142,7 @@ const dailyTools = [
         </div>
         <h3 class="text-xl font-bold font-serif text-foreground">Vision</h3>
         <p class="text-sm text-foreground-muted leading-relaxed">
-          A web powered by clean, stateless event-driven frameworks and built by engineers working in environments of high trust and clear standards.
+          To become a recognized leader bridging engineering, business management, and technology to build smarter, sustainable digital and physical products.
         </p>
       </Card>
 
@@ -148,9 +152,9 @@ const dailyTools = [
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
         </div>
-        <h3 class="text-xl font-bold font-serif text-foreground">Leadership</h3>
+        <h3 class="text-xl font-bold font-serif text-foreground">Philosophy</h3>
         <p class="text-sm text-foreground-muted leading-relaxed">
-          Lead through coaching. Establish clear architectural standards, encourage extreme ownership, and foster high-trust operations.
+          Combine structural planning, business efficiency, web development, and digital marketing to create end-to-end user solutions.
         </p>
       </Card>
     </div>
@@ -161,10 +165,15 @@ const dailyTools = [
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
       <div class="lg:col-span-4 flex flex-col gap-4 reveal-on-scroll">
         <Badge variant="secondary" size="sm" dot={true}>Milestones</Badge>
-        <h2 class="text-3xl font-serif font-bold text-foreground">Career Timeline</h2>
-        <p class="text-foreground-muted leading-relaxed">
-          A timeline of building SaaS platforms, managing edge routing changes, and consulting startups.
+        <h2 class="text-3xl font-serif font-bold text-foreground">Career & Education</h2>
+        <p class="text-foreground-muted leading-relaxed font-sans text-sm">
+          A progression of managing construction projects, studying business strategy, and leading sports arenas.
         </p>
+        <div class="pt-4">
+          <Button href="/images/anish-sigdel-resume.pdf" external variant="outline" size="sm" download>
+            📄 Download Resume PDF
+          </Button>
+        </div>
       </div>
       <div class="lg:col-span-8 reveal-on-scroll">
         <Timeline items={careerTimeline} />
@@ -179,25 +188,25 @@ const dailyTools = [
       <div class="flex flex-col gap-6 reveal-on-scroll">
         <h2 class="text-3xl font-serif font-bold text-foreground">Personal Values</h2>
         <ul class="flex flex-col gap-4" role="list">
-          <li class="flex gap-4">
+          <li class="flex gap-4 font-sans">
             <span class="h-6 w-6 rounded-full bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center text-xs font-bold text-brand-primary shrink-0 mt-0.5">1</span>
             <div>
-              <strong class="text-foreground font-semibold">Extreme Ownership</strong>
-              <p class="text-sm text-foreground-muted mt-1">Take complete accountability for both system uptime metrics and organizational delivery outcomes.</p>
+              <strong class="text-foreground font-semibold">Integrity & Quality</strong>
+              <p class="text-sm text-foreground-muted mt-1">Whether pouring concrete for structures or writing lines of code, compromise is never an option.</p>
             </div>
           </li>
-          <li class="flex gap-4">
+          <li class="flex gap-4 font-sans">
             <span class="h-6 w-6 rounded-full bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center text-xs font-bold text-brand-primary shrink-0 mt-0.5">2</span>
             <div>
-              <strong class="text-foreground font-semibold">Decoupled Thinking</strong>
-              <p class="text-sm text-foreground-muted mt-1">Strive for stateless execution, modular component setups, and isolated transaction layers.</p>
+              <strong class="text-foreground font-semibold">Decoupled Multitasking</strong>
+              <p class="text-sm text-foreground-muted mt-1">Harness tools from engineering, project management, and software architecture to build complete solutions.</p>
             </div>
           </li>
-          <li class="flex gap-4">
+          <li class="flex gap-4 font-sans">
             <span class="h-6 w-6 rounded-full bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center text-xs font-bold text-brand-primary shrink-0 mt-0.5">3</span>
             <div>
-              <strong class="text-foreground font-semibold">Continuous Refinement</strong>
-              <p class="text-sm text-foreground-muted mt-1">Always seek performance optimizations, whether in system architecture pipelines or organizational flows.</p>
+              <strong class="text-foreground font-semibold">Continuous Learning</strong>
+              <p class="text-sm text-foreground-muted mt-1">Actively study emerging technologies such as AI integration, cloud platforms, and data center engineering.</p>
             </div>
           </li>
         </ul>
@@ -207,25 +216,25 @@ const dailyTools = [
       <div class="flex flex-col gap-6 reveal-on-scroll">
         <h2 class="text-3xl font-serif font-bold text-foreground">Daily Workflow</h2>
         <ul class="flex flex-col gap-4" role="list">
-          <li class="flex gap-4">
+          <li class="flex gap-4 font-sans">
             <span class="h-6 w-6 rounded-full bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center text-xs font-bold text-brand-primary shrink-0 mt-0.5">✓</span>
             <div>
-              <strong class="text-foreground font-semibold">Deep Focus Blocks</strong>
-              <p class="text-sm text-foreground-muted mt-1">Protecting 3-hour blocks daily for heads-down systems engineering, data modeling, and performance code. </p>
+              <strong class="text-foreground font-semibold">Operational Leadership</strong>
+              <p class="text-sm text-foreground-muted mt-1">Starting the day review of Khelkunja Arena operations, financials, and customer services.</p>
             </div>
           </li>
-          <li class="flex gap-4">
+          <li class="flex gap-4 font-sans">
             <span class="h-6 w-6 rounded-full bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center text-xs font-bold text-brand-primary shrink-0 mt-0.5">✓</span>
             <div>
-              <strong class="text-foreground font-semibold">Architectural Auditing</strong>
-              <p class="text-sm text-foreground-muted mt-1">Reviewing database schemas, trace routing latency metrics, and infrastructure security configs.</p>
+              <strong class="text-foreground font-semibold">Digital Product Refinement</strong>
+              <p class="text-sm text-foreground-muted mt-1">Reviewing calculations logic, page speeds, and technical SEO benchmarks for Free Construction Calculator.</p>
             </div>
           </li>
-          <li class="flex gap-4">
+          <li class="flex gap-4 font-sans">
             <span class="h-6 w-6 rounded-full bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center text-xs font-bold text-brand-primary shrink-0 mt-0.5">✓</span>
             <div>
-              <strong class="text-foreground font-semibold">Asynchronous Syncs</strong>
-              <p class="text-sm text-foreground-muted mt-1">Using clear Slack outlines, Linear updates, and detailed Figma boards to minimize synchronous alignment meetings.</p>
+              <strong class="text-foreground font-semibold">Creative Visual Editing</strong>
+              <p class="text-sm text-foreground-muted mt-1">Reviewing and editing footage logs for Mero Safar road tours, storytelling, and vlogging.</p>
             </div>
           </li>
         </ul>
@@ -235,25 +244,25 @@ const dailyTools = [
 
   <!-- 6. SKILLS & TOOLS ECOSYSTEM -->
   <Section id="tech-stack" borderBottom={true}>
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 font-sans">
       <div class="flex flex-col gap-4 reveal-on-scroll">
         <Badge variant="secondary" size="sm" dot={true}>Ecosystem</Badge>
         <h2 class="text-3xl font-serif font-bold text-foreground">Skills & Tools</h2>
         <p class="text-foreground-muted leading-relaxed">
-          A visual catalog of technologies I build systems with, alongside the daily developer tools I use to coordinate product development workflows.
+          Technologies and modeling software I utilize for construction projects, web platforms, and digital content creation pipelines.
         </p>
       </div>
 
       <div class="flex flex-col gap-6 reveal-on-scroll">
         <div>
-          <h3 class="text-sm font-semibold text-foreground uppercase tracking-wider mb-3">Technologies</h3>
+          <h3 class="text-sm font-semibold text-foreground uppercase tracking-wider mb-3">Technologies & Frameworks</h3>
           <div class="flex flex-wrap gap-2">
             {technologies.map((tech) => <Tag>{tech}</Tag>)}
           </div>
         </div>
 
         <div>
-          <h3 class="text-sm font-semibold text-foreground uppercase tracking-wider mb-3">Daily Tool Stack</h3>
+          <h3 class="text-sm font-semibold text-foreground uppercase tracking-wider mb-3">Professional Tool Stack</h3>
           <div class="flex flex-wrap gap-2">
             {dailyTools.map((tool) => <Tag>{tool}</Tag>)}
           </div>
@@ -264,53 +273,53 @@ const dailyTools = [
 
   <!-- 7. ACHIEVEMENTS -->
   <Section id="achievements" background="overlay" borderBottom={true}>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center font-sans">
       <div class="reveal-on-scroll flex flex-col gap-2">
-        <span class="text-5xl font-serif font-bold text-brand-primary tracking-tight">$15M+</span>
-        <span class="text-sm font-semibold text-foreground">Revenue Expansion Enabled</span>
-        <p class="text-xs text-foreground-muted mt-1">Through performance auditing, load scaling, and fractional guidance.</p>
+        <span class="text-5xl font-serif font-bold text-brand-primary tracking-tight">30+</span>
+        <span class="text-sm font-semibold text-foreground">Projects Delivered</span>
+        <p class="text-xs text-foreground-muted mt-1">Successfully designed and supervised residential and commercial construction layouts.</p>
       </div>
       <div class="reveal-on-scroll flex flex-col gap-2">
-        <span class="text-5xl font-serif font-bold text-brand-primary tracking-tight">99.99%</span>
-        <span class="text-sm font-semibold text-foreground">Edge Routing Uptime</span>
-        <p class="text-xs text-foreground-muted mt-1">Architected with stateless servers, Redis caching, and edge routing layers.</p>
+        <span class="text-5xl font-serif font-bold text-brand-primary tracking-tight">NPR 15 Cr+</span>
+        <span class="text-sm font-semibold text-foreground">Valuation Managed</span>
+        <p class="text-xs text-foreground-muted mt-1">Managed quantity surveys, planning schedules, and strict project costs control.</p>
       </div>
       <div class="reveal-on-scroll flex flex-col gap-2">
-        <span class="text-5xl font-serif font-bold text-brand-primary tracking-tight">50+</span>
-        <span class="text-sm font-semibold text-foreground">Engineers Guided & Mentored</span>
-        <p class="text-xs text-foreground-muted mt-1">Coaching teams on clean architectures, Git practices, and agile workflows.</p>
+        <span class="text-5xl font-serif font-bold text-brand-primary tracking-tight">2+</span>
+        <span class="text-sm font-semibold text-foreground">Active Brands Run</span>
+        <p class="text-xs text-foreground-muted mt-1">Executing daily business, tech engineering, and digital growth models.</p>
       </div>
     </div>
   </Section>
 
   <!-- 8. HOBBIES -->
   <Section id="hobbies">
-    <div class="flex flex-col gap-12">
+    <div class="flex flex-col gap-12 font-sans">
       <div class="flex flex-col gap-3 reveal-on-scroll">
-        <Badge variant="secondary" size="sm" dot={true}>Beyond Tech</Badge>
-        <h2 class="text-3xl font-serif font-bold text-foreground">Outside the Office</h2>
+        <Badge variant="secondary" size="sm" dot={true}>Beyond Work</Badge>
+        <h2 class="text-3xl font-serif font-bold text-foreground">Hobbies & Interests</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-on-scroll">
         <Card variant="default" padding="md" class="flex flex-col gap-3">
-          <span class="text-brand-primary text-xl font-bold">📷</span>
-          <h3 class="text-lg font-bold font-serif text-foreground">Minimalist Photography</h3>
+          <span class="text-brand-primary text-xl font-bold">🏍️</span>
+          <h3 class="text-lg font-bold font-serif text-foreground">Motorcycle Touring</h3>
           <p class="text-xs text-foreground-muted leading-relaxed">
-            Capturing geometry, architectural details, and negative space landscapes. Helping maintain my visual focus and design aesthetic.
+            Exploring scenic regions, road touring in Nepal, and taking motorcycle expeditions to remote areas.
           </p>
         </Card>
         <Card variant="default" padding="md" class="flex flex-col gap-3">
-          <span class="text-brand-primary text-xl font-bold">🥾</span>
-          <h3 class="text-lg font-bold font-serif text-foreground">Mountain Trekking</h3>
+          <span class="text-brand-primary text-xl font-bold">🎥</span>
+          <h3 class="text-lg font-bold font-serif text-foreground">Vlogging & Storytelling</h3>
           <p class="text-xs text-foreground-muted leading-relaxed">
-            Hiking along mountain trails. Stepping away from the keyboard to clarify ideas and find design inspiration.
+            Creating travel videos and lifestyle vlogs for my YouTube channel Mero Safar, focusing on storytelling.
           </p>
         </Card>
         <Card variant="default" padding="md" class="flex flex-col gap-3">
-          <span class="text-brand-primary text-xl font-bold">✏️</span>
-          <h3 class="text-lg font-bold font-serif text-foreground">Open-Source Writing</h3>
+          <span class="text-brand-primary text-xl font-bold">🎸</span>
+          <h3 class="text-lg font-bold font-serif text-foreground">Playing Guitar</h3>
           <p class="text-xs text-foreground-muted leading-relaxed">
-            Documenting scaling blueprints, Go patterns, and React optimization practices on technical logs to give back to the developer community.
+            Unwinding, learning musical compositions, and exploring creative acoustic covers.
           </p>
         </Card>
       </div>
