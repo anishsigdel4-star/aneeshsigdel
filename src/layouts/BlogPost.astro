@@ -91,7 +91,7 @@ const breadcrumbSchema: StructuredDataBreadcrumb = {
           <li aria-hidden="true" class="text-[var(--color-foreground-subtle)]">/</li>
           <li><a href="/journal" class="hover:text-[var(--color-brand-primary)] transition-colors">Journal</a></li>
           <li aria-hidden="true" class="text-[var(--color-foreground-subtle)]">/</li>
-          <li class="text-[var(--color-foreground)] truncate max-w-[200px] font-medium" aria-current="page">{title}</li>
+          <li class="text-[var(--color-foreground)] truncate max-w-[160px] sm:max-w-[240px] font-medium" aria-current="page">{title}</li>
         </ol>
       </nav>
 
@@ -107,10 +107,10 @@ const breadcrumbSchema: StructuredDataBreadcrumb = {
         )}
 
         <!-- Title -->
-        <h1 class="mb-4 text-3xl md:text-5xl font-extrabold text-[var(--color-foreground)] tracking-tight leading-tight">{title}</h1>
+        <h1 class="mb-4 text-2xl sm:text-3xl md:text-4xl font-extrabold text-[var(--color-foreground)] tracking-tight leading-tight">{title}</h1>
 
         <!-- Description -->
-        <p class="text-lg md:text-xl text-[var(--color-foreground-muted)] leading-relaxed mb-6 font-light">{description}</p>
+        <p class="text-base md:text-lg text-[var(--color-foreground-muted)] leading-relaxed mb-6 font-light">{description}</p>
 
         <!-- Meta row -->
         <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-[var(--color-foreground-subtle)]">
