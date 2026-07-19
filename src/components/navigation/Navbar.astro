@@ -115,33 +115,51 @@ function isLinkActive(href: string) {
 </header>
 
 <script>
+  let navbarController: AbortController | null = null;
+
   function setupNavbar() {
+    // Abort any previously registered listeners to prevent duplicates
+    navbarController?.abort();
+    navbarController = new AbortController();
+    const { signal } = navbarController;
+
     const trigger = document.getElementById('mobile-menu-trigger');
     const overlay = document.getElementById('mobile-menu-overlay');
     const header = document.getElementById('site-header');
 
     if (!trigger || !overlay) return;
 
+    const closeMenu = () => {
+      trigger.setAttribute('aria-expanded', 'false');
+      overlay.setAttribute('aria-hidden', 'true');
+      trigger.classList.remove('active');
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+    };
+
     // Toggle menu
     trigger.addEventListener('click', () => {
       const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
-      trigger.setAttribute('aria-expanded', (!isExpanded).toString());
-      overlay.setAttribute('aria-hidden', isExpanded.toString());
-      trigger.classList.toggle('active');
-      overlay.classList.toggle('active');
-      document.body.classList.toggle('overflow-hidden');
-    });
+      if (isExpanded) {
+        closeMenu();
+      } else {
+        trigger.setAttribute('aria-expanded', 'true');
+        overlay.setAttribute('aria-hidden', 'false');
+        trigger.classList.add('active');
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }, { signal });
 
     // Close on link click
     overlay.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        trigger.setAttribute('aria-expanded', 'false');
-        overlay.setAttribute('aria-hidden', 'true');
-        trigger.classList.remove('active');
-        overlay.classList.remove('active');
-        document.body.classList.remove('overflow-hidden');
-      });
+      link.addEventListener('click', closeMenu, { signal });
     });
+
+    // Close on ESC key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    }, { signal });
 
     // Dynamic glassmorphism on scroll
     window.addEventListener('scroll', () => {
@@ -150,7 +168,7 @@ function isLinkActive(href: string) {
       } else {
         header?.classList.remove('scrolled');
       }
-    });
+    }, { signal });
   }
 
   // Init navbar script
