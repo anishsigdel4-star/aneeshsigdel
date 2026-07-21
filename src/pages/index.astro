@@ -72,10 +72,7 @@ const spotlightVentures = [
     <div class="max-w-[1200px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
       <!-- Left Content Column -->
       <div class="lg:col-span-7 flex flex-col gap-5 text-left">
-        <div class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500/10 to-amber-500/5 border border-amber-500/20 px-3 py-1 rounded-full w-fit">
-          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-          <span class="text-xs font-semibold text-amber-500 uppercase tracking-wider">Available for Consulting & Tech Leadership</span>
-        </div>
+
 
         <!-- Typewriter hero — cursor kept inline-flex so it never wraps -->
         <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-[1.2] text-foreground">
@@ -88,9 +85,6 @@ const spotlightVentures = [
         </p>
 
         <div class="flex flex-wrap gap-4 pt-1">
-          <a href="/contact" class="px-6 py-3 rounded-xl bg-[var(--color-brand-primary)] text-[var(--color-brand-primary-fg)] font-semibold text-sm hover:scale-[1.02] active:scale-[0.98] transition-all hover:bg-[var(--color-brand-primary-hover)] shadow-lg shadow-amber-500/10">
-            Let's Collaborate
-          </a>
           <a href="/journey" class="px-6 py-3 rounded-xl border border-[var(--color-border-premium)] bg-[var(--color-surface-elevated)] text-[var(--color-foreground)] font-semibold text-sm hover:border-amber-500/30 hover:bg-[var(--color-surface)] active:scale-[0.98] transition-all">
             Read My Story
           </a>
@@ -171,10 +165,10 @@ const spotlightVentures = [
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {spotlightVentures.map((v) => (
-          <div class="flex flex-col justify-between p-6 rounded-2xl border border-[var(--color-border-premium)] bg-[var(--color-surface-elevated)] hover:border-amber-500/30 hover:shadow-xl transition-all duration-500">
+          <div class="flex flex-col justify-between p-6 rounded-2xl border border-[var(--color-border-premium)] bg-[var(--color-surface-elevated)] hover:border-amber-500/30 hover:shadow-xl transition-all duration-500 min-w-0 overflow-hidden">
             <div class="flex flex-col gap-3">
               <span class="text-xs font-bold text-amber-500 uppercase tracking-wider">{v.role}</span>
-              <h3 class="text-lg font-bold text-foreground leading-tight">{v.name}</h3>
+              <h3 class="text-lg font-bold text-foreground leading-tight break-all">{v.name}</h3>
               <p class="text-sm text-foreground-muted leading-relaxed font-light">{v.desc}</p>
             </div>
             <a href={v.link} class="text-sm font-semibold text-foreground hover:text-amber-500 transition-colors mt-6 flex items-center gap-1">
