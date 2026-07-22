@@ -8,7 +8,7 @@ export const SITE = {
   title: 'Er. Anish Sigdel — Civil Engineer, Entrepreneur & Tech Leader',
   description:
     'Personal website of Er. Anish Sigdel — Civil Engineer, MBA specializing in Project Management, CEO of Khelkunja Arena, and Full-Stack Developer based in Pokhara, Nepal.',
-  url: 'https://aneeshsigdel.com.np',
+  url: 'https://www.anishsigdel.info.np',
   ogImage: '/images/card-banner.png',
   locale: 'en_US',
   language: 'en',

@@ -17,10 +17,10 @@ pages_build_output_dir = "./dist"
 
 # Environment variables (non-secret)
 [vars]
-SITE_URL = "https://aneeshsigdel.com.np"
+SITE_URL = "https://www.anishsigdel.info.np"
 ENVIRONMENT = "production"
 
 # [env.preview]
 # [vars]
-# SITE_URL = "https://preview.aneeshsigdel.com.np"
+# SITE_URL = "https://preview.anishsigdel.info.np"
 # ENVIRONMENT = "preview"

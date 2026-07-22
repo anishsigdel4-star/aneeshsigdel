@@ -120,7 +120,7 @@ export function readingTime(content: string, wpm = 200): number {
 /**
  * Build an absolute URL from a relative path and base URL.
  *
- * @example absoluteUrl('/blog/hello-world', 'https://aneeshsigdel.com.np') → 'https://aneeshsigdel.com.np/blog/hello-world'
+ * @example absoluteUrl('/blog/hello-world', 'https://www.anishsigdel.info.np') → 'https://www.anishsigdel.info.np/blog/hello-world'
  */
 export function absoluteUrl(path: string, base: string): string {
   return new URL(path, base).toString();

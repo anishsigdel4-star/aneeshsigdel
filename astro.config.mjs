@@ -8,7 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   // ─── Site URL ─────────────────────────────────────────────────────────────
-  site: 'https://aneeshsigdel.com.np',
+  site: 'https://www.anishsigdel.info.np',
 
   // ─── Output ───────────────────────────────────────────────────────────────
   // 'hybrid' allows most pages as static with opt-in SSR
@@ -46,7 +46,7 @@ export default defineConfig({
       customPages: [],
       serialize(item) {
         // Boost homepage priority
-        if (item.url === 'https://aneeshsigdel.com.np/') {
+        if (item.url === 'https://www.anishsigdel.info.np/') {
           return { ...item, priority: 1.0 };
         }
         // Boost blog/projects

@@ -1,4 +1,4 @@
-# robots.txt — aneeshsigdel.com.np
+# robots.txt — anishsigdel.info.np
 # Generated as part of the static build
 
 User-agent: *
@@ -38,4 +38,4 @@ Disallow: /api/
 Disallow: /_astro/
 
 # Sitemap location
-Sitemap: https://aneeshsigdel.com.np/sitemap-index.xml
+Sitemap: https://www.anishsigdel.info.np/sitemap-index.xml
