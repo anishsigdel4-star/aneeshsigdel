@@ -121,25 +121,89 @@ const skills = [
 
     </div>
 
-    <!-- Skills Section -->
-    <section>
-      <h3 class="text-xl font-bold text-foreground mb-8 flex items-center gap-2">
-        <span class="text-amber-500">⚡</span> Competencies
-      </h3>
-      <div class="p-5 md:p-8 rounded-2xl border border-[var(--color-border-premium)] bg-[var(--color-surface-elevated)] flex flex-col gap-5">
-        {skills.map((skill) => (
-          <div>
-            <div class="flex justify-between items-center mb-2">
-              <span class="text-xs font-semibold text-foreground">{skill.name}</span>
-              <span class="text-xs font-bold text-foreground-muted">{skill.level}</span>
+    <!-- Skills & LinkedIn Badge Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Skills -->
+      <section class="lg:col-span-2 flex flex-col">
+        <h3 class="text-xl font-bold text-foreground mb-8 flex items-center gap-2">
+          <span class="text-amber-500">⚡</span> Competencies
+        </h3>
+        <div class="p-5 md:p-8 rounded-2xl border border-[var(--color-border-premium)] bg-[var(--color-surface-elevated)] flex flex-col gap-5 flex-grow justify-between">
+          {skills.map((skill) => (
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-semibold text-foreground">{skill.name}</span>
+                <span class="text-xs font-bold text-foreground-muted">{skill.level}</span>
+              </div>
+              <div class="h-2 bg-[var(--color-border-premium)] rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-brand-primary to-brand-secondary rounded-full" style={`width: ${skill.level}`}></div>
+              </div>
             </div>
-            <div class="h-2 bg-[var(--color-border-premium)] rounded-full overflow-hidden">
-              <div class="h-full bg-gradient-to-r from-brand-primary to-brand-secondary rounded-full" style={`width: ${skill.level}`}></div>
-            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- LinkedIn Badge -->
+      <section class="flex flex-col">
+        <h3 class="text-xl font-bold text-foreground mb-8 flex items-center gap-2">
+          <span class="text-amber-500">🔗</span> Professional Badge
+        </h3>
+        <div class="p-5 md:p-8 rounded-2xl border border-[var(--color-border-premium)] bg-[var(--color-surface-elevated)] flex items-center justify-center flex-grow min-h-[330px]">
+          <div 
+            class="badge-base LI-profile-badge" 
+            data-locale="en_US" 
+            data-size="large" 
+            data-theme="dark" 
+            data-type="VERTICAL" 
+            data-vanity="anishsigdel" 
+            data-version="v1"
+          >
+            <a 
+              class="badge-base__link LI-simple-link text-xs text-foreground-muted hover:text-amber-500 transition-colors" 
+              href="https://np.linkedin.com/in/anishsigdel?trk=profile-badge"
+            >
+              Anish Sigdel
+            </a>
           </div>
-        ))}
-      </div>
-    </section>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      function initLinkedInBadge() {
+        const badge = document.querySelector('.LI-profile-badge');
+        if (!badge) return;
+
+        // Sync badge theme with site theme
+        const isDark = document.documentElement.classList.contains('dark') || 
+                       document.documentElement.getAttribute('data-theme') === 'dark';
+        badge.setAttribute('data-theme', isDark ? 'dark' : 'light');
+
+        // Clear the rendering flag so LinkedIn script parses it again
+        badge.removeAttribute('data-rendered');
+
+        if (!(window as any).LIRenderAll) {
+          const script = document.createElement('script');
+          script.src = 'https://platform.linkedin.com/badges/js/profile.js';
+          script.async = true;
+          script.defer = true;
+          document.head.appendChild(script);
+        } else {
+          // If script is already loaded, run the renderer manually
+          try {
+            (window as any).LIRenderAll();
+          } catch (e) {
+            console.error('Failed to render LinkedIn badge:', e);
+          }
+        }
+      }
+
+      // Initial load
+      initLinkedInBadge();
+
+      // Listen for view transitions
+      document.addEventListener('astro:page-load', initLinkedInBadge);
+    </script>
 
   </div>
 </Base>
